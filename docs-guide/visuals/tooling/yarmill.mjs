@@ -21,8 +21,14 @@ function chromiumPath() {
   const root = process.env.PLAYWRIGHT_BROWSERS_PATH || '/opt/pw-browsers';
   if (!fs.existsSync(root)) return undefined;
   const dir = fs.readdirSync(root).filter((d) => /^chromium-\d+$/.test(d)).sort().pop();
-  const bin = dir && path.join(root, dir, 'chrome-linux', 'chrome');
-  return bin && fs.existsSync(bin) ? bin : undefined;
+  // Newer builds unpack to chrome-linux64/, older ones to chrome-linux/. Missing
+  // the new layout is silent: Playwright falls back to a download that isn't
+  // there and fails at launch, on a machine that has a working browser.
+  for (const sub of ['chrome-linux64', 'chrome-linux']) {
+    const bin = dir && path.join(root, dir, sub, 'chrome');
+    if (bin && fs.existsSync(bin)) return bin;
+  }
+  return undefined;
 }
 
 const proxy = process.env.HTTPS_PROXY || process.env.https_proxy;
