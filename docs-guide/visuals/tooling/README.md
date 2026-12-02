@@ -47,13 +47,19 @@ logged-in session, one per role the page serves (coach = **Ted Lasso**, athlete 
 Tartt**; see [`../demo-cast.md`](../demo-cast.md)):
 
 1. Log in to we.yarmill.com as that person in a normal browser.
-2. DevTools → **Network** → pick any request to `we.yarmill.com` → copy the **Cookie**
-   request header, verbatim.
-3. DevTools → **Console** →
-   `copy(JSON.stringify(Object.fromEntries(Object.entries(localStorage))))`
-   for the localStorage.
-4. Paste both into `paste.json` as `{ "cookie": "…", "ls": { … } }`, then
+2. DevTools → **Console**, paste this and press Enter — it copies the whole session to the
+   clipboard:
+
+   ```js
+   copy(JSON.stringify({ ls: { ...localStorage }, ss: { ...sessionStorage }, cookie: document.cookie }))
+   ```
+
+   The output must contain `yarmill-diary-auth-token`. If it doesn't, the browser is hiding
+   that cookie from scripts: take the **Cookie** request header from any request in the
+   **Network** tab instead and put it in the `cookie` field by hand.
+3. That JSON goes into `paste.json`, then
    `python3 session.py paste.json session.json` (or `session-jamie.json` for the athlete).
+   `ss` (sessionStorage) is only tracking state and is ignored.
 
 Both files are `chmod 600`, gitignored, and deleted when the shoot is over. A session that has
 expired shows up as the login page in the first raw capture, so check it before a shoot rather
