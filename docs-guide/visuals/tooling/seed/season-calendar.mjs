@@ -13,7 +13,7 @@
 // Dates line up with the Medical seed: Jamie's sprain is MD3 (Sun 6 Sep, home),
 // Dani's adductor MD4 (Fri 11 Sep), Roy's reassessment the day after the
 // October break, Isaac's suspension is MD13 (28 Nov).
-// Jamie's own event (OWN, below) is NOT in SEED: it is created from his own
+// Jamie's own event (OWN, below) is NOT in SEED: it is created from the athlete's own
 // session (session-jamie.json), so the "athletes add their own events" story
 // is real — see seedOwn() in season-calendar-lib.mjs.
 export const SEED = {
@@ -450,7 +450,7 @@ export const SEED = {
   ]
 };
 
-// Created by the athlete himself, from his own login. Sunday after the away
+// Created by the athlete, from the athlete's own login. Sunday after the away
 // game at MD16, so the note is a real question to the coach.
 export const OWN = {
   'Tartt Jamie': [{

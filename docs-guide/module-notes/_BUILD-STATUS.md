@@ -62,19 +62,12 @@ separate focused session — see its TODO in `~/.claude/skills/yarmill-screensho
   list row = state dot+season+fraction+category; Priority & Category pickers DARK, Supervisors
   LIGHT; KR inline add-row "Name the key result"; Final evaluations section; Activity log+comment;
   Document check DARK Yollanda popover (red/amber/green + Open methodology); trash = delete; auto-save.
-  Images already DONE. GUI 2.0 sidebar = Planning {Plan·Goals·Planner} / Journal {Reality·Attendance·
+  Images already DONE. GUI 2.0 sidebar = Planning {Plan·Goals·Season calendar} / Journal {Reality·Attendance·
   Athlete profiles·Results·Wellness questionnaire}.
-- ✅ **Season Calendar (Planner)** — live-verified (REFRESHED light year-wall). Route `/planner`
-  needs full params (`?group&athlete&week`). MENU sidebar (no GROUP panel anymore). Top bar:
-  Hide left panel · New event(+) · **Events box** (event-set library, e.g. "Events calendar 2024") ·
-  year dropdown · filter dropdown. Footer: zoom ± / scroll ◀▶. 7 per-instance types+colours
-  (Competition event=pink·Competition=red·Training camp=amber·Training=purple·Vacation=green·
-  Test=blue·Other=cyan) + recolor palette. Add-event = DARK right panel (Title·Type·Starts·Ends
-  default today·Location·Attributes(tags)·Note·CREATE EVENT); **NO participants field** anymore.
-  GOTCHA: opening "+" auto-creates+autosaves a draft "New event". Event → popover → pencil →
-  Edit panel (trash=delete with BLOCKING confirm; Save). No lock toggle seen.
-  ⚠️ CLEANUP: a stray "New event" on 15/06/2026 on Lisa's Planner needs a manual 1-click delete
-  (delete-confirm dialog hangs automation — can't remove programmatically).
+- ✅ **Season calendar** — re-verified live 2026-12-02 on AFC Richmond (coach + athlete);
+  page rewritten (`en/plan/season-calendar.mdx`); images DONE (8 figures). Spec:
+  `module-notes/season-calendar.md` (supersedes the June "Planner" pass — no auto-draft, no
+  GROUP panel, no lock, Attendees field, Event library). Open questions in its §8.
 - ✅ **Results** — `/evidence/results` (OTHER→Results); "Races results" table (Date·Location·Weather·
   Discipline·Rank·Note + funnels), row edit/delete, full-screen New-result modal (explicit Save/Cancel,
   Date req+today), funnel = sort+type filter. Kroczek Tomiš has a row.

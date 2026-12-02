@@ -1,103 +1,168 @@
 ---
-title: "Season Calendar"
-description: "The full-season scaffold of camps, competitions, testing, and time off — events that flow into the Plan on their dates."
+title: "Season calendar"
+description: "The season's camps, matches, testing days and time off on one wall — for the whole group or one athlete, and on their days in the Plan."
 icon: "calendar"
 ---
 
-Lay the season's fixed points — camps, competitions, testing, time off — on one year-long wall.
-
+The season's fixed points — camps, competitions, testing days, breaks — laid out on one wall, so the whole season reads at a glance and every week in the Plan knows what's coming.
 
 <PageMeta audience="Coaches & athletes" where="Web app" />
 
-{/* TODO(yarmill): hero visual — year wall, filled (Planner mid-refresh, render once the new design lands). */}
+<Frame variant="marketing" caption="A football season on one wall: months as columns, days as rows, and every event a block coloured by its type.">
+  <img src="/images/season-calendar/wall.png" alt="The Season calendar for a football squad, August to April across the screen: a pre-season training camp and double sessions in August, league matchdays and cup ties every few days, international breaks from late September, in November and in March, an athlete's ankle rehab running through September, a winter training camp in January, and squad days off at Christmas. Each block is coloured by its event type." />
+</Frame>
 
-<Info>The Planner is on Yarmill's newer design and is being actively refreshed; **Plan and Planner are slated to merge** over time. Exact controls may change, but the core mechanics below are stable.</Info>
+## Where to find the Season calendar
 
-The Season Calendar (also called the **Planner**) keeps the whole season legible at a glance. Events you add here flow automatically into the [Plan](/en/plan/plan) on their dates, so each week carries its context without re-typing. And because athletes can add their own events, the calendar doubles as a coach–athlete communication channel.
+**Open Season calendar from the main menu, under Planning.** As a **coach**, pick a group, then **Entire Group** for the squad's whole season or an athlete for theirs. As an **athlete**, you go straight to your own calendar.
 
-## Event types
+## Read the wall
 
-Every event has a **type**, which sets its default colour so the wall reads at a glance. This instance uses seven:
+**Months run across the screen as columns, days down it as rows**, and each event is a block over its dates, coloured by its **Type**. Weekends are shaded, today is highlighted, and the header names the season you're in. On **Entire Group**, overlapping events sit side by side; on an athlete's calendar, short events sit on top of longer ones.
 
-<ParamField path="Competition event">A competition-day event (pink by default).</ParamField>
-<ParamField path="Competition">A race or competition (red).</ParamField>
-<ParamField path="Training camp">A camp (amber).</ParamField>
-<ParamField path="Training">A training block (purple).</ParamField>
-<ParamField path="Vacation">Time off (green).</ParamField>
-<ParamField path="Test">A testing day (blue).</ParamField>
-<ParamField path="Other">Anything else (cyan).</ParamField>
+- **◀ Today ▶** at the top right move through the months and bring you back to today.
+- **− and +** in the tool bar at the bottom zoom the wall: three levels, from a whole year on one screen to four months with every title in full.
 
-<Info>The **event-type list and its default colours are configured per team** — your
-instance may have different types and colours. When you add an event you can also recolour
-it from a swatch palette, independent of its type.</Info>
+<Frame bleed="left right" caption="Zoomed in: full titles, and overlapping events side by side — here the squad's international break and two players' call-ups.">
+  <img src="/images/season-calendar/wall-in.png" alt="The Season calendar zoomed in on November to January. Two parts are labelled: overlapping events, sit side by side — a squad international break shown next to two players' call-ups over the same days; and colour, comes from the event type — a league matchday block." />
+</Frame>
 
-## The year wall
-
-The wall shows the whole year with **months as columns** and **days as rows**, so a season fits on one screen. Each event is a **coloured block** spanning its dates, with a small date kicker (e.g. "SAT 14 - TUE 17") above its title.
-
-**A GROUP panel in the left sidebar scopes the wall:** pick **Entire Group** for the whole squad's events, or an athlete to see theirs. A **year selector** and **filter** sit in the top bar; footer controls **zoom** the wall's density and **scroll** across the months.
-
-{/* TODO(yarmill): add screenshot — year wall with month columns, day rows, and event blocks. */}
+{/* TODO(yarmill): verify — are season start dates configured per team? On AFC Richmond seasons are calendar years ("Season 2026"; 1 January marked as the start of season 2027). */}
 
 ## Add an event
 
 <Steps>
-  <Step title="Open the add-event panel">
-    Select **New event (+)** in the top bar. A panel opens for the new event.
+  <Step title="Open a new event">
+    Select **New event** in the tool bar at the bottom of the wall, or press **N**.
   </Step>
-  <Step title="Name it and choose a type">
-    Set the **title**, then pick the event **type** — which sets its colour. You can
-    recolour it from the swatch palette if you want.
+  <Step title="Name it and pick its type">
+    Fill in the **Title**, then choose the **Type** — it sets the event's colour on the wall.
   </Step>
   <Step title="Set the dates">
-    Choose **Starts** and **Ends**. Both default to today, so a new event is a single day
-    until you extend it into a range.
+    Pick the first and last day under **Date**. A new event starts as a single day, today.
   </Step>
-  <Step title="Add location, attributes, and a note">
-    Optionally add a **location**, **attributes** (tags configured for your team), and a
-    **note** — logistics, agenda, links.
+  <Step title="Add what you know">
+    A location, who it's for, a note — whatever you have now; you can add the rest later.
   </Step>
-  <Step title="Create the event">
-    Select **Create event**. The event appears as a block on the wall and surfaces on its
-    dates in the Plan.
+  <Step title="Create it">
+    Select **Create event**, or press **Ctrl ↵** (**⌘ ↵** on a Mac).
   </Step>
 </Steps>
 
-<Warning>Opening the add-event panel auto-creates and saves a draft event on today's date
-straight away — so abandoning the panel without finishing can leave a stray "New event" on
-the wall. Open an event and delete it (the trash icon, with a confirmation) to clear it.</Warning>
+Nothing is saved until you create the event: **Cancel** (or **Esc**) closes the form and discards it.
 
-The event's scope follows the **GROUP-panel selection** at the time you create it — Entire
-Group, or the athlete you have open.
+<Frame bleed="left right top" caption="Seven types on this team, each with its own colour.">
+  <img src="/images/season-calendar/new-event-types.png" alt="The New event form over the wall, with its Type list open: Competition event, Competition, Training camp, Training, Vacation, Test and Other, each with a coloured dot." />
+</Frame>
 
-{/* TODO(yarmill): add screenshot — add-event panel (dark). */}
+## What an event holds
 
-## Event sets
+Every field on an event, in the order the form shows them.
 
-**The Events box** (the clipboard icon in the top bar) opens a library of reusable **event sets** — predefined collections you can pull onto the wall in one go, such as an official competition calendar for the year.
+<ParamField path="Title">
+  What the event is — for example, "Winter training camp" or "League · MD15 (H)". Short titles
+  read best on the wall.
+</ParamField>
 
-{/* TODO(yarmill): add screenshot — Events box / event sets (dark). */}
+<ParamField path="Type">
+  The kind of event, which sets its colour. The list of types and their colours is
+  **configured for your team** — this one uses **Competition event, Competition, Training
+  camp, Training, Vacation, Test, Other**.
+</ParamField>
 
-## How events reach the Plan
+<ParamField path="Date" default="Today">
+  The first and last day.
+</ParamField>
 
-**Every event flows automatically into the [Plan](/en/plan/plan)** on its dates, locked and read-only, so the week always carries its camp or competition context without re-entry. To change an event, edit it back here in the Season Calendar, not in the Plan.
+<ParamField path="Location">
+  Where it happens, picked from a map search.
+</ParamField>
 
-{/* TODO(yarmill): add screenshot — an event surfacing locked in the Plan. */}
+<ParamField path="Accommodation">
+  Where the squad stays, also picked from a map search. Add it with the house icon at the
+  bottom of the form.
+</ParamField>
 
-## What athletes can do
+<ParamField path="Attendees" default="The whole group">
+  Who the event is for. Shown on events you create on **Entire Group** — see
+  [For the group or for one athlete](#for-the-group-or-for-one-athlete).
+</ParamField>
 
-**Athletes can add their own events** — a family holiday, an exam, a wedding — so the coach sees what's coming in an athlete's life before planning load against it. An athlete opens the Planner, selects **New event (+)**, and creates the event (for example a **Vacation** block) the same way a coach does; it appears on the same wall.
+<ParamField path="Attributes">
+  Tags for the event, from a list **configured for your team**.
+  {/* TODO(yarmill): verify what attributes are used for — none are configured on the demo group. */}
+</ParamField>
 
-{/* TODO(yarmill): verify athlete scope — whether athletes can edit coach-created events, and whether they see whole-group events or only their own plus team events. */}
+<ParamField path="Note">
+  Free text — the logistics, the plan for the block, a question for the coach.
+</ParamField>
 
-## Locking an event
+<ParamField path="Attach file">
+  Files to keep with the event — a travel itinerary, a rooming list. It's the paperclip icon at
+  the bottom of the form.
+</ParamField>
 
-Beyond being locked in the Plan, **an event can be locked outright** so it can't be changed by accident — useful for fixed dates like a national championships. {/* TODO(yarmill): verify the lock affordance in the refreshed Planner UI — not observed in the current design (possibly admin-only or changed in the refresh). */}
+<ParamField path="Add document">
+  One of the document types your team has set up — for example, a training camp evaluation.
+  It's the document icon at the bottom of the form, on coaches' events only.
+  {/* TODO(yarmill): verify what adding a document creates, and that document types are configured per team. */}
+</ParamField>
+
+<Frame bleed="left right top" caption="A camp with everything filled in.">
+  <img src="/images/season-calendar/event-detail.png" alt="The Event detail for a winter training camp: title, type Training camp, dates, a location in Marbella, a hotel as accommodation, six attendees, and a note. Three parts are labelled: location, picked from a map search; accommodation, where the squad stays; and attendees, the whole group unless you change it." />
+</Frame>
+
+## For the group or for one athlete
+
+**On Entire Group, an event is for every athlete in the group** until you change its **Attendees**. To plan something for fewer people, open **Attendees**, untick the group to clear everyone, and tick the athletes it's for. The event then shows on **Entire Group** and on each attendee's calendar — and nobody else's.
+
+**On an athlete's calendar, an event is theirs alone**, so the form has no Attendees. It shows on their calendar and on **Entire Group**.
+
+<Frame bleed="left right top" caption="An event for one player only: untick the group, then tick the player.">
+  <img src="/images/season-calendar/attendees.png" alt="The New event form with its Attendees list open: only one athlete ticked, so the group row shows as partly selected. Two parts are labelled: the group, untick it to clear everyone; and one athlete, tick who the event is for." />
+</Frame>
+
+**Where you can change an event depends on where it was made.** Events created on **Entire
+Group** are changed there — opened from an athlete's calendar, they're read-only. Events
+created on an athlete's calendar can be changed there or on **Entire Group**, by the coach and
+by the athlete.
+
+## Change or delete an event
+
+**Click an event to open it**, change what you need, and select **Save** (**Ctrl ↵**, or **⌘ ↵** on a Mac). To remove it, open the **⋯** menu and choose **Delete event** — it goes straight away, with an **Undo** in the message that follows.
+
+## Events in the Plan
+
+**Every event shows in the [Plan](/en/plan/plan) on each of its days**, for the athletes it's for and on the group's plan. It can't be changed there — edit it in the Season calendar.
+
+<Frame bleed="right bottom" caption="The matchday from the Season calendar, on its Saturday in the player's Plan.">
+  <img src="/images/season-calendar/plan-week.png" alt="One athlete's week in the Plan, with Saturday's daily goal carrying a chip for League · MD15 (H). One part is labelled: the event, on its day, from the Season calendar." />
+</Frame>
+
+## Filter and export
+
+**Display options** in the tool bar does two things. **Event types** lists every type: click one to hide it from the wall, and again to bring it back. **Export to PDF** downloads the season in the header — the whole season, on one page, named after the group.
+
+<Frame bleed="left right top" caption="Hide the types you don't need, or take the season away as a PDF.">
+  <img src="/images/season-calendar/display-options.png" alt="The Display options panel over the wall, with a button for each event type and an Export to PDF button. Two parts are labelled: event types, click one to hide it; and export to PDF, the whole season on one page." />
+</Frame>
+
+{/* TODO(yarmill): document the Event library (tool bar, next to New event) once confirmed — it lists "Events calendar 2024" on the demo group; earlier notes describe it as ready-made sets of events to add in one go. */}
+
+## What athletes see and do
+
+**An athlete sees their own calendar**: the group events they attend and their own — no group list, no **Entire Group**, nobody else's events.
+
+**Athletes can add their own events** — a family occasion, an exam, time off — with **New event**. Their form has no **Attendees** (the event is theirs) and no **Add document**. Their coach sees it on **Entire Group** and on the athlete's calendar, and can change it. A note on the event is a natural place for a question: *can I do Sunday's recovery session on my own?*
+
+Group events open read-only for athletes.
+
+<Frame caption="An athlete's own event, open in their calendar: editable, and no Attendees — it's theirs.">
+  <img src="/images/season-calendar/athlete-event.png" alt="The Season calendar as an athlete sees it, with no group list in the sidebar. An event the athlete created is open: Cousin's wedding, type Vacation, one day in December, in Manchester, with a note asking whether they can do the Sunday recovery session alone." />
+</Frame>
 
 ## How it connects
 
-- Events flow into the [Plan](/en/plan/plan) on their dates and are **locked** there — the
-  Season Calendar is the single source of truth for events.
-- [Goals](/en/plan/goals) and the [Training Log](/en/reality/training-log) share the same
-  planning and daily structure, so the season's fixed points line up with the work logged
-  against them.
+- Events show in the [Plan](/en/plan/plan) on their days and are changed only here — the
+  Season calendar is the one place events live.
+- [Goals](/en/plan/goals) give the season its targets; the Season calendar gives it its dates.

@@ -105,7 +105,7 @@ if (!fs.existsSync(path.join(HERE, 'session.json'))) {
     await cancelForm(page);
   });
 
-  // one athlete's wall: the squad's events plus his own, nobody else's
+  // one athlete's wall: the squad's events plus the athlete's own, nobody else's
   await step('athlete-wall', async () => {
     await openWall(page, { athlete: 'Tartt Jamie' });
     await shot(page, 'athlete-wall');
@@ -146,16 +146,16 @@ if (!fs.existsSync(path.join(HERE, 'session.json'))) {
 }
 
 // ---------- athlete session ----------
-// Jamie's own account: what he sees, and the event he adds himself.
+// Jamie's own account: what an athlete sees, and the event they added.
 if (fs.existsSync(path.join(HERE, 'session-jamie.json'))) {
   const { browser, page } = await open({ session: 'session-jamie.json' });
   page.on('dialog', (d) => d.dismiss());
-  // His own calendar: the squad's events and his own, no group or athlete list.
+  // The athlete's calendar: the squad's events and their own, no group or athlete list.
   await step('athlete-view', async () => {
     await openWall(page, { athlete: 'Tartt Jamie' });
     await shot(page, 'athlete-view');
   });
-  // The event he added himself, open: editable, and no Attendees field.
+  // The event the athlete added, open: editable, and no Attendees field.
   await step('athlete-event', async () => {
     await openWall(page, { athlete: 'Tartt Jamie', week: '2026-12-02' });
     await page.locator(cy('planner-calendar-event')).filter({ hasText: "Cousin's wedding" }).first().click();

@@ -32,6 +32,27 @@
 ---
 <!-- entries appended per module during live verification -->
 
+## season-calendar — DONE (2026-12-02)
+> Shot on the live app from the seeded AFC Richmond 2026/27 season, coach **Ted Lasso** and
+> athlete **Jamie Tartt** (the athlete's own event created from the athlete's session). The June plan on the
+> National Team / Simpson Lisa cast (year-wall, auto-draft toast, recolour palette, Events
+> box) is retired. Re-shootable end to end: `tooling/seed/season-calendar.mjs` +
+> `seed/season-calendar-lib.mjs` (data; `seedOwn()` for the athlete's event) ·
+> `capture/season-calendar.mjs` · `figures/season-calendar.mjs`.
+> Seed plan: [`demo-data/season-calendar-afc-richmond.md`](demo-data/season-calendar-afc-richmond.md).
+
+- ☑ `wall` — Entire Group, default zoom, whole window, **hero** (`variant="marketing"`)
+- ☑ `wall-in` — zoomed in, `center` 2000 wide, 2 callouts, `bleed="left right"`
+- ☑ `new-event-types` — the Type picker on a new event, `bottom`, `bleed="left right top"`
+- ☑ `event-detail` — the winter camp, `bottom` 1700 wide, 3 callouts
+- ☑ `attendees` — one athlete ticked, `bottom` 1700 wide, 2 callouts
+- ☑ `display-options` — type chips + Export to PDF, `bottom` 1700 wide, 2 callouts
+- ☑ `plan-week` — MD15 on Saturday in Jamie's Plan, `top-left`, 1 callout, `bleed="right bottom"`
+- ☑ `athlete-event` — Jamie's own session, the athlete's own event open, whole window
+- Captured but not published: `wall-out`, `athlete-wall`, `athlete-view`, `event-library`
+  (reasons in the footer of `figures/season-calendar.mjs`).
+- ☐ Event library — waits on what picking an item does (module notes §8).
+
 ## medical — DONE (2026-09-21)
 > Shot on the live app from the seeded AFC Richmond data, coach **Ted Lasso** and athlete
 > **Jamie Tartt**. The old rendered mockups on the retired National Team / Simpson Lisa cast
@@ -105,69 +126,6 @@
 - Callouts: "present athletes only" → athlete selection · "whole day" → scope note
 - Post-process: modal/popover; dark overlay; self-contained.
 - Lands in: images/attendance/copy-plan.png  →  used by en/reality/attendance.mdx
-
-## season-calendar
-> Refreshed **Planner** (light year-wall shell; Add-event + pickers + Events box are **DARK**).
-> Live-verified 2026-06-15 on the National Team / Simpson Lisa. **Render later — Planner
-> refresh** (Plan + Planner slated to merge; UI still provisional), all shots ☐.
-> Live nav needs the **full param set**: `/planner?group={id}&athlete={id}&week={yyyy-mm-dd}`
-> (with only `?group=` the wall is blank). Opening the **+** panel auto-creates a stray draft
-> event — clean it up after capturing.
-
-### season-calendar — Year wall (filled)   [full-window]   ☐ **render later — Planner refresh**
-- Go to: `/planner?group=…&athlete=…&week=…` (MENU → **Planner**) (role: coach)
-- State: a populated season — July **Training camp** (amber) block, autumn **Competition**
-  (red) blocks, a **Test** (blue) day, a **Vacation** (green) block incl. Lisa's "Family
-  holiday". Year selector at 2026.
-- Capture: full window — header, MENU sidebar, top bar (Hide panel · New event · Events box ·
-  year selector · filter), the month-column wall, and the footer (zoom / scroll).
-- Callouts: "month columns" → headers · "day rows" → numbers · "event block (date kicker +
-  title)" → a block · "year selector" → dropdown · "filter" → dropdown · "zoom / scroll" → footer
-- Post-process: full-window; light Planner shell; traffic lights; no fade.
-- Lands in: images/season-calendar/year-wall.png  →  used by en/plan/season-calendar.mdx
-
-### season-calendar — Add event panel (dark)   [modal/popover]   ☐ **render later — Planner refresh**
-- Go to: `/planner?…`, click **New event (+)** (role: coach)
-- State: dark "New event" panel — TITLE "Altitude camp — Font Romeu" · type Training camp
-  (amber) · STARTS/ENDS 06–20 Jul · ADD LOCATION · ADD ATTRIBUTES · NOTE · CREATE EVENT.
-  Capture the "✓ Saved" toast if visible (auto-save on open).
-- Capture: the dark right-side panel, all fields top→bottom + the CREATE EVENT button.
-- Callouts: "title" → TITLE · "type + colour" → type row · "date range" → STARTS/ENDS ·
-  "location" → ADD LOCATION · "attributes (tags)" → ADD ATTRIBUTES · "✓ Saved on open" → toast
-- Post-process: modal/popover; DARK panel; self-contained.
-- Lands in: images/season-calendar/add-event.png  →  used by en/plan/season-calendar.mdx
-
-### season-calendar — Type picker + colour palette (dark)   [modal/popover]   ☐ **render later — Planner refresh**
-- Go to: `/planner?…`, **New event (+)** → click the type ▶ expander (role: coach)
-- State: dark type list (7 types, each radio + colour dot) + the 7-swatch colour palette open.
-- Capture: the expanded type list and the recolour swatches.
-- Callouts: "7 types (per-team)" → list · "default colour" → a dot · "recolour palette" → swatches
-- Post-process: modal/popover; DARK; self-contained.
-- Lands in: images/season-calendar/type-picker.png  →  used by en/plan/season-calendar.mdx
-
-### season-calendar — Events box / event sets (dark)   [modal/popover]   ☐ **render later — Planner refresh**
-- Go to: `/planner?…`, click the **Events box** (clipboard) button (role: coach)
-- State: dark Events box panel with the EVENTS SET list (e.g. "Events calendar 2024").
-- Capture: the panel + the event-set list.
-- Callouts: "event sets" → EVENTS SET list
-- Post-process: modal/popover; DARK; self-contained.
-- Lands in: images/season-calendar/events-box.png  →  used by en/plan/season-calendar.mdx
-
-### season-calendar — Event surfacing in the Plan (locked)   [full-window]   ☐ **render later — Planner refresh**
-- Go to: the Plan week view on the camp dates (role: coach)
-- State: the camp block shown read-only (locked) in the Plan's week view.
-- Capture: the Plan week view with the locked event block.
-- Callouts: "locked event in the Plan" → the block · "edit it back in the Planner" → note
-- Post-process: full-window; Plan shell; no fade.
-- Lands in: images/season-calendar/event-in-plan.png  →  used by en/plan/season-calendar.mdx
-
-### season-calendar — Athlete adds own event   [modal/popover]   ☐ **render later — Planner refresh**
-- Go to: `/planner?…athlete=Simpson Lisa`, **New event (+)** (role: athlete)
-- State: dark "New event" panel — TITLE "Family holiday" · type Vacation (green).
-- Capture: the dark panel with the athlete's own event filled in.
-- Callouts: "your own event" → TITLE/type
-- Post-process: modal/popover; DARK; self-contained.
-- Lands in: images/season-calendar/athlete-event.png  →  used by en/plan/season-calendar.mdx
 
 ## wellness-questionnaire
 > Live-verified 2026-06-15 (clean coach session, coach *Bart Simpson*, group *National Team*,
