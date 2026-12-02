@@ -23,7 +23,7 @@
 import { cy, dismissAnnouncements } from '../capture-lib.mjs';
 import { GROUP, idOf } from '../cast.mjs';
 import { BASE } from '../yarmill.mjs';
-import { SEED } from './season-calendar.mjs';
+import { SEED, OWN } from './season-calendar.mjs';
 
 const P = 700;
 const SEASON_VIEW = '2026-09-01';
@@ -41,9 +41,26 @@ const exact = (s) => new RegExp(`^\\s*${s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 
 // Remove every event on <name>'s wall whose title belongs to <name>'s SEED list.
 export async function wipeAthlete(page, name) {
+  return wipeTitles(page, (SEED[name] || []).map((e) => e.title));
+}
+
+// The athlete's own events, from the athlete's session (session-jamie.json):
+//   node -e "import('./seed/season-calendar-lib.mjs').then(m => m.seedOwn())"
+export async function seedOwn(name = 'Tartt Jamie', session = 'session-jamie.json') {
+  const { open } = await import('../yarmill.mjs');
+  const { browser, page } = await open({ session });
+  const evs = OWN[name] || [];
+  // An athlete's session has no Entire Group: its wall is ?athlete=<own id>.
+  const wall = { athlete: name };
+  await wipeTitles(page, evs.map((e) => e.title), wall);
+  for (const ev of evs) await seedRecord(page, ev, wall);
+  await browser.close();
+}
+
+async function wipeTitles(page, list, wall = {}) {
   if (!page.__dialogs) { page.on('dialog', (d) => d.accept()); page.__dialogs = true; }
-  const titles = new Set((SEED[name] || []).map((e) => e.title));
-  await openWall(page);
+  const titles = new Set(list);
+  await openWall(page, wall);
   let removed = 0;
   for (let guard = 0; guard < 200; guard++) {
     const blocks = page.locator(cy('planner-calendar-event'));
@@ -69,7 +86,7 @@ export async function wipeAthlete(page, name) {
     await page.locator('[role=menuitem]').filter({ hasText: /^Delete event$/ }).first().click();
     await page.waitForTimeout(2200);
     removed++;
-    if (removed % 10 === 0) await openWall(page);
+    if (removed % 10 === 0) await openWall(page, wall);
   }
   console.log(`  wiped ${removed} seeded event(s)`);
   return { removed, remaining: false };
@@ -97,8 +114,8 @@ export async function addAccommodation(page, { query, match }) {
   await page.waitForTimeout(1000);
 }
 
-export async function seedRecord(page, ev) {
-  await openWall(page);
+export async function seedRecord(page, ev, wall = {}) {
+  await openWall(page, wall);
   await page.locator(cy('planner-new-event')).click();
   await page.waitForTimeout(1800);
   await page.locator(cy('planner-event-title')).fill(ev.title);

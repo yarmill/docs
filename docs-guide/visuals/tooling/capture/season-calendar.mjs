@@ -149,11 +149,20 @@ if (!fs.existsSync(path.join(HERE, 'session.json'))) {
 // Jamie's own account: what he sees, and the event he adds himself.
 if (fs.existsSync(path.join(HERE, 'session-jamie.json'))) {
   const { browser, page } = await open({ session: 'session-jamie.json' });
+  page.on('dialog', (d) => d.dismiss());
+  // His own calendar: the squad's events and his own, no group or athlete list.
   await step('athlete-view', async () => {
-    await page.goto(`${BASE}/planner/calendar?week=2026-09-01`, { waitUntil: 'domcontentloaded', timeout: 60000 });
-    await page.waitForTimeout(7000);
-    await dismissAnnouncements(page);
+    await openWall(page, { athlete: 'Tartt Jamie' });
     await shot(page, 'athlete-view');
+  });
+  // The event he added himself, open: editable, and no Attendees field.
+  await step('athlete-event', async () => {
+    await openWall(page, { athlete: 'Tartt Jamie', week: '2026-12-02' });
+    await page.locator(cy('planner-calendar-event')).filter({ hasText: "Cousin's wedding" }).first().click();
+    await page.waitForTimeout(2500);
+    await shot(page, 'athlete-event');
+    await page.locator(cy('planner-close-form')).click();
+    await page.waitForTimeout(800);
   });
   await browser.close();
 } else {
