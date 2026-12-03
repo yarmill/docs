@@ -42,7 +42,7 @@ export const FIGURES = {
     src: 'event-detail.png', align: 'bottom', size: [1700, 1500],
     callouts: [
       { at: [2340, 1211], label: 'Location', sub: 'Picked from a map search' },
-      { at: [2340, 1412], label: 'Accommodation', sub: 'Where the squad stays' },
+      { at: [2340, 1412], label: 'Accommodation', sub: 'Where the team stays' },
       { at: [1885, 1528], label: 'Attendees', sub: 'The whole group unless you change it' },
     ],
   },
