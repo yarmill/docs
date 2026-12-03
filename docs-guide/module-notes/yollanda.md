@@ -57,7 +57,7 @@ instance rather than the open internet. The goal is to make the diary, plan, and
 - **Entry points:** the **header chat** (blush sun-face icon → full-screen overlay), **chart Insights** (Analytics), and the **Document check** persona popover (Goals — see §12).
 - **BETA:** Yollanda is explicitly flagged as **BETA** — a blush pill next to the "Yollanda" header in the overlay (confirmed live 2026-06-15).
 - **Two kinds of questions** in the chat:
-  - **About the data** — summaries, comparisons, finding things in the diary/plan
+  - **About the data** — summaries, comparisons, finding things in the diary/plan and the Season calendar (events, dates, locations, attendees — confirmed by the product owner 2026-12-03)
     (e.g. "summary of last season"; "compare April and May"; "when did the left shoulder
     last come up"; "bench-press kilos from the last gym session").
   - **About Yarmill** — where to click, how workflows work (e.g. "how do I publish a plan").

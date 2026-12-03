@@ -111,6 +111,10 @@ Group, 0 for Roy). Not editable there (per the Plan page; not re-tested).
    themselves from the event ("I'm not going"): they leave its attendees and it leaves their
    calendar; the event stays for everyone else. Documented on the page.
 
+7. **Yollanda** (2026-12-03) — knows the Season calendar: the events and their details,
+   attendees included, so users can ask her about the season, its events and who's going.
+   Documented on the page ("Ask Yollanda about the season"); not tested live.
+
 ## 9. Figures (DONE 2026-12-02)
 `tooling/capture/season-calendar.mjs` → `figures/season-calendar.mjs` →
 `site/public/images/season-calendar/`: wall (hero) · wall-in · new-event-types ·
