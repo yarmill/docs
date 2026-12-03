@@ -89,4 +89,5 @@ export const FIGURES = {
 //   shows the same wall from Jamie's own login, which is the stronger story.
 // - `athlete-view.png` — Jamie's wall with nothing open; superseded by
 //   `athlete-event`.
-// - `event-library.png` — what the library does isn't confirmed yet.
+// - `event-library.png` — the library isn't used by any client yet, so the page
+//   leaves it out (module notes §8).

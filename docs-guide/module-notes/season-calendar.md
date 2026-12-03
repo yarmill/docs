@@ -11,8 +11,8 @@
   a few months before `week` (`week=2026-09-01` shows August 2026 → May 2027).
 - **Nav:** main menu → **Planning** → **Season calendar** (GUI 2.0 shell, light).
 - **Roles:** coach (group + athletes), athlete (own calendar).
-- **Config-dependence:** event types + colours, attributes, document types; possibly season
-  boundaries (see §8).
+- **Config-dependence:** event types + colours, attributes, season boundaries — all part of
+  the instance setup (see §8).
 - **Verified:** 2026-12-02 on **AFC Richmond** (group 14) — coach session Ted Lasso, athlete
   session Jamie Tartt. Seed: `tooling/seed/season-calendar.mjs` (+ `-lib.mjs`); plan:
   [`../visuals/demo-data/season-calendar-afc-richmond.md`](../visuals/demo-data/season-calendar-afc-richmond.md).
@@ -46,17 +46,17 @@ Dark panel, bottom centre. Fields in order, with hooks:
 | Location | `planner-add-location` → `planner-location-value` | map search (Google-style suggestions); saved value has a ↗ link |
 | Accommodation | `planner-add-accommodation` (house icon, footer) → `planner-accommodation-value` | map search; row appears only once set |
 | Attendees | `planner-attendees` | **Entire Group events only**. Checklist: "Group AFC Richmond" row (toggles all) + each athlete; "Change or add attendees…" search. Shows a count + avatars (one attendee = bare avatar) |
-| Attributes | `planner-add-attribute` | list empty on AFC Richmond [CONFIG] |
+| Attributes | `planner-add-attribute` | set up per instance by Yarmill (§8.5); empty on AFC Richmond |
 | Note | `planner-event-notes` | textarea |
 | (files) | `planner-add-attachment` | `<input type=file>`, aria-label "Attach file" (paperclip) |
-| (documents) | `planner-add-document` | "Choose document type" → *Training camp evaluation* (`planner-add-document-training-camp-evaluation`) [CONFIG]; not exercised |
+| (documents) | `planner-add-document` | "Choose document type" → *Training camp evaluation* (`planner-add-document-training-camp-evaluation`). **Beta, Czech Biathlon only — not documented** (§8.2) |
 
 - New: **Cancel `ESC`** · **Create event `CTRL ↵`** (`planner-save-event`). Nothing is saved
   before Create event — **no auto-draft** (the June "stray New event" is gone).
 - Open event ("Event detail"): **⋯** (`planner-event-more`) → **Delete event** · ✕
   (`planner-close-form`) · **Cancel `ESC`** · **Save `CTRL ↵`**.
 - Delete is immediate, with an **Undo** toast. No confirmation, no native dialog.
-- **No lock** anywhere (coach or athlete), no per-event recolour.
+- No per-event recolour. (The old lock is removed from the product — see §8.)
 
 ## 3. Types (AFC Richmond) [CONFIG]
 Competition event (purple) · Competition (orange-red) · Training camp (amber) · Training
@@ -65,7 +65,7 @@ Competition event (purple) · Competition (orange-red) · Training camp (amber) 
 ## 4. Scope — where an event lives
 - **Made on Entire Group** → has **Attendees** (default: whole group). Shows on Entire Group and
   on each attendee's wall only. **Edited only on Entire Group**: from an athlete's wall it opens
-  read-only (no inputs) — for the coach too — though ⋯ still lists Delete event.
+  read-only (no inputs) — for the coach too. ⋯ still lists Delete event **by design**: it takes that athlete off the event (§8.6).
 - **Made on an athlete's wall** (by the coach or the athlete) → **no Attendees**; belongs to
   that athlete; shows on their wall and on Entire Group; editable from either, by coach and
   athlete.
@@ -76,7 +76,7 @@ Competition event (purple) · Competition (orange-red) · Training camp (amber) 
 - Sees group events they attend + their own (63 of 65 on the demo set).
 - Has New event, Event library, Display options, zoom. Form: no Attendees, **no Add
   document**; accommodation + attach file present.
-- Group events open read-only (⋯ still lists Delete event — not exercised).
+- Group events open read-only; ⋯ → Delete event takes the athlete off the event (§8.6, not exercised).
 
 ## 6. Plan
 Every event appears in the **Plan** (`/plan/week`, classic shell on this instance) **on each of
@@ -91,14 +91,25 @@ Group, 0 for Roy). Not editable there (per the Plan page; not re-tested).
   season in the header (Jan–Dec 2026 here) on one landscape page, header "Season 2026 · AFC
   Richmond", footer "Export by Yarmill".
 
-## 8. Open questions (asked 2026-12-02)
-1. **Event library** ("Events calendar 2024") — what picking an item does. Not clicked (might
-   write to the calendar).
-2. **Add document** — what it creates; are document types per team?
-3. **Lock** — the Master Reference mentioned an admin lock; none found. Removed?
-4. **Season boundaries** — configurable per team (e.g. August start for football)?
-5. **Attributes** — anything beyond per-team tags?
-6. Read-only events still offer **Delete event** in ⋯ — intended?
+## 8. Answers from the product owner (2026-12-03)
+1. **Event library** — meant as a library of prepared events that users pick and import into
+   the season calendar. **Not used by any client** — leave it out of the docs.
+2. **Add document** — **beta**, a general framework for adding documents to events. In
+   production only on the **Czech Biathlon** instance: coaches (only) add a *Training camp
+   evaluation* to training camps — a template with pre-filled sections and a ranking table.
+   **Left out of the page on purpose.**
+   **TODO (next version of the page):** document Add document once it ships more widely —
+   a TODO comment sits in `season-calendar.mdx` where the field would go.
+3. **Lock** — **removed from the product. Never mention it** in the docs.
+4. **Seasons** — start and end are part of the **instance setup**, done by Yarmill for each
+   client (biathlon ≠ football ≠ swimming ≠ water slalom). Clients and their admins can't
+   change them.
+5. **Attributes** — tags set up by Yarmill during instance setup, if the client asks for them
+   (usually they don't). Examples: race category (World Cup, European Cup, National Cup), age
+   category (Seniors, Juniors, U18, U17).
+6. **Delete event on a read-only group event** — **intended**. It's how an athlete removes
+   themselves from the event ("I'm not going"): they leave its attendees and it leaves their
+   calendar; the event stays for everyone else. Documented on the page.
 
 ## 9. Figures (DONE 2026-12-02)
 `tooling/capture/season-calendar.mjs` → `figures/season-calendar.mjs` →

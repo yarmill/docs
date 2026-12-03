@@ -51,7 +51,6 @@
 - ☑ `athlete-event` — Jamie's own session, the athlete's own event open, whole window
 - Captured but not published: `wall-out`, `athlete-wall`, `athlete-view`, `event-library`
   (reasons in the footer of `figures/season-calendar.mjs`).
-- ☐ Event library — waits on what picking an item does (module notes §8).
 
 ## medical — DONE (2026-09-21)
 > Shot on the live app from the seeded AFC Richmond data, coach **Ted Lasso** and athlete

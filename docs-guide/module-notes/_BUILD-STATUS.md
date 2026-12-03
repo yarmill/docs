@@ -67,7 +67,8 @@ separate focused session — see its TODO in `~/.claude/skills/yarmill-screensho
 - ✅ **Season calendar** — re-verified live 2026-12-02 on AFC Richmond (coach + athlete);
   page rewritten (`en/plan/season-calendar.mdx`); images DONE (8 figures). Spec:
   `module-notes/season-calendar.md` (supersedes the June "Planner" pass — no auto-draft, no
-  GROUP panel, no lock, Attendees field, Event library). Open questions in its §8.
+  GROUP panel, no lock, Attendees field, Event library). Product-owner answers in its §8.
+  **Next version:** document *Add document* (beta, Czech Biathlon only today).
 - ✅ **Results** — `/evidence/results` (OTHER→Results); "Races results" table (Date·Location·Weather·
   Discipline·Rank·Note + funnels), row edit/delete, full-screen New-result modal (explicit Save/Cancel,
   Date req+today), funnel = sort+type filter. Kroczek Tomiš has a row.

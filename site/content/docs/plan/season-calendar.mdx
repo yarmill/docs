@@ -18,7 +18,7 @@ The season's fixed points — camps, competitions, testing days, breaks — laid
 
 ## Read the wall
 
-**Months run across the screen as columns, days down it as rows**, and each event is a block over its dates, coloured by its **Type**. Weekends are shaded, today is highlighted, and the header names the season you're in. On **Entire Group**, overlapping events sit side by side; on an athlete's calendar, short events sit on top of longer ones.
+**Months run across the screen as columns, days down it as rows**, and each event is a block over its dates, coloured by its **Type**. Weekends are shaded, today is highlighted, and the header names the season you're in. Where a season starts and ends is set for your team when Yarmill sets up your account, so it follows your sport's calendar. On **Entire Group**, overlapping events sit side by side; on an athlete's calendar, short events sit on top of longer ones.
 
 - **◀ Today ▶** at the top right move through the months and bring you back to today.
 - **− and +** in the tool bar at the bottom zoom the wall: three levels, from a whole year on one screen to four months with every title in full.
@@ -26,8 +26,6 @@ The season's fixed points — camps, competitions, testing days, breaks — laid
 <Frame bleed="left right" caption="Zoomed in: full titles, and overlapping events side by side — here the squad's international break and two players' call-ups.">
   <img src="/images/season-calendar/wall-in.png" alt="The Season calendar zoomed in on November to January. Two parts are labelled: overlapping events, sit side by side — a squad international break shown next to two players' call-ups over the same days; and colour, comes from the event type — a league matchday block." />
 </Frame>
-
-{/* TODO(yarmill): verify — are season start dates configured per team? On AFC Richmond seasons are calendar years ("Season 2026"; 1 January marked as the start of season 2027). */}
 
 ## Add an event
 
@@ -89,8 +87,9 @@ Every field on an event, in the order the form shows them.
 </ParamField>
 
 <ParamField path="Attributes">
-  Tags for the event, from a list **configured for your team**.
-  {/* TODO(yarmill): verify what attributes are used for — none are configured on the demo group. */}
+  Tags for the event — a race category such as World Cup, European Cup or National Cup, or an
+  age category such as Seniors, Juniors or U18. The list is **set up for your team** when Yarmill
+  configures your account; many teams don't use attributes at all.
 </ParamField>
 
 <ParamField path="Note">
@@ -102,11 +101,10 @@ Every field on an event, in the order the form shows them.
   the bottom of the form.
 </ParamField>
 
-<ParamField path="Add document">
-  One of the document types your team has set up — for example, a training camp evaluation.
-  It's the document icon at the bottom of the form, on coaches' events only.
-  {/* TODO(yarmill): verify what adding a document creates, and that document types are configured per team. */}
-</ParamField>
+{/* TODO(yarmill): next version — "Add document" (the document icon in the form's footer) adds a
+document to an event. Beta, live only on the Czech Biathlon instance (coaches add a "Training camp
+evaluation" from a template to training camps); deliberately left out of this page until it ships
+more widely. See docs-guide/module-notes/season-calendar.md §8. */}
 
 <Frame bleed="left right top" caption="A camp with everything filled in.">
   <img src="/images/season-calendar/event-detail.png" alt="The Event detail for a winter training camp: title, type Training camp, dates, a location in Marbella, a hotel as accommodation, six attendees, and a note. Three parts are labelled: location, picked from a map search; accommodation, where the squad stays; and attendees, the whole group unless you change it." />
@@ -131,6 +129,8 @@ by the athlete.
 
 **Click an event to open it**, change what you need, and select **Save** (**Ctrl ↵**, or **⌘ ↵** on a Mac). To remove it, open the **⋯** menu and choose **Delete event** — it goes straight away, with an **Undo** in the message that follows.
 
+A group event opened from an athlete's calendar is read-only, but its **⋯** menu still has **Delete event**: there, it takes that athlete off the event — out of its **Attendees** and off their calendar — and leaves it in place for everyone else.
+
 ## Events in the Plan
 
 **Every event shows in the [Plan](/en/plan/plan) on each of its days**, for the athletes it's for and on the group's plan. It can't be changed there — edit it in the Season calendar.
@@ -147,15 +147,13 @@ by the athlete.
   <img src="/images/season-calendar/display-options.png" alt="The Display options panel over the wall, with a button for each event type and an Export to PDF button. Two parts are labelled: event types, click one to hide it; and export to PDF, the whole season on one page." />
 </Frame>
 
-{/* TODO(yarmill): document the Event library (tool bar, next to New event) once confirmed — it lists "Events calendar 2024" on the demo group; earlier notes describe it as ready-made sets of events to add in one go. */}
-
 ## What athletes see and do
 
 **An athlete sees their own calendar**: the group events they attend and their own — no group list, no **Entire Group**, nobody else's events.
 
-**Athletes can add their own events** — a family occasion, an exam, time off — with **New event**. Their form has no **Attendees** (the event is theirs) and no **Add document**. Their coach sees it on **Entire Group** and on the athlete's calendar, and can change it. A note on the event is a natural place for a question: *can I do Sunday's recovery session on my own?*
+**Athletes can add their own events** — a family occasion, an exam, time off — with **New event**. Their form has no **Attendees** — the event is theirs. Their coach sees it on **Entire Group** and on the athlete's calendar, and can change it. A note on the event is a natural place for a question: *can I do Sunday's recovery session on my own?*
 
-Group events open read-only for athletes.
+Group events open read-only for athletes. An athlete who isn't going can open one and choose **Delete event** from its **⋯** menu: they're taken off its attendees, and the event stays on everyone else's calendar.
 
 <Frame caption="An athlete's own event, open in their calendar: editable, and no Attendees — it's theirs.">
   <img src="/images/season-calendar/athlete-event.png" alt="The Season calendar as an athlete sees it, with no group list in the sidebar. An event the athlete created is open: Cousin's wedding, type Vacation, one day in December, in Manchester, with a note asking whether they can do the Sunday recovery session alone." />
