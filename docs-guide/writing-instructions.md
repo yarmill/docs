@@ -72,7 +72,7 @@ mental model:
 
 | Area | Question it answers | Modules |
 |---|---|---|
-| **Plan** | Season planning & structure | Plan; Season Calendar; Goals |
+| **Plan** | Season planning & structure | Plan; Season calendar; Goals |
 | **Reality** | What actually happened | Training Log; Attendance; Wellness questionnaire |
 | **Results** | Did it produce the effect? | Testing & Diagnostics; Competition Results |
 | **Analytics** | Insights that close the loop | Training data; Load & Readiness; sport-specific reports |
@@ -350,7 +350,7 @@ icon: "calendar-week"
 
 Short 1–2 sentence promise: what you'll have built by the end.
 
-<TutorialMeta audience="Coaches" time="6 min" modules={["Plan","Season Calendar"]} />
+<TutorialMeta audience="Coaches" time="6 min" modules={["Plan","Season calendar"]} />
 
 <Frame caption="The finished week — sessions across the microcycle, ready to publish.">
   <img src="/images/tutorials/plan-week/hero.png" alt="…" />
@@ -376,7 +376,7 @@ A one-line outcome + a 3–5 bullet "by the end you'll have…" list.
 </CardGroup>
 
 ## Reference
-- [Plan](/en/plan/plan) · [Season Calendar](/en/plan/season-calendar)
+- [Plan](/en/plan/plan) · [Season calendar](/en/plan/season-calendar)
 ```
 
 ### 5.2 Use cases (role stories)
@@ -536,7 +536,7 @@ content lives under `site/content/docs/` and URLs are `/en/…`. Target language
 - Self-contained sentences; no idioms or wordplay; no interpolated sentence fragments.
 - **UI labels are per-instance-language.** A Czech instance shows *Skutečnost*,
   *Plán*, *Termínovka*, *Docházka*, *Kartotéka* where English docs say Training Log,
-  Plan, Season Calendar, Attendance, Athlete Profile. English docs use the **canonical
+  Plan, Season calendar, Attendance, Athlete Profile. English docs use the **canonical
   EN module names** (§9) consistently — the Master Reference's name map becomes the
   translators' terminology table later, so never improvise synonyms.
 - Locale-neutral examples; note where dates/numbers/units localize.
@@ -562,7 +562,7 @@ content lives under `site/content/docs/` and URLs are `/en/…`. Target language
 - **Left side / right side** — text side vs. data side of a day's entry.
 - **Copy plan** — coach action: publish the sandbox plan to athletes.
 - **Import plan** — athlete action: copy the planned day into Reality.
-- **Season Calendar** — full-season events scaffold (camps, races, testing…).
+- **Season calendar** — full-season events scaffold (camps, races, testing…).
 - **Goals** — objectives with **key results** (initial/current/target).
 - **Attendance** — participation tracking (morning/afternoon).
 - **Wellness questionnaire (ASMR)** — short daily morning self-report.
@@ -605,7 +605,7 @@ Yarmill is Czech-built, so several labels get mistranslated; titles and prose mu
 established English sports-science wording:
 
 - **training session** — *not* "training unit" (a calque of *tréninková jednotka*).
-- **Season Calendar** — *not* "term calendar" / "deadline calendar" (*termínovka*).
+- **Season calendar** — *not* "Planner" (the old name), "term calendar" / "deadline calendar" (*termínovka*).
 - **group** — the organizing unit of athletes; *not* "team" (also in the glossary above).
 - Correct as-is and preferred: **watch / wearable**, **recovery**, **readiness**, **training
   volume**, **microcycle / mesocycle**, **resting heart rate (RHR)**, **heart rate variability

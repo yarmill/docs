@@ -38,7 +38,7 @@ Scale (2026): **50+ federations and clubs worldwide** — including Canada, Grea
 - **Team URL.** Login = email + password; the **team URL / workspace slug** (e.g. `biathlon-latvia`) is needed especially for the mobile app (the `.yarmill.com` part is pre-filled). The slug is usually the federation/club abbreviation and is in the confirmation email.
 - **Languages / accessibility.** [CONFIG] Available languages vary per instance (switch via avatar menu or mobile settings). [ROADMAP/CORE] Active work on accessibility — screen-reader support, zoom, captions, sign-language interpretation (demonstrated in the para/deaf multi-sport onboarding).
 - **Docs.** [CORE] Public user docs publish to `docs.yarmill.com`. The docs site is a custom **React/Next.js** app (statically exported, hosted on Netlify) — **not** Mintlify (that was removed). Authoring lives in the repo under `site/` (content) and `docs-guide/` (the writing guide + this reference).
-- **Dual UI (transition).** [ROADMAP/CORE] Two UI generations coexist while the new design rolls out: the **new left-rail shell** (menu groups *Planning*: Plan, Goals, Planner; *Journal*: Reality, Attendance, Athlete profiles, Results, Wellness questionnaire; left-rail icons for modules / Analytics / Medical; gear = Settings) and the **old top-menu UI** (REALITY · PLAN · ANALYTICS · ATTENDANCE · FILES · OTHER (Season review, Goals, Planner, Athlete profiles, Results, Wellness questionnaire, Medical module) · SETTINGS, with the Yollanda icon in the header). New-design modules so far: Goals, Medical, Wellness questionnaire; Planner has an interim design. Never describe navigation by shell — name the module.
+- **Dual UI (transition).** [ROADMAP/CORE] Two UI generations coexist while the new design rolls out: the **new left-rail shell** (menu groups *Planning*: Plan, Goals, Season calendar; *Journal*: Reality, Attendance, Athlete profiles, Results, Wellness questionnaire; left-rail icons for modules / Analytics / Medical; gear = Settings) and the **old top-menu UI** (REALITY · PLAN · ANALYTICS · ATTENDANCE · FILES · OTHER (Season review, Goals, Season calendar, Athlete profiles, Results, Wellness questionnaire, Medical module) · SETTINGS, with the Yollanda icon in the header). New-design modules so far: Goals, Medical, Wellness questionnaire, Season calendar. Never describe navigation by shell — name the module.
 
 ## 3. The customization principle (instances)
 
@@ -58,7 +58,7 @@ Scale (2026): **50+ federations and clubs worldwide** — including Canada, Grea
 
 | # | Area | "Question it answers" | Modules |
 |---|------|----------------------|---------|
-| 1.0 | **Plan** | Season planning & structure | Plan; Season Calendar; Goals |
+| 1.0 | **Plan** | Season planning & structure | Plan; Season calendar; Goals |
 | 2.0 | **Reality** | What actually happened | Training Log; Attendance; Wellness/ASMR |
 | 3.0 | **Results** | Did it produce the effect? | Testing & Diagnostics; Competition Results |
 | 4.0 | **Analytics** | Insights that close the loop | Training data; Load & Readiness; Shooting; Race; Test & Diagnostics reports |
@@ -71,7 +71,7 @@ Scale (2026): **50+ federations and clubs worldwide** — including Canada, Grea
 |---|---|---|
 | Training Log / Reality | **Skutečnost** | the daily diary |
 | Plan | **Plán** | planning module |
-| Season Calendar | **Termínovka** / "Planner" | events calendar; Plan + Planner are slated to merge [ROADMAP] |
+| Season calendar | **Termínovka** (formerly "Planner") | events calendar; EN UI label is **Season calendar** |
 | Goals | **Cíle** | objectives + key results |
 | Attendance | **Docházka** | participation tracking |
 | Analytics | **Analytika** | dashboards/reports |
@@ -79,7 +79,7 @@ Scale (2026): **50+ federations and clubs worldwide** — including Canada, Grea
 | Season review / Annual Training Cycle | **Hodnocení RTC** | RTC = Roční tréninkový cyklus |
 | Athlete Profile | **Kartotéka** / "Evidence" | athlete card |
 | Settings | **Nastavení** | incl. integrations + HR zones |
-| Other | **Ostatní** | overflow menu (Planner, Evidence, tabular modules) |
+| Other | **Ostatní** | overflow menu (Season calendar, Evidence, tabular modules) |
 | AI layer | **Yollanda** | also spelled "Jolanda/Yolanda" |
 
 [ROADMAP] A new UI is rolling out that moves the top menu to the **left** side; layout otherwise similar.
@@ -91,7 +91,7 @@ Scale (2026): **50+ federations and clubs worldwide** — including Canada, Grea
 ### 5.1 Plan [CORE mechanics, CONFIG fields]
 
 Coaches own the Plan; athletes own Reality. The plan is built **top-down** in nested views:
-1. **Season Calendar (Termínovka)** — the events scaffold (see 5.2).
+1. **Season calendar (Termínovka)** — the events scaffold (see 5.2).
 2. **Top-down** — whole season at once (verified EN view names: **Week | Goals | Top-down | Annual plan**): columns for **Mesocycles**, **Microcycles (Weeks)**, and **Days**, each holding a **theme/main goal** (*motiv*). Coaches use free text, colors, emojis. Events from the calendar **auto-appear** here and are locked (edited only in the calendar).
 3. **Goals (Motivy)** — a zoom to **4 weeks side-by-side** (same data, different view) for comparing Mondays/Tuesdays across a mesocycle.
 4. **Week view** — full detail per day, broken into **training phases** (e.g. morning/afternoon, or early-morning/morning/afternoon, or sport + S&C — [CONFIG] phase labels are configurable). This is the daily/weekly working view; coaches typically plan the next 1–2 weeks Fri–Sun.
@@ -112,9 +112,21 @@ All three are comparable; the **Season review / RTC** table shows annual-plan / 
 - Selecting an **individual athlete** and editing changes only **their** plan, visible to them immediately — used to individualize a copied group plan. From an individual you can also copy up to a group or to specific other athletes.
 - **Print/export to PDF**: left side and right side separately; layout (columns vs vertical), font size, include/exclude week goal; remembers settings. Left side is commonly printed for noticeboards.
 
-### 5.2 Season Calendar / Termínovka (Planner) [CORE]
+### 5.2 Season calendar / Termínovka [CORE]
 
-Full-season event scaffold. **Event types:** training camp, competition/race, training, vacation/holiday, testing, other. Per event: title, start/end, **location** (Google Maps search), participants (whole group or chosen athletes), notes, and an admin **lock**. Coaches plan team events; **athletes can add their own events** (e.g. family holidays). Can target sub-groups (e.g. national / B / C cadre). Events flow into every Plan view per day/week so context isn't lost. Often used as a coach↔athlete communication channel.
+EN UI label: **Season calendar** — the only name to use (formerly "Planner"; the route is still `/planner/calendar`). Main menu → **Planning**. Live-verified 12/2026 on AFC Richmond (coach + athlete sessions).
+
+- **The wall:** months as columns, days as rows, each event a block over its dates coloured by its **type**; weekends shaded, today highlighted; overlapping events split into **side-by-side lanes**. Header names the season ("Season 2026"); the next season's first day is marked ("Start of season 2027"). **◀ Today ▶** top right; floating **tool bar** at the bottom: **New event** (`N`) · **Event library** · **Display options** · zoom **− / +** (three levels: ~13 months on one screen → default ~10 → 4 months with full titles; the zoom resets on reload).
+- **Seasons** [CONFIG]: season start and end are part of the **instance setup**, done by Yarmill for each client (different for biathlon, football, swimming, water slalom…); neither clients nor their admins can change them. The demo instance uses calendar years.
+- **Event fields (form order):** Title · **Type** · **Date** (start → end; new = today) · **Location** (map search) · **Accommodation** (map search; house icon) · **Attendees** (only on Entire Group events; default = whole group) · **Attributes** [CONFIG] · Note · files (paperclip, "Attach file"). **Attributes** are tags set up by Yarmill during instance setup, on the client's request — e.g. race category (World Cup, European Cup, National Cup) or age category (Seniors, Juniors, U18, U17); most clients have none.
+- **Add document** [BETA — don't document yet]: a general framework for attaching documents to events; in production only on the **Czech Biathlon** instance, where coaches add a *Training camp evaluation* (template with pre-filled sections and a ranking table) to training camps. Coaches only. Revisit for the next version of the page.
+- **Types** [CONFIG]: demo list *Competition event, Competition, Training camp, Training, Vacation, Test, Other*, each with a fixed colour. No per-event recolour seen.
+- **Saving:** nothing is saved until **Create event** (Ctrl ↵ / ⌘ ↵); **Cancel** (Esc) discards. Open events have **Save**. Delete: **⋯ → Delete event** — immediate, with an **Undo** toast. (The old admin **lock** was removed from the product — never mention it.)
+- **Scope:** events made on **Entire Group** carry **Attendees** (untick the group row to clear, tick athletes); they show on Entire Group and on each attendee's calendar only, and are edited **only on Entire Group** — opened from an athlete's calendar they're read-only (coach and athlete alike), but ⋯ → **Delete event** is there **by design**: it removes that athlete from the event's attendees (how an athlete says "I'm not going") and leaves the event for everyone else. Events made **on an athlete's calendar** have no Attendees, belong to that athlete, show on their calendar + Entire Group, and are editable there by the coach and the athlete.
+- **Athletes** see only their own calendar (group events they attend + their own), no group list. They **can add their own events** (no Attendees) — e.g. time off, with a note as a question to the coach. Often used as a coach↔athlete communication channel.
+- **Plan:** every event shows in the Plan **on each of its days** (as a chip in the day's top field), for its attendees and on the group's plan — not for other athletes. Not editable there.
+- **Display options:** event-type chips (click to hide/show a type) · **Export to PDF** → one-page PDF of the season in the header, named "Season calendar - <group> - <season>.pdf".
+- **Event library** (tool bar): meant as a library of prepared events to import into the calendar, but **not used by any client** — leave it out of the docs.
 
 ### 5.3 Goals / Cíle [CORE]
 
@@ -258,7 +270,7 @@ Onboarding centers on a shared **Google Sheet template**. Key sheets:
 
 ## 9. Roadmap items mentioned [ROADMAP — time-sensitive]
 
-~~WHOOP integration~~ (shipped — see 5.11); pre-filling right-side cells from watch data; teaching Yollanda sport-specific notations + methodology docs + watch/sleep data; dedicated **training-shooting module**; special **trick-logging keyboard**; **voice-memo logging** with background transcription; attaching files at **season/goal level** (not just per day); merging **Plan + Planner**; new **left-side UI**; mobile **retroactive logging**; FIS/WSPL results integration expansion; file labels/tags expansion. Verify current status before relying on any of these.
+~~WHOOP integration~~ (shipped — see 5.11); pre-filling right-side cells from watch data; teaching Yollanda sport-specific notations + methodology docs + watch/sleep data; dedicated **training-shooting module**; special **trick-logging keyboard**; **voice-memo logging** with background transcription; attaching files at **season/goal level** (not just per day); merging **Plan + Season calendar**; new **left-side UI**; mobile **retroactive logging**; FIS/WSPL results integration expansion; file labels/tags expansion. Verify current status before relying on any of these.
 
 ---
 
