@@ -6,7 +6,7 @@ import { useEffect, useRef } from 'react';
  * Code-block enhancer (no fumadocs, no `pre` override in the MDX map).
  *
  * rehype-pretty-code emits `figure[data-rehype-pretty-code-figure] > pre > code`
- * with the Shiki token colours as inline `--shiki-light/--shiki-dark` vars. The
+ * with the Shiki token colors as inline `--shiki-light/--shiki-dark` vars. The
  * box styling lives in mdx.css; the copy button can't be CSS-only, so this client
  * enhancer decorates every code figure on the page exactly once:
  *   - adds a `.ym-code` class hook to the figure

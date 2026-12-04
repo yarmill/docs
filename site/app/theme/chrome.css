@@ -1,7 +1,7 @@
 /* ============================================================
    Yarmill Docs — app chrome (Linear-matched shell)
    Owns ONLY the app shell: layout grid, sidebar, top bar, TOC
-   restyle, mobile drawer. Colour/type come from tokens.css; this
+   restyle, mobile drawer. Color/type come from tokens.css; this
    file consumes the --ym-* contract and never redefines it.
    Motion follows the Emil Kowalski rules (ease-out entrances,
    faster exits, transform/opacity only, reduced-motion fallbacks).
@@ -14,7 +14,7 @@
    Headings carry scroll-margin-top: 88px so they clear the sticky top bar. */
 
 /* ---------- 404 / empty state ------------------------------
-   Rendered inside the shell (TopBar in header, this centred block in main).
+   Rendered inside the shell (TopBar in header, this centered block in main).
    On-brand, calm: oversized muted "404", short message, primary search button +
    secondary link, and a short list of popular pages. */
 .ym-notfound {
@@ -151,7 +151,7 @@
 
 /* ---------- Layout (Linear: fixed sidebar + offset main) ---
    DOM: .ym-shell > [ .ym-sidebar (fixed 280) , .ym-main (offset 280) ].
-   .ym-main holds the sticky top bar and a centred 1024px content wrapper;
+   .ym-main holds the sticky top bar and a centered 1024px content wrapper;
    the wrapper holds a row of article (flex, fills) + TOC (fixed 250). The
    article width therefore DERIVES from the grid (≈650 at the cap, wider when
    the TOC is hidden) — it is never hard-capped. */
@@ -170,7 +170,7 @@
 }
 .ym-shell[data-sidebar-collapsed='true'] .ym-main { margin-left: 0; }
 
-/* Centred content wrapper (Linear: 1024 cap, 24px gutters). */
+/* Centered content wrapper (Linear: 1024 cap, 24px gutters). */
 .ym-content {
   width: 100%;
   max-width: var(--ym-content-max);
@@ -191,9 +191,9 @@
   padding-block: 48px 64px;
 }
 /* Wide pages (mode: wide — homepage dashboard) drop the TOC (see page.tsx).
-   They keep the standard centred content wrapper, but cap the article to the
+   They keep the standard centered content wrapper, but cap the article to the
    reading measure and leave it LEFT-aligned so its left edge sits at the same
-   gutter as every other page — never centred in the main column. */
+   gutter as every other page — never centered in the main column. */
 .ym-shell #ym-page[data-full] { max-width: var(--ym-read); }
 
 /* TOC hidden site-wide (SHOW_TOC=false in page.tsx): with no rail to constrain
@@ -266,7 +266,7 @@
 .ym-shell b {
   font-weight: 600;
 }
-/* Lead/description paragraph under H1 — normal body text (same size/colour as
+/* Lead/description paragraph under H1 — normal body text (same size/color as
    the prose body; not an oversized subtitle). Generous gap below the title and
    before the body for breathing room (Linear). */
 /* NB: the title/lead/prose are nested inside the .ym-page-enter transition
@@ -290,7 +290,7 @@
 .ym-shell #ym-page :is(h1, h2, h3, h4) {
   scroll-margin-top: 88px;
 }
-/* Inline prose links: underlined, inherit text colour, hover → accent. */
+/* Inline prose links: underlined, inherit text color, hover → accent. */
 .ym-shell #ym-page .prose a:not(.not-prose):not([class*='ym-']) {
   color: inherit;
   text-decoration: underline;
@@ -519,7 +519,7 @@
   position: relative;
 }
 
-/* Active page link = colour only (Linear): brand-accent text, no background and
+/* Active page link = color only (Linear): brand-accent text, no background and
    no indicator bar. (Styled on `.ym-nav-link[data-active]` below.) */
 /* Child links share the section label's left padding (no extra indent); the
    fixed-width number column keeps every title aligned. */
@@ -563,7 +563,7 @@
     color: var(--ym-ink);
   }
 }
-/* Active = colour only (Linear is restrained): the page reads as dark ink +
+/* Active = color only (Linear is restrained): the page reads as dark ink +
    slightly heavier weight, NOT indigo, and no fill. */
 .ym-nav-link[data-active='true'] {
   background: transparent;
@@ -793,7 +793,7 @@
 
 /* ---------- TOC — "On this page" (Linear sliding indicator) -
    Mechanism: ONE continuous 2px vertical track runs the full height of the
-   list (`.ym-toc-list::before`), colour --ym-line. A SINGLE 2px --ym-accent
+   list (`.ym-toc-list::before`), color --ym-line. A SINGLE 2px --ym-accent
    bar (`.ym-toc-indicator`) is absolutely positioned inside the list and
    SLIDES (transform translateY + height) to the active item's box. No
    per-item borders anywhere. */

@@ -45,7 +45,7 @@ export const FIGURES = {
     ],
   },
 
-  // top of the window: the squad on one screen. The colours speak for themselves.
+  // top of the window: the squad on one screen. The colors speak for themselves.
   'group-overview': { src: 'group-overview.png', align: 'top', size: [3200, 1150] },
 
   // top-left: the export menu, open over the goals list

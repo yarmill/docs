@@ -105,12 +105,12 @@ the charts.
   intensity × time-in-zone). Set per team.
 - **ACWR (Acute:Chronic Workload Ratio):** mean load over the **last 7 days** ÷ mean load over
   the **last 28 days**. **Safe zone 0.8–1.3.** **< 0.8 = undertraining**; **> 1.3 = elevated
-  overtraining / injury risk**. The centrepiece of training-load analysis.
+  overtraining / injury risk**. The centerpiece of training-load analysis.
 - **Recovery indicators:** device-sourced metrics over a period — e.g. **resting HR**, **HRV**,
   **sleep duration**, **skin-temperature deviation**, **Oura readiness** / **Garmin Body
   Battery** — typically shown with a **7-day rolling average** against the **period average**.
 - **Wellness metrics (ASMR):** the daily questionnaire items — verified set **Sleep · Stress ·
-  Mood · Soreness · Fatigue** (+ Notes), each on a short labelled scale (e.g. `1 - Excellent` …
+  Mood · Soreness · Fatigue** (+ Notes), each on a short labeled scale (e.g. `1 - Excellent` …
   `4 - Bad sleep`). `[CONFIG]` exact items vary.
 - **Weekly-dashboard symbols** (reference legend): **✔ completed per plan** · **red dot = athlete
   note to address** · **red pencil = unfilled diary** · **coffee = day off** · **ambulance =
@@ -185,7 +185,7 @@ the charts.
   - **Comments table** — columns **Day · Athlete · Note · Edited**; **"No records"** when empty.
 - **Symbol legend (reference, behind "(the legend)" link):** **✔** completed as planned · **red dot**
   athlete note to address · **red pencil** unfilled diary · **coffee** day off · **ambulance**
-  illness/injury. `TODO(verify)` exact glyphs/colours behind the current "(the legend)" link.
+  illness/injury. `TODO(verify)` exact glyphs/colors behind the current "(the legend)" link.
 - **Weekly email** `[CONFIG] on/off`: an **email/share** icon sits top-right of the report (reference:
   the dashboard can be emailed every **Monday ~07:00**). `TODO(verify)` the on/off toggle's exact
   location/label and the email schedule in the current UI.
@@ -198,7 +198,7 @@ the charts.
 - **Load trend chart:** load per period per athlete; **dashed = plan**, **solid = reality**,
   plus a short **forecast** projected from the planned week.
 - **Load metric** `[CONFIG]`: sRPE / TRIMP / total training time (team setting; §4).
-- **Centrepiece — ACWR chart:** acute:chronic ratio (avg last 7 d ÷ avg last 28 d) plotted over
+- **Centerpiece — ACWR chart:** acute:chronic ratio (avg last 7 d ÷ avg last 28 d) plotted over
   time against the **0.8–1.3 safe zone** band — below = undertraining, above = elevated injury
   risk.
 - **Summary cards:** **current ACWR** · **time in safe zone** · **last week's load total** ·
@@ -273,7 +273,7 @@ the charts.
 
 ### 6.8 Yollanda chart insight (overlay, all charts)
 - **Trigger:** a small **Yollanda icon** on a chart or summary card.
-- **Behaviour:** opens/zooms → a plain-language **description** (axes, values) + an
+- **Behavior:** opens/zooms → a plain-language **description** (axes, values) + an
   **interpretation** of what the chart shows.
 - **Timing:** insights **computed overnight** — a newly enabled chart explains itself **from the
   next day**.
@@ -378,7 +378,7 @@ questions to the coach. (Confirmed 2026-06-15, *Pé Tomáš*; athlete report **b
 - **Insight latency:** Yollanda chart insights appear the **day after** a chart is enabled
   (overnight compute), not instantly.
 - **Athlete scope:** athletes never see group views or other athletes.
-- `TODO(verify)` mobile/PWA behaviour for charts (likely web-first; not observed).
+- `TODO(verify)` mobile/PWA behavior for charts (likely web-first; not observed).
 
 ## 12. Cross-module integration & data flow
 - **← Medical:** training-limitation **health status** → Team daily readiness; **illness/injury
@@ -416,7 +416,7 @@ questions to the coach. (Confirmed 2026-06-15, *Pé Tomáš*; athlete report **b
 - How **Training load (ACWR)**, **Recovery indicators**, and **Wellness** are reached in *this*
   instance (inside "Load and readiness" vs separate) — only the four dropdown labels exist here.
 - **Weekly-dashboard symbol glyphs** behind the **"(the legend)"** link in the current UI.
-- **ACWR summary-card** exact set and wording; behaviour with **< 28 days** of data.
+- **ACWR summary-card** exact set and wording; behavior with **< 28 days** of data.
 - **Report ATP** scope — whether volume/intensities/consistency/goals/results and the coach's
   written evaluation are inline or separate from the month-by-month table.
 - ~~**Athlete-side** Analytics surface (which reports, layout)~~ — **RESOLVED 2026-06-15 (athlete
@@ -425,7 +425,7 @@ questions to the coach. (Confirmed 2026-06-15, *Pé Tomáš*; athlete report **b
   **`/reporting/loadAthlete`** (vs coach `/reporting/medicalCheckTeam`), Filters scoped to self
   (Athlete = self / Season / Trend detail). See §3, §6.1, §6.6, §10. Still open: athlete-side
   report **bodies/layout** (`loadAthlete` body not opened).
-- **Mobile/PWA** chart behaviour.
+- **Mobile/PWA** chart behavior.
 - Empty/loading states for the not-yet-opened reports.
 - The **broader reference report catalog** (race analyses, test & diagnostics reports) on instances
   that configure them — not present in this biathlon instance's set.

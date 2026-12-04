@@ -23,7 +23,7 @@ a **hero**, **per-step annotated stills**, an optional **motion walkthrough**, a
    chrome with edge bleed + soft fade), clean brand backdrop. ~1600×1000 (16:10), PNG @2×.
 2. **Step still (annotated)** — a screen (or cropped region) with ONE focus callout: numbered
    badge, arrow/pointer, label pill, or spotlight/dim. ~1400×900 PNG @2×, or tight crop to the
-   region. Must support cropping/zoom to a feature without over-zooming (keep neighbour bleed).
+   region. Must support cropping/zoom to a feature without over-zooming (keep neighbor bleed).
 3. **Numbered step sequence** — 2-up / 3-up composite of several stills as a single image, each
    panel carrying a step number, for short flows that don't merit motion.
 4. **Motion walkthrough** — scripted cursor moves, click ripples, spotlight reveals, panel

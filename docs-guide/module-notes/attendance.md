@@ -129,7 +129,7 @@ schools**.
     (coffee-cup; default/rest) · **Excused** (circle-minus ⊖) · **Not excused** (circle-x ✕).
   - **Single daily mark:** one set of 4 buttons per day-cell — **no AM/PM split** observed in
     this instance (the AM/PM split is `[CONFIG]`; see §4).
-  - **who-can-edit:** coach. **Auto-save** behaviour is `TODO(verify)`.
+  - **who-can-edit:** coach. **Auto-save** behavior is `TODO(verify)`.
 - **Bulk "all present":** in a day-column's edit mode the **Entire Group row** also shows the
   4 buttons; pressing its **Present** button sets the whole group for that day at once. Bulk
   is therefore **per-day**, via the Entire Group row.
@@ -153,7 +153,7 @@ schools**.
 - Triggered by the top-right **Copy plan** button. `TODO(verify)` whether the dialog
   matches the Plan module's Copy plan dialog (destination athletes/group/week, source-day
   selection, weekly-goal checkbox, athlete selection) or is a reduced attendance-specific
-  variant. Key behavioural difference is confirmed: it fills Reality **only for athletes
+  variant. Key behavioral difference is confirmed: it fills Reality **only for athletes
   marked present**, **whole day only**.
 
 ### 6.4 Export
@@ -171,7 +171,7 @@ schools**.
 - **Mark attendance:** click a **day-column's "Edit"** link → the column enters edit mode
   (header → "Close") and each athlete's cell shows the 4 inline buttons → set each to
   **Present / Free / Excused / Not excused** (single daily mark; no AM/PM in this instance) →
-  click **Close** to exit. Totals and % recompute. `TODO(verify)` auto-save behaviour and
+  click **Close** to exit. Totals and % recompute. `TODO(verify)` auto-save behavior and
   whether any Activity-log entry is written.
 - **Bulk "all present":** in a day-column's edit mode, press the **Entire Group row's**
   **Present** button to set the whole group present for that day. Scope is **per-day**.
@@ -222,7 +222,7 @@ session without anyone self-logging.
   daily mark observed live); the master reference describes it, so it may be enabled in other
   instances. `TODO(verify)` the AM/PM layout where enabled.
 - Universal mechanics: the **Present / Free / Excused / Not excused** state set, **Week/Season**
-  views, the **present/missed/%** totals, and the **present-only, whole-day** behaviour of
+  views, the **present/missed/%** totals, and the **present-only, whole-day** behavior of
   attendance-based Copy plan.
 - `TODO(verify)` whether the state labels or % calculation rules vary by instance.
 
@@ -236,7 +236,7 @@ session without anyone self-logging.
   remains whole-day — verify partial-day handling there; `TODO(verify)`.)
 - **Coaches-only editing:** athletes in these groups don't maintain their own attendance.
 - `TODO(verify)` % attendance handling of a partial day where the `[CONFIG]` AM/PM split is enabled.
-- `TODO(verify)` mobile behaviour for the Attendance grid.
+- `TODO(verify)` mobile behavior for the Attendance grid.
 - `TODO(verify)` empty/loading/error states.
 
 ## 12. Cross-module integration & data flow
@@ -258,7 +258,7 @@ session without anyone self-logging.
 | 2 | Day-column edit mode (inline buttons) | `/attendance/week`, click a day-column's **Edit** link | Column in edit mode (header → **Close**); every athlete cell + Entire Group row shows the **4 state buttons**. | corner-zoom+callouts | "Click a day's Edit to mark inline: Present, Free, Excused, or Not excused." | "Edit"→"Close" toggle · the 4 buttons (Present ✓ · Free cup · Excused ⊖ · Not excused ✕) · Entire Group row = bulk set | corner-zoom; bleed left+bottom; fade; horizontal callout pills | high |
 | 3 | Bulk set via Entire Group row | `/attendance/week`, a day-column in **Edit** mode, focus the Entire Group row | Entire Group row's 4 buttons visible; **Present** highlighted (sets whole group for that day). | corner-zoom+callouts | "Set the Entire Group row to Present to mark everyone present for that day." | Entire Group row (grid icon) · **Present** button · "per-day, whole group" | corner-zoom; fade; horizontal callout pills | medium |
 | 4 | Season view | `/attendance/season` (Week\|Season → Season) | Season view; year selector at 2026; Jan–Dec columns + totals. **Ideally** a season with marks (else totals 0/0/-). | full-window | "Switch to Season for the month-by-month, long-run participation picture." | Week\|Season toggle · year selector · Jan–Dec columns · Total present / Total missed / % | full-window; classic UI; traffic lights; no fade | medium |
-| 5 | Export menu | `/attendance/week`, click the export pill (download icon + chevron) | Export dropdown open, showing "Monthly export to XLSX" item; button labelled "Export to PDF". | modal/popover | "Export attendance as a PDF or a monthly Excel (XLSX) file." | "Export to PDF" · "Monthly export to XLSX" | corner-zoom or modal/popover; fade; horizontal callout pills | medium |
+| 5 | Export menu | `/attendance/week`, click the export pill (download icon + chevron) | Export dropdown open, showing "Monthly export to XLSX" item; button labeled "Export to PDF". | modal/popover | "Export attendance as a PDF or a monthly Excel (XLSX) file." | "Export to PDF" · "Monthly export to XLSX" | corner-zoom or modal/popover; fade; horizontal callout pills | medium |
 | 6 | Copy plan (from Attendance) | `/attendance/week`, **Copy plan** button (top-right, magenta — confirmed present) | Copy plan dialog with present-only athletes selected. **blocked: needs populated plan** | modal/popover | "Copy plan fills Reality only for athletes marked present that day." | "present athletes only" · "whole day" | modal/popover; dark overlay; self-contained | low |
 
 ## 14. Open questions / TODO(verify)
@@ -281,13 +281,13 @@ Still open:
 - **Export** scope/contents per format (week vs season, marks vs %); any further menu items.
 - Whether the **Copy plan** dialog mirrors Plan's or is a reduced attendance-specific variant.
 - Any **athlete-side** read-only view of their own attendance.
-- Does Attendance write to any **Activity log**? **Mobile** behaviour? Loading/error states.
+- Does Attendance write to any **Activity log**? **Mobile** behavior? Loading/error states.
 
 ## 15. Source log
 - **Master reference (§5.5 Attendance / Docházka):** the morning/afternoon split; the four
   states; bulk "all present"; per-period and per-season %; **Week | Season** views; per-day
   **Edit**; columns **Total present / Total missed / %**; the present-only, whole-day
-  behaviour of attendance-based Copy plan; the "young kids / sport schools, don't self-log,
+  behavior of attendance-based Copy plan; the "young kids / sport schools, don't self-log,
   not for self-loggers" positioning; reporting to agencies/schools. Reference §5.4 confirms
   the overwrite risk for self-loggers. **Confidence: high** on these mechanics.
 - **Observed live (2026-06-15, classic UI, group National Team):** routes

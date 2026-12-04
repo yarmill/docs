@@ -6,8 +6,8 @@ import { ZoomImage } from './ZoomImage';
  *
  * The image's `src`/`alt` are read from the MDX child element's props, then
  * rendered through <ZoomImage>, which reproduces Linear's FLIP zoom (the image
- * grows from its in-page box to a centred, viewport-fitted size on a
- * page-coloured canvas). The caption stays put — only the image zooms.
+ * grows from its in-page box to a centered, viewport-fitted size on a
+ * page-colored canvas). The caption stays put — only the image zooms.
  */
 function findImageProps(node: ReactNode): { src: string; alt: string } | null {
   let found: { src: string; alt: string } | null = null;

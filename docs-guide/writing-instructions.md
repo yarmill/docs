@@ -550,6 +550,11 @@ content lives under `site/content/docs/` and URLs are `/en/…`. Target language
 
 ## 9. Terminology & house style
 
+**American English, always.** Every Yarmill surface — docs, UI copy, figure callouts, alt
+text, internal notes — uses **US spelling**: color, behavior, center, canceled, labeled, gray,
+organize, program, neighbor. Never British (*colour, behaviour, centre, cancelled, labelled,
+grey, organise, programme*). Spelling baked into a figure's callouts counts too.
+
 **Glossary — canonical EN terms (verified against the Master Reference):**
 
 - **Instance** — a customer's configured Yarmill environment at its own **team URL**
@@ -691,6 +696,7 @@ instead of inferring — and **ask for it before drafting** (§0). The loop:
 
 ## 11. Pre-publish checklist
 
+- [ ] American English throughout — prose, captions, alt text and figure callouts (§9).
 - [ ] Facts follow the order of truth (§10): chat-provided details win, Master
       Reference fills the rest; tags respected.
 - [ ] "Suggested Master Reference updates" block included (or an explicit "nothing

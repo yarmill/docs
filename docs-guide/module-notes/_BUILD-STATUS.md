@@ -138,7 +138,7 @@ Cleanup still pending: stray "New event" 15/06/2026 on Lisa's Planner (manual 1-
   Adam** (reality log), **Em Krystof** (wellness) for data-dependent checks + shots.
 - **Skill:** `yarmill-screenshot` needs a focused polish pass before rendering more visuals
   (rules + TODO already in its SKILL.md: full-window vs corner-zoom; horizontal non-overlapping
-  callouts; real-icon preview; design-token rounding; neighbour bleed; no over-zoom).
+  callouts; real-icon preview; design-token rounding; neighbor bleed; no over-zoom).
 
 ## Inputs / sources
 - Template: `docs-guide/module-notes/_TEMPLATE.md` · Gold standard: `docs-guide/module-notes/medical-module.md` · Review gate:

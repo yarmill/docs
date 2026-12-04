@@ -57,7 +57,7 @@ join up with the federation systems already in use.
   athlete-editable (e.g. shirt/short/shoe sizes, passport). **Note:** athlete-editability is a
   **per-field configuration** — the name/DOB/gender/notes-editable, email/status-locked set
   above is **this instance shown**, not a universal default. `TODO(verify)` exactly how a
-  non-editable field renders to an athlete (hidden vs greyed/locked) — Lisa's read-only fields
+  non-editable field renders to an athlete (hidden vs grayed/locked) — Lisa's read-only fields
   simply lacked a pencil.
 - **Admin / staff:** `[CONFIG]` defines the section/field structure, field types, labels, and
   per-field edit permissions. `TODO(verify)` whether this is self-serve in Settings or set up
@@ -139,7 +139,7 @@ join up with the federation systems already in use.
 
 ### 6.2 Athlete card — Personal info (always present)
 - Layout: above the section, a **header band** with a round avatar + full name + email + a role
-  pill (e.g. "Athlete"). Below it, the **Personal info** panel (person icon) of labelled fields;
+  pill (e.g. "Athlete"). Below it, the **Personal info** panel (person icon) of labeled fields;
   most fields edited **in place** via a **pencil**, but **Email and Status have no pencil**
   (read-only here). Confirmed live on Kroczek Tomiš's card (light UI).
 - Fields (values observed live in this instance):
@@ -169,7 +169,7 @@ join up with the federation systems already in use.
 > **Not verified live (2026-06-15):** the demo instance (National Team / Kroczek Tomiš)
 > configures **only Personal info** — no equipment / sports-info / body-measurement / contacts /
 > external-ID (IBU ID) sections were present. Everything below is **reference-only**; the
-> additional-section UI (panels vs tabs vs accordion), external-ID behaviour, and non-text field
+> additional-section UI (panels vs tabs vs accordion), external-ID behavior, and non-text field
 > types could NOT be observed and remain `[CONFIG]` / `TODO(verify)`. Do not assert as observed.
 >
 > **Update 2026-07-15 (customer screenshot, Biathlon Canada):** the **IBU ID** external-ID field
@@ -199,11 +199,11 @@ join up with the federation systems already in use.
 
 ### 6.4 In-place field editor (pencil)
 - Trigger: the **pencil** next to a field.
-- Behaviour: opens the field for editing inline; enter value; save. `TODO(verify)`
+- Behavior: opens the field for editing inline; enter value; save. `TODO(verify)`
   save/cancel vs auto-save, keyboard handling, and whether code-list fields open a searchable
   dropdown.
 - `TODO(verify)` whether any change is written to an Activity/change log (Medical has one; the
-  card's logging behaviour is unconfirmed).
+  card's logging behavior is unconfirmed).
 
 ## 7. Actions & interactions
 - **Select athlete** (coach): open a card from the list.
@@ -216,7 +216,7 @@ join up with the federation systems already in use.
 - **Correct data** (coach): fix a name or club directly from the card.
 - `TODO(verify)` whether there is an add-athlete / invite action on this screen or whether
   athletes are created only via registration/invite (§8 onboarding).
-- `TODO(verify)` Activity/change-log behaviour for edits.
+- `TODO(verify)` Activity/change-log behavior for edits.
 
 ## 8. User journeys / flows (per role)
 - **Athlete — first-run setup (reference §8 onboarding):**
@@ -320,7 +320,7 @@ join up with the federation systems already in use.
 - **Edit mechanics:** the in-place editor was **not opened** (avoided editing live data) —
   save/cancel vs auto-save-on-blur; confirmation; whether edits hit an Activity/change log; how
   code-list fields render in the pencil editor.
-- **Athlete read-only fields:** rendered hidden vs greyed/locked.
+- **Athlete read-only fields:** rendered hidden vs grayed/locked.
 - **Field types on the card:** which of text/date/code-list/file (and calculated/mandatory)
   actually apply to the card vs only tabular modules.
 - **File fields:** upload flow, accepted types/size, relationship to the Files module.
@@ -344,7 +344,7 @@ group "National Team" (7 athletes) · athlete "Kroczek Tomiš" · classic top-na
   no pencil; code-list value "Active")**, Notes (pencil). The in-place pencil pattern is
   confirmed; the editor itself was not opened.
 - **Only Personal info is configured** in this instance — no additional sections, so
-  additional-section UI, external-ID behaviour, and non-text field types are unverified.
+  additional-section UI, external-ID behavior, and non-text field types are unverified.
 
 **Clean-athlete live verification — 2026-06-15** (we.yarmill.com · athlete *Simpson Lisa* ·
 role Athlete · classic top-nav · own/clean session). Confirmed:

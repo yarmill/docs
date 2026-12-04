@@ -7,7 +7,7 @@ import type { PrevNext as PrevNextData } from '@/lib/nav';
  * (lib/nav `getPrevNext`). Left-aligned "Previous", right-aligned "Next".
  *
  * The anchors carry `data-prevnext="prev|next"` so the global keyboard layer
- * (useShortcuts) can resolve the current page's neighbours straight from the DOM
+ * (useShortcuts) can resolve the current page's neighbors straight from the DOM
  * for the `[` / `]` shortcuts — no extra context plumbing.
  */
 export function PrevNext({ prev, next }: PrevNextData) {

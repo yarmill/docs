@@ -17,7 +17,7 @@ import '@/app/theme/chrome.css';
  *
  * Not-found boundaries render against the root layout only, so `[lang]/layout`
  * does not supply <DocsShell> here. We mount the shell ourselves and fill the
- * same grid areas a real page does — a <TopBar> in `header` and a centred empty
+ * same grid areas a real page does — a <TopBar> in `header` and a centered empty
  * state in `main` (no TOC). chrome.css is imported here because the root layout
  * does not load it.
  */

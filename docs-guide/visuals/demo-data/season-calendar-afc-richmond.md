@@ -4,7 +4,7 @@ The demo data behind the Season calendar page's figures. **Seeded 2026-12-02** o
 (group 14), coach **Ted Lasso**, athlete **Jamie Tartt** — see [`../demo-cast.md`](../demo-cast.md)
 for the cast and the write scope. The data itself lives in
 [`../tooling/seed/season-calendar.mjs`](../tooling/seed/season-calendar.mjs); the tables below
-are generated from it. Product behaviour: [`../../module-notes/season-calendar.md`](../../module-notes/season-calendar.md).
+are generated from it. Product behavior: [`../../module-notes/season-calendar.md`](../../module-notes/season-calendar.md).
 
 ```
 node seed.mjs season-calendar            # squad + athlete events (coach session)
@@ -31,7 +31,7 @@ end, then the summer break.
 - **Squad events never share a day**, so overlaps on the wall are deliberate: athlete events
   on top of squad events (Jamie's rehab over September's matchdays; the call-ups on the
   November break).
-- **Type colour does the talking** — every type the team has is used at least once.
+- **Type color does the talking** — every type the team has is used at least once.
 - **Locations are real places**, because the field is a map search.
 
 **Coherence with the Medical seed:** Jamie's ankle sprain happens at MD3 (Sun 6 Sep, home);

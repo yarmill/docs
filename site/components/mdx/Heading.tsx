@@ -40,7 +40,7 @@ export function Heading({
 
   async function copyLink(e: React.MouseEvent<HTMLAnchorElement>) {
     // Let the browser still update the URL hash / scroll (native anchor
-    // behaviour) — we only add the clipboard copy + confirmation on top.
+    // behavior) — we only add the clipboard copy + confirmation on top.
     const url =
       typeof window !== 'undefined'
         ? `${window.location.origin}${window.location.pathname}#${id}`
@@ -48,7 +48,7 @@ export function Heading({
     try {
       e.preventDefault();
       await navigator.clipboard.writeText(url);
-      // Keep the navigation behaviour we just suppressed.
+      // Keep the navigation behavior we just suppressed.
       window.history.replaceState(null, '', href);
       document.getElementById(id!)?.scrollIntoView();
     } catch {

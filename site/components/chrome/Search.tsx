@@ -36,7 +36,7 @@ import { getRecents, type RecentPage } from '@/lib/recents';
  * visited, from localStorage). Once the user types, it switches to full search
  * results. Keyboard nav (↑/↓/Enter) runs across whichever combined list is shown.
  *
- * A11y: dialog role + aria-modal, labelled input, focus trap, body scroll
+ * A11y: dialog role + aria-modal, labeled input, focus trap, body scroll
  * lock, focus restored to the trigger on close. Open animation is fade +
  * slight scale/translate (transform/opacity only, ≤200ms); reduced-motion
  * falls back to a fade. Full keyboard nav (↑/↓/Enter/Esc).
@@ -327,7 +327,7 @@ function SearchDialog({ onClose }: { onClose: () => void }) {
   );
 
   // Scroll to an in-page section (empty-state "On this page"). We close first,
-  // then jump to the anchor; honours the page's scroll-margin-top so the heading
+  // then jump to the anchor; honors the page's scroll-margin-top so the heading
   // clears the sticky top bar. Also reflect it in the URL hash.
   const goSection = useCallback(
     (id: string) => {

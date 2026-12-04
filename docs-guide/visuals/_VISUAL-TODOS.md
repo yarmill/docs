@@ -35,7 +35,7 @@
 ## season-calendar — DONE (2026-12-02)
 > Shot on the live app from the seeded AFC Richmond 2026/27 season, coach **Ted Lasso** and
 > athlete **Jamie Tartt** (the athlete's own event created from the athlete's session). The June plan on the
-> National Team / Simpson Lisa cast (year-wall, auto-draft toast, recolour palette, Events
+> National Team / Simpson Lisa cast (year-wall, auto-draft toast, recolor palette, Events
 > box) is retired. Re-shootable end to end: `tooling/seed/season-calendar.mjs` +
 > `seed/season-calendar-lib.mjs` (data; `seedOwn()` for the athlete's event) ·
 > `capture/season-calendar.mjs` · `figures/season-calendar.mjs`.
@@ -111,7 +111,7 @@
 
 ### attendance — Export menu   [modal/popover]   ☐
 - Go to: `/attendance/week`, click the export pill (download icon + chevron) (role: coach)
-- State: export dropdown open — shows "Monthly export to XLSX" item; button labelled "Export to PDF".
+- State: export dropdown open — shows "Monthly export to XLSX" item; button labeled "Export to PDF".
 - Capture: the export pill + open dropdown menu.
 - Callouts: "Export to PDF" → button · "Monthly export to XLSX" → menu item
 - Post-process: corner-zoom or modal/popover; fade; horizontal callout pills.
@@ -216,6 +216,6 @@
   → **ingest `/api/data/files`** (register the descriptor + source object). Emphasis that the
   file stream never touches the Ingest API.
 - **Blocked** on the same gap as the page itself: step 1's endpoint/auth is undocumented, so the
-  first box can't be labelled accurately yet. Draw it once that's confirmed.
+  first box can't be labeled accurately yet. Draw it once that's confirmed.
 - Lands in: images/api-reference/file-flow.png  →  used by
   en/api-reference/register-a-file.mdx (hero)

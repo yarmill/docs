@@ -46,8 +46,8 @@ function isOverlayOpen(): boolean {
   );
 }
 
-/** Resolve a PrevNext neighbour href from the rendered anchors. */
-function neighbourHref(which: 'prev' | 'next'): string | null {
+/** Resolve a PrevNext neighbor href from the rendered anchors. */
+function neighborHref(which: 'prev' | 'next'): string | null {
   const a = document.querySelector<HTMLAnchorElement>(`a[data-prevnext="${which}"]`);
   return a?.getAttribute('href') ?? null;
 }
@@ -117,7 +117,7 @@ export function useShortcuts() {
 
       // `[` / `]` → prev / next page.
       if (e.key === '[') {
-        const href = neighbourHref('prev');
+        const href = neighborHref('prev');
         if (href) {
           e.preventDefault();
           router.push(href);
@@ -125,7 +125,7 @@ export function useShortcuts() {
         return;
       }
       if (e.key === ']') {
-        const href = neighbourHref('next');
+        const href = neighborHref('next');
         if (href) {
           e.preventDefault();
           router.push(href);

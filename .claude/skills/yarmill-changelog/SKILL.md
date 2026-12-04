@@ -76,7 +76,7 @@ cd site && node scripts/linear-curate.mjs timeline 2026-05   # or a YYYY-MM-DD s
   the other as a secondary `##`).
 - **Minor-item windowing:** each post sweeps up the Improvements/Fixes that shipped **since the
   previous post's date** (not the month). Assigning a date to one post shifts which minor items
-  land in its neighbours — process newest→oldest and track the boundary.
+  land in its neighbors — process newest→oldest and track the boundary.
 
 ### 5. Draft each post (LLM editorial)
 - **Translate** Czech → English; rewrite engineer-speak into what a *user* gained.
@@ -88,7 +88,7 @@ cd site && node scripts/linear-curate.mjs timeline 2026-05   # or a YYYY-MM-DD s
   important capability in Improvements (Improvements = genuinely minor items only).
 - **Benefit / jobs-to-be-done framing** for features: name real use cases + concrete terms a
   coach knows (VALD → CMJ trends, pre-season testing, L/R asymmetry; name devices).
-- **Instance-specific behaviour** → `<Info>` ("connected per team"), never stated as universal.
+- **Instance-specific behavior** → `<Info>` ("connected per team"), never stated as universal.
 - **Voice:** Linear's register — imperative, benefit-first, concrete, calm, no fluff. Pattern:
   set up the context/problem, then "Now …" delivers the change + benefit. **No ellipses.**
   Polish with `anthropic-skills:yarmill-copy` if needed.
@@ -164,5 +164,5 @@ Sailing/Planner-v2 correctly excluded (per-client / unreleased).
 ## Do not
 - Don't publish without a human PR review. Don't announce unreleased/`v2`/`beta` work.
 - Don't include per-client/instance config or internal plumbing. Don't bury major features in
-  Improvements. Don't state instance-specific behaviour as universal. Don't use ellipses.
+  Improvements. Don't state instance-specific behavior as universal. Don't use ellipses.
 - Don't edit anything under `internal/`. Don't commit secrets or the `.cache/`.

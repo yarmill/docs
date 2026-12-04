@@ -45,7 +45,7 @@ that's configured-per-team — the less Claude has to ask.
 ## Your part
 
 - **Give a walkthrough** when asked — it's the difference between accurate docs and guesses.
-- **Answer the configurability question:** is a field/behaviour true for everyone, or set up
+- **Answer the configurability question:** is a field/behavior true for everyone, or set up
   per team? When unsure, say so — Claude will mark it as configurable.
 - **Review the draft.** Claude flags what it couldn't verify with `TODO(yarmill)` comments;
   those are your cue to confirm or correct.
