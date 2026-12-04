@@ -31,7 +31,7 @@
   display: inline-flex;
   align-items: center;
   height: 1em;
-  /* Vertically centre on the heading's first line box. */
+  /* Vertically center on the heading's first line box. */
   margin-top: 0.18em;
   color: var(--ym-faint);
   text-decoration: none;
@@ -283,7 +283,7 @@
 }
 /* The description usually renders as a <p>, which the prose rule
    (`#ym-page :where(p, li)`, specificity 1,0,1) would otherwise pull to 15px and
-   the darker prose-text colour. Re-assert the card's lighter 14px text on the
+   the darker prose-text color. Re-assert the card's lighter 14px text on the
    inner element with enough specificity (#ym-page + class + element = 1,1,1). */
 .ym-shell #ym-page .ym-card-body :where(p, li) {
   font-size: 14px;
@@ -349,7 +349,7 @@
   width: 22px;
   height: 22px;
   border-radius: 999px;
-  /* V1 shape (filled circle + connector) with V6's soft indigo-tint colour.
+  /* V1 shape (filled circle + connector) with V6's soft indigo-tint color.
      The tint is translucent in dark mode, so layer it over an opaque page-bg
      fill — otherwise the connector line shows through the badge. */
   background-color: var(--ym-bg);
@@ -358,7 +358,7 @@
   font-size: 12px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
-  /* Ring in the page colour so the connector line doesn't run up to it. */
+  /* Ring in the page color so the connector line doesn't run up to it. */
   box-shadow: 0 0 0 4px var(--ym-bg);
 }
 .ym-step-title {
@@ -390,7 +390,7 @@
 }
 /* ---- The backdrop a product screenshot sits on ----
    The PNG carries only the app window — its corner, hairline and shadow, on
-   transparency — so the colour behind it is ours to set here. That keeps one
+   transparency — so the color behind it is ours to set here. That keeps one
    asset per figure serving both themes, and lets the treatment be retuned
    without re-rendering a single image.
      light — "Paper": flat near-white, quiet enough to disappear
@@ -451,7 +451,7 @@
 }
 /* ---- Click-to-zoom (Linear-style, ZoomImage.tsx) ----
    The in-page image IS the zoomed element — clicking transforms that same
-   `<img>` to a centred, viewport-fitted size (no clone, so no swap and no
+   `<img>` to a centered, viewport-fitted size (no clone, so no swap and no
    flash) while this body-portal overlay fades in behind it. Transforms +
    opacity are driven inline by the component; this file styles the surfaces. */
 .ym-zoom-trigger {
@@ -488,7 +488,7 @@
 /* video frames play natively — no zoom affordance */
 .ym-frame-media:has(video)::after { display: none; }
 
-/* Open state — page-coloured full-screen canvas behind the enlarged image. */
+/* Open state — page-colored full-screen canvas behind the enlarged image. */
 .ym-zoom-overlay {
   position: fixed;
   inset: 0;
@@ -497,7 +497,7 @@
   cursor: zoom-out;
   opacity: 0; /* WAAPI fades this in; avoids a one-frame flash on mount */
 }
-/* "esc" hint pill, bottom-centre (matches Linear). */
+/* "esc" hint pill, bottom-center (matches Linear). */
 .ym-zoom-esc {
   position: fixed;
   left: 50%;
@@ -858,7 +858,7 @@
    11. Prose element details
    Scoped to #ym-page .prose so id-specificity (1,0,2) beats any
    leftover preset rules without !important. Base p/li/h1–h3 and
-   prose-link colour live in chrome.css (tokens) — NOT re-styled
+   prose-link color live in chrome.css (tokens) — NOT re-styled
    here. This section owns the elements chrome.css doesn't cover:
    code, lists, blockquote, hr, tables, bare images.
    ============================================================ */
@@ -876,7 +876,7 @@
 /* Rich blocks (media + components) breathe more than flowing text — Linear
    keeps paragraphs tight (~16) but floats images/components with more room.
    margin-block (not just top) so they get space AFTER as well, collapsing
-   cleanly with neighbouring margins. */
+   cleanly with neighboring margins. */
 .ym-shell #ym-page .prose > :where(
   .ym-callout,
   .ym-steps,
@@ -1230,7 +1230,7 @@
 }
 .ym-shell #ym-page .ym-row::marker { content: none; }
 /* The list renders inside `.prose`, whose `ul/li` rules (disc bullets, marker
-   colour, per-item margin) outrank the `.ym-rows` selectors above. Re-assert
+   color, per-item margin) outrank the `.ym-rows` selectors above. Re-assert
    with a `.prose`-scoped selector that wins on specificity. */
 .ym-shell #ym-page .prose .ym-rows { list-style: none; }
 .ym-shell #ym-page .prose .ym-row { margin: 0; }

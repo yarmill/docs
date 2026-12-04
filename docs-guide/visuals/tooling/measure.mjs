@@ -27,7 +27,7 @@ window.edge = (src, yFrom, yTo, xFrom, xTo) => new Promise((res) => {
     ctx.drawImage(img, 0, 0);
     const d = ctx.getImageData(xFrom, yFrom, xTo - xFrom, yTo - yFrom).data;
     const w = xTo - xFrom, h = yTo - yFrom;
-    // background = the dominant colour in the band's right-hand quarter
+    // background = the dominant color in the band's right-hand quarter
     const counts = new Map();
     for (let y = 0; y < h; y++) for (let x = Math.floor(w * 0.75); x < w; x++) {
       const i = (y * w + x) * 4;

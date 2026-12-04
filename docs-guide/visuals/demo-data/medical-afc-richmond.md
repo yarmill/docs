@@ -3,7 +3,7 @@
 The demo data to create in the **Medical module (Injuries & Illnesses)** for the AFC Richmond
 group before re-shooting the Medical page visuals. See [`../demo-cast.md`](../demo-cast.md) for the cast
 and the write-scope rule: **Ted Lasso** is the coach, **Jamie Tartt** the athlete (and the
-athlete login), **Rebecca Welton** the admin. Field-by-field behaviour is in
+athlete login), **Rebecca Welton** the admin. Field-by-field behavior is in
 [`../../module-notes/medical-module.md`](../../module-notes/medical-module.md).
 
 > **PROPOSAL — not seeded.** Nothing below exists in the live app yet. Unlike the Goals set
@@ -32,9 +32,9 @@ stop reading.
 | 🟢 — | **McAdoo Isaac** | *No health problems* | – |
 | 🟢 — | **Bumbercatch Moe** | *No health problems* | – |
 
-That single frame carries all three pill colours, an overdue return in red, a `–` in the
+That single frame carries all three pill colors, an overdue return in red, a `–` in the
 expected-return column, an illness next to injuries, a stacked two-problem cell, and the
-greyed empty state twice. Ted Lasso and Rebecca Welton don't get rows.
+grayed empty state twice. Ted Lasso and Rebecca Welton don't get rows.
 
 ## Jamie Tartt — the lead athlete
 

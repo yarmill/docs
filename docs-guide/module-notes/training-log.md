@@ -60,9 +60,9 @@ what makes the rest of Yarmill answer back.
   labels may be Czech — flag instance-specific labels rather than asserting English ones.
 - **Left (text) side:** structured description in the athlete's own words per **training
   phase** (e.g. *daily goal*, *morning*, *afternoon* — `[CONFIG]` phase labels). Supports
-  formatting: bullets (`- `), colours/highlight, emojis, links.
+  formatting: bullets (`- `), colors/highlight, emojis, links.
 - **Right (data) side:** numeric values per row (minutes, km, reps, load, zones, shots…),
-  laid out **Mon–Sun + a Total column**. Some rows are **auto-calculated and locked/greyed**
+  laid out **Mon–Sun + a Total column**. Some rows are **auto-calculated and locked/grayed**
   (sums); the Total column sums the week. Numbers are entered **manually**. **Live-verified
   (2026-06-15):** the Reality data grid **mirrors the Plan grid** — same configured rows seen
   on Simpson Lisa: *Dny zatížení, Jednotky zatížení, Soucet pater test, Patra, Dny nemoci,
@@ -130,13 +130,13 @@ what makes the rest of Yarmill answer back.
 - **Fields (left / text side):** one rich-text box **per phase** `[CONFIG]` (e.g. daily goal /
   morning / afternoon). `type: rich text · default empty · who-can-edit: athlete (coach w/ permission) · auto-save: yes`.
 - **Fields (right / data side):** one row per configured metric, columns **Mon–Sun + Total**.
-  `type: number (units per row) · default empty · validation: numeric · who-can-edit: athlete (coach w/ permission) · auto-save: yes`. **Calculated rows render greyed/locked** (e.g. weekly sums, Total column).
+  `type: number (units per row) · default empty · validation: numeric · who-can-edit: athlete (coach w/ permission) · auto-save: yes`. **Calculated rows render grayed/locked** (e.g. weekly sums, Total column).
 - **Fields (extra, on the day card) `[CONFIG]`:** **RPE** `0–10, separate AM and PM inputs`
   (live-verified on the day card) · **mental condition** (in the ⋯ menu; appears inline on the
   day card when configured). {/* TODO(yarmill): confirm exact widget/scale for the "mental condition" value */}
 - **States:** **empty** (a day not yet logged — blank fields; in the coach Weekly Dashboard
   it reads as a red-pencil "unfilled diary"); **filled** (text + numbers, green save indicator);
-  **locked** (calculated rows greyed); **outside-window** (older days not editable per backfill `[CONFIG]`). {/* TODO(yarmill): confirm exact empty-day and out-of-window visual states */}
+  **locked** (calculated rows grayed); **outside-window** (older days not editable per backfill `[CONFIG]`). {/* TODO(yarmill): confirm exact empty-day and out-of-window visual states */}
 - **Overlays/menus:** the per-day **⋯** menu (§6.3); connected-device records block (§6.4).
 
 ### 6.2 Goals tab
@@ -234,8 +234,8 @@ Attendance-driven copy in §12.)
 ## 10. Configuration & variants
 - `[CONFIG]` **Left-side phases** — which phases exist and their labels (daily goal / morning /
   afternoon / sport + S&C …).
-- `[CONFIG]` **Right-side rows** — which metrics, their units, colours, tooltips, and which are
-  **calculated** (greyed/locked). Each field is flagged Plan and/or Reality at onboarding.
+- `[CONFIG]` **Right-side rows** — which metrics, their units, colors, tooltips, and which are
+  **calculated** (grayed/locked). Each field is flagged Plan and/or Reality at onboarding.
 - `[CONFIG]` **Extra (hidden) fields** — RPE, resting HR, mental condition, etc. may be
   Reality-only and live under the **⋯** menu.
 - `[CONFIG]` **⋯-menu contents** — the set of extras/logs shown per day.
@@ -250,7 +250,7 @@ Attendance-driven copy in §12.)
 - **Logging window:** beyond the backfill window the day is no longer editable on web;
   **mobile logs the current day only** (no retroactive logging yet). Philosophy: a *diary*,
   not a weekly/monthly — late entries are invented and degrade analysis.
-- **Calculated/derived rows** are greyed and locked; you can't type into a sum.
+- **Calculated/derived rows** are grayed and locked; you can't type into a sum.
 - **Connected-device data is read-only** in Yarmill — edit/delete in the provider's app.
 - **Watch data complements, never replaces** the diary — the right-side numbers are still
   entered manually; sums/analytics compute from watch data regardless.

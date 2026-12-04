@@ -116,7 +116,7 @@ in Plan and Reality, and Files is where you find, filter, and manage them in one
 ### 6.2 Add file ("Adding file" modal)
 - **Trigger:** **+ Add file** (header, top-right).
 - **Surface:** a **full-screen LIGHT modal** titled **"Adding file"**. **Confirmed live**.
-- **Behaviour:** an **explicit Save / Cancel** modal — **not** auto-save and **not**
+- **Behavior:** an **explicit Save / Cancel** modal — **not** auto-save and **not**
   create-on-open. Opening it creates nothing; you must attach a file and **Save**.
 - **Purpose:** upload a file **and** attach it — this entry point can attach **one file to
   several athletes at once** (the Athletes field is a multi-select).
@@ -183,7 +183,7 @@ or by tag → select the date to jump to the day, or download the file.
 ## 11. Edge cases, limits, gotchas
 - **Files is a lens, not a store:** there is no way to add a file that isn't attached to a
   Plan/Reality day — everything in the overview belongs to a day.
-- **No folders — ever:** organisation is **tags only**; inconsistent tagging is the main
+- **No folders — ever:** organization is **tags only**; inconsistent tagging is the main
   failure mode (filtering is only as good as the tags).
 - **Type bucket "other":** anything that isn't a video or image (documents, etc.) falls under
   **other** in both the count line and the Type filter.
@@ -227,7 +227,7 @@ or by tag → select the date to jump to the day, or download the file.
 - **Per-column filter UI** — the funnel panel specifics, operators, and whether filters
   change the header counts.
 - **Accepted file types / size limits**; single vs multi-file upload; drag & drop.
-- **In-app preview behaviour** (video/image preview from a row).
+- **In-app preview behavior** (video/image preview from a row).
 - **Jump to day** — whether selecting a file's Date / Location opens that day in the log.
 - **Athlete capabilities** — can athletes add files / use the multi-athlete Add file, or only
   see their own files.

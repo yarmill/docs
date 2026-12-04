@@ -295,7 +295,7 @@ Results module. `[CONFIG]`
   without one.
 - **Zones are not pulled from most watches** — only Polar exposes zones via API; for all other
   brands the zones must be set in Yarmill (or time-in-zone uses Yarmill's defaults).
-  `TODO(verify)` behaviour when no zones are set.
+  `TODO(verify)` behavior when no zones are set.
 - **No retroactive zone rewrite:** changing zones today does not alter past time-in-zone (that's
   the validity-period design, by intent — call it out, not a bug).
 - **Overlapping sources:** an athlete with several devices feeding the same metric — `TODO(verify)`
@@ -361,11 +361,11 @@ Results module. `[CONFIG]`
   **PARTIALLY RESOLVED:** **AC BALUO** (team/performance) **does** appear in the athlete connector
   list; the **results DBs** (IBU/FIS) do **not** → admin/back-office.
 - **Sync cadence** (how often the background import runs) and "next sync" timing.
-- **Historical pull** process — the support email/contact and per-provider backfill behaviour.
+- **Historical pull** process — the support email/contact and per-provider backfill behavior.
 - **HR-zone editor specifics:** zones are **Z0–Z5** and scoped **per discipline** with
   **validity dates** (Discipline · Valid from · Valid to columns, confirmed §6.3); still open —
   bpm vs %HRmax, defaults/validation, the row-edit editor, auto-save, where the **Polar "use
-  Polar HR zones"** option lives, behaviour when no zones are set.
+  Polar HR zones"** option lives, behavior when no zones are set.
 - **Dexcom glucose** — where it surfaces in the UI.
 - **Overlapping devices** — precedence/dedup when multiple sources feed one metric.
 - Whether connect/disconnect/zone changes are written to any **Activity/audit log**.

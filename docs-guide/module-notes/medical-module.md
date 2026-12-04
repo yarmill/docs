@@ -19,7 +19,7 @@
     all** (every athlete "No health problems").
   - Routes: `/medical?group={id}` (overview) · `/medical?group={id}&athlete={id}` (that
     athlete's Open/Closed lists) · `/medical/{uuid}?group=&athlete=` (a record). The query
-    parameters are honoured, so the scripts can deep-link.
+    parameters are honored, so the scripts can deep-link.
   - `data-cy` hooks (the full set is in `tooling/seed/medical-lib.mjs`): `add-health-issue`
     with `add-health-issue-injury` / `-illness`, `health-issue-list-item`,
     `health-issue-title`, `classification-button`, `treatment-status-button`,
@@ -79,7 +79,7 @@ across their whole career, not scattered across clinics and spreadsheets.
 - **Record type:** **Injury** (flower/asterisk icon, blush) or **Illness** (triangle/warning icon). Chosen at creation.
 - **Classification:** **New | Recurring**.
 - **Treatment Status:** **Open | Closed**. (Closed records get a check and live under "Closed".)
-- **Injury Status = training limitation:** **Full training or competition** (green) · **Modified training or competition** (amber) · **No training or competition** (red). This colour is the **status pill** shown on the overview and list.
+- **Injury Status = training limitation:** **Full training or competition** (green) · **Modified training or competition** (amber) · **No training or competition** (red). This color is the **status pill** shown on the overview and list.
 - **Key Dates:** **start date**; **Expected return to full training** (shown on the overview; **overdue** dates render red as "X days overdue"); and a **Closure date** that appears once the problem is Closed.
 - **Diagnosis:** **OSIICS-coded** — a code + label (e.g. `AL1 Sprain lateral collateral ligament ankle`), a **Side** (Left / Right / Bilateral / Unknown), and auto-applied **tags** (body region / structure, e.g. *Right · Ankle · Ligament · Ligament/joint capsule*). The codelist is **filtered by record type** — injuries show OSIICS **injury** codes, illnesses show OSIICS **illness** codes. Diagnosis labels are available in **English as well as Czech** (product owner, 2026-09-22); the code is the same either way. **Yarmill ships OSIICS version 16** (product owner, 2026-09-21) — the current release, published 1 Nov 2025.
 
@@ -107,7 +107,7 @@ across their whole career, not scattered across clinics and spreadsheets.
     The version-16 paper, which the page cites: Orchard et al., *JSAMS Plus* 2025;6:100119,
     doi:10.1016/j.jsampl.2025.100119 (open access). The earlier BJSM paper is Orchard et al.,
     *Br J Sports Med* 2020;54(7):397–401, doi:10.1136/bjsports-2019-101921.
-  - One of the **two systems recognised by the IOC consensus statement** on recording injuries
+  - One of the **two systems recognized by the IOC consensus statement** on recording injuries
     and illnesses (the other is SMDCS); OSIICS 13 operationalised the 2020 statement jointly
     with SMDCS so rates stay comparable between them.
   - Translations shipped with v16: English, Italian, Spanish. **No Czech** — any Czech
@@ -142,7 +142,7 @@ across their whole career, not scattered across clinics and spreadsheets.
 ### 6.1 Entire Group overview (coach) — DARK
 - Columns: **Status** · **Athlete** · **Open health problems** · **Expected return to full training**.
 - Row per athlete: **status pill** (the athlete's worst current training limitation — red/amber/green) · avatar + name · stacked list of **open problems** (type icon + name) · expected-return date (or `–`); **overdue** shown red ("63 days overdue").
-- Empty state per athlete: greyed "No health problems" (green pill).
+- Empty state per athlete: grayed "No health problems" (green pill).
 - Top bar: sidebar-collapse, breadcrumb, group dropdown.
 
 ### 6.2 Record list (per athlete)

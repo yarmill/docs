@@ -5,7 +5,7 @@ Goals page visuals. See [`../demo-cast.md`](../demo-cast.md) for the cast and th
 is the coach (and the only supervisor), **Jamie Tartt** the athlete, **Rebecca Welton** the admin.
 
 Designed so the eight shots in the Goals shot list can all be taken from this one data set —
-including the three season buckets, every state colour in the Entire Group overview, a goal
+including the three season buckets, every state color in the Entire Group overview, a goal
 closed with final evaluations, and a goal incomplete enough for Verification to flag it.
 
 **Seeded 2026-09-02** — this is now the live state of the group, not a proposal. What the
@@ -20,7 +20,7 @@ instance actually offers, confirmed in the app:
   Personal → Education/Psyche/Communication · Technical → Coordination/Technique/Tactics ·
   Health → Body composition/Nutrition/Recovery/Health condition · Conditions → Background/Equipment.
 
-The state spread below is deliberate: the 2026 goals cover **all six state colours** in a single
+The state spread below is deliberate: the 2026 goals cover **all six state colors** in a single
 Entire Group frame, and Bumbercatch Moe is left with no goals so the empty-row case is visible.
 
 ## Jamie Tartt — the lead athlete
@@ -84,7 +84,7 @@ One goal each, chosen for the *state* it contributes to the group overview.
 | **Kent Roy** | Last the full ninety again · Fitness → Endurance · 2 KRs | **Canceled** | an athlete, not a coach — see the cast note; the knee made the decision |
 | **Bumbercatch Moe** | — | — | deliberately empty: an athlete row with no pills |
 
-Between them the overview shows all six state colours in one frame.
+Between them the overview shows all six state colors in one frame.
 
 ## The coach's own goal — Ted Lasso
 

@@ -119,7 +119,7 @@ export const SEED = {
       diagnosis: { query: 'hamstring', code: 'TM1', side: 'Left' }, // TM1 Hamstring strain/tear
       circumstances: [['Activity', 'Competition'], ['Injury mechanism', 'Non-contact'], ['Severity', 'Severe']],
       staff: 'Club physiotherapist',
-      note: 'Felt it sprinting in the 70th minute. Grade 2 strain of the left biceps femoris. Six weeks from injury to full training, back through a graded running programme.',
+      note: 'Felt it sprinting in the 70th minute. Grade 2 strain of the left biceps femoris. Six weeks from injury to full training, back through a graded running program.',
       comments: ['Forty-one days out in the end. This is the one the availability goal is measured against.'],
     },
     {
@@ -205,7 +205,7 @@ export const SEED = {
       diagnosis: { query: 'groin', code: 'GP1', side: 'Right' }, // GP1 Chronic non specific / functional groin pain
       circumstances: [['Activity', 'Competition'], ['Injury mechanism', 'Non-contact']],
       staff: 'Club physiotherapist',
-      note: 'Tightness that returns in weeks with two matches. Training in full with a modified gym programme and daily adductor work.',
+      note: 'Tightness that returns in weeks with two matches. Training in full with a modified gym program and daily adductor work.',
       comments: [],
     },
   ],

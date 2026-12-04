@@ -30,7 +30,7 @@ screen as HTML and pass it off as a screenshot; never shoot a group other than A
 1. **Decide the shot list from the page**, not the other way round: one figure per thing the
    text can't carry alone. Substantial pages open with a **hero** (the whole window, rendered
    with `<Frame variant="marketing">`); each section that describes a region gets **one
-   anchored zoom** of that region; a screen whose colours or labels already explain it gets
+   anchored zoom** of that region; a screen whose colors or labels already explain it gets
    **no callouts**. Fewer, better figures — the Goals page ships eight.
 2. **Ask for sessions**, one per role the page serves. Never type credentials. The product
    owner pastes cookies + localStorage; `session.py` turns them into `session.json` /
@@ -53,7 +53,7 @@ screen as HTML and pass it off as a screenshot; never shoot a group other than A
    pixels, invisible to a screen reader.
 7. **Check as the reader sees it**: `npm run dev` in `site/`, then `check-frames.mjs` (both
    themes) and `check-zoom.mjs` (Retina crispness). Look at every figure: corners rounded only
-   where two window edges meet, hairline only on window edges, no grey slivers, callouts
+   where two window edges meet, hairline only on window edges, no gray slivers, callouts
    legible at column width, no leader crossing another.
 8. **Commit together**: the PNGs, the MDX, and the module's `figures/`, `capture/`, `seed/`
    files — the specs are what make the figure re-shootable after a UI change. Update
@@ -70,7 +70,7 @@ screen as HTML and pass it off as a screenshot; never shoot a group other than A
   600) + one line of body (Inter 450); **sentence case**; sized by `k = figureWidth / 700`;
   laid out by the browser, leaders **planar** (own rail each, right-to-left down the list);
   the dot sits just **outside** the element, never on the control. Never white cards, never
-  colour-coded cards, never callouts on a screen that already uses colour to mean something.
+  color-coded cards, never callouts on a screen that already uses color to mean something.
 - Bold in the docs is **600**, never 700.
 - Name UI by its real label: **tool bar** (not action bar), **Verification** (not Document
   check), **Open guidelines** — check the live UI, not old notes.

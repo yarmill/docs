@@ -8,7 +8,7 @@ import { createPortal } from 'react-dom';
  *
  * There is exactly ONE image element — the real in-page `<img>`. Clicking
  * transforms that same element (scale + translate) from its inline box to a
- * centred, viewport-fitted size while a body-portal overlay fades in. Closing
+ * centered, viewport-fitted size while a body-portal overlay fades in. Closing
  * reverses the transform on the SAME element. Because nothing is ever swapped
  * (no clone), the motion is one continuous transform and there is structurally
  * no flash — this is what Linear's docs do.
@@ -47,7 +47,7 @@ export function ZoomImage({ src, alt }: { src: string; alt: string }) {
   const handleOpen = useCallback(() => setOpen(true), []);
 
   // Open: lock scroll, free the frame's clip, transform the real image to a
-  // centred fit, fade the overlay in. The cleanup return restores everything,
+  // centered fit, fade the overlay in. The cleanup return restores everything,
   // so it doubles as the teardown after close() unmounts the overlay.
   useEffect(() => {
     if (!open) return;
@@ -83,8 +83,8 @@ export function ZoomImage({ src, alt }: { src: string; alt: string }) {
       enter.style.willChange = 'auto';
     }
 
-    // Target transform: scale to fit (capped at natural size), translate centre
-    // to viewport centre. Form `translate() scale()` ⇒ translate is in real CSS
+    // Target transform: scale to fit (capped at natural size), translate center
+    // to viewport center. Form `translate() scale()` ⇒ translate is in real CSS
     // pixels (applied outside the scale), so no division by scale is needed.
     const r = img.getBoundingClientRect();
     originRect.current = r; // where it sits in the flow — the closing target

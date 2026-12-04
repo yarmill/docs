@@ -19,7 +19,7 @@
   full-screen wizard, one of the new-design modules alongside Goals and Medical). Note both in the
   docs: *access via classic top-nav; the input form is GUI 2.0.*
 - **Surfaces:** **web + mobile** (athletes typically fill it in on the phone each morning;
-  `TODO(verify)` mobile behaviour of the wizard).
+  `TODO(verify)` mobile behavior of the wizard).
 - **Primary roles:** **athlete** (fills it in), **coach** (reviews — and **can fill on an
   athlete's behalf** via New record, verified). Medical/staff review via Analytics where permitted.
 - **Config-dependence:** **high** — the **dimension set, scale labels, and number of items are
@@ -180,7 +180,7 @@ just history.
 - **Edit a record:** from the table, the per-row **pencil** edits a past day's values/note.
 - **Delete a record:** from the table, the per-row **trash** deletes a day's record.
 - **One-per-day rule:** there is a single record per day; re-opening the same day edits that
-  record rather than creating a second. `TODO(verify)` exact behaviour if a second fill is
+  record rather than creating a second. `TODO(verify)` exact behavior if a second fill is
   attempted (overwrite vs blocked vs merge).
 - **Coach review:** select an athlete (left group panel) to read their records; the coach **can
   also** create (New record) / edit / delete on the athlete's behalf (verified).
@@ -238,12 +238,12 @@ each metric trended over ~4 weeks → distinguish a one-off bad night from a dow
 - **Scale direction** — verified example is "lower = better" (`1 – Excellent`); don't assume
   every configured item reads the same way (`TODO(verify)`).
 - **Mobile-first** — athletes mostly fill in on the phone; the wizard must work well on mobile
-  (`TODO(verify)` mobile behaviour of the new-GUI wizard).
+  (`TODO(verify)` mobile behavior of the new-GUI wizard).
 - **Mixed shell** — the record table is classic top-nav, but the fill-in wizard is GUI 2.0; don't
   describe navigation by shell, name the module.
 - **Not auto-save** — abandoning the wizard mid-way discards the record (confirm dialog); only the
   final submit creates it.
-- `TODO(verify)` empty state copy; required vs optional items; behaviour for a missing day in
+- `TODO(verify)` empty state copy; required vs optional items; behavior for a missing day in
   the trend.
 
 ## 12. Cross-module integration & data flow
@@ -283,7 +283,7 @@ each metric trended over ~4 weeks → distinguish a one-off bad night from a dow
 - Whether wellness writes to any **Activity/audit log** and whether unfilled wellness surfaces
   in the **Weekly Dashboard**.
 - **Empty state** copy and **loading/error** states for the table and wizard.
-- **Mobile** behaviour of the wizard.
+- **Mobile** behavior of the wizard.
 - **Analytics linkage** of wellness data — the Analytics trend report exists but wellness-specific
   surfacing was not confirmed this pass.
 
@@ -322,7 +322,7 @@ no group/athlete switcher** (everything scoped to herself); athlete Settings = "
 This resolves the prior athlete-side-entry-path `TODO(verify)` (§3, §5, §7, §14).
 
 **Not confirmed this pass:** the share-link icon's exact function, self-serve config of
-dimensions/scales, the final step's button label, mobile behaviour, and Analytics
+dimensions/scales, the final step's button label, mobile behavior, and Analytics
 wellness-specific surfacing — see §14. **Confidence:** high on
 coach table/scales/edit-delete/one-per-day/the wizard (live-verified this pass); the listed
 items remain `TODO(verify)`. Demo cast for images: **National Team**, athlete **Em Krystof**

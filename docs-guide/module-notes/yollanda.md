@@ -83,7 +83,7 @@ instance rather than the open internet. The goal is to make the diary, plan, and
 
 ## 6. Screen & UI inventory
 > The **overlay chrome** below (entry icon, framing, empty state, input) was **confirmed live
-> 2026-06-15** (clean coach session, classic top-nav). The **answer/transcript behaviour** was
+> 2026-06-15** (clean coach session, classic top-nav). The **answer/transcript behavior** was
 > NOT tested live (no query sent, to avoid side effects) and stays `TODO(verify)`.
 
 ### 6.1 Header entry point
@@ -118,7 +118,7 @@ instance rather than the open internet. The goal is to make the diary, plan, and
 
 ### 6.3 Chart Insight (Analytics)
 - **Control:** small **Yollanda icon** on a chart or summary card (Analytics only).
-- Behaviour: selecting it surfaces the chart's **description + interpretation**; the reference
+- Behavior: selecting it surfaces the chart's **description + interpretation**; the reference
   notes it **zooms the chart**. `TODO(verify)` exact presentation (inline panel vs popover)
   and whether it reuses the chat overlay.
 - States: **available** (icon present, insight computed) · **pending** (chart enabled <1 day
@@ -191,7 +191,7 @@ she can't and points to an administrator / `hello@yarmill.com`. `TODO(verify)` e
 - **Beta accuracy:** answers can be wrong ("gropes in the fog") — verify important info.
 - **Beta search bias:** per support guidance, in beta Yollanda may search mainly the **left
   (text) side** of the diary; right-side / numeric data coverage may be partial.
-  `TODO(verify)` current behaviour.
+  `TODO(verify)` current behavior.
 - **No writes:** cannot log entries, change config, or message the team — escalate to admin /
   `hello@yarmill.com`.
 - **Access wall:** an athlete asking about a teammate gets nothing — scope follows existing
@@ -199,7 +199,7 @@ she can't and points to an administrator / `hello@yarmill.com`. `TODO(verify)` e
 - **Insight latency:** newly enabled charts have **no insight until the next day** (overnight
   compute).
 - **Not all charts** carry an Insight icon.
-- `TODO(verify)` behaviour when the asker has no data for the question (empty result wording).
+- `TODO(verify)` behavior when the asker has no data for the question (empty result wording).
 
 ## 12. Cross-module integration & data flow
 - **← Reality (training diary) + Plan:** the chat's data answers are grounded in the athlete's
@@ -243,7 +243,7 @@ she can't and points to an administrator / `hello@yarmill.com`. `TODO(verify)` e
 - **Chat UI details (untested):** send via Enter vs button, attachments/voice, streaming,
   starter prompts, loading indicator, error/"can't do that" wording.
 - **Insight presentation:** inline panel vs popover; whether it reuses the chat overlay; exact
-  "zoom the chart" behaviour.
+  "zoom the chart" behavior.
 - **Surfaces:** native iOS / Android availability + parity.
 - **Beta search bias:** is the "searches mainly the left/text side" limitation still current?
 - **Dismiss:** confirm whether click-away / Esc also close the overlay (X confirmed).
@@ -252,7 +252,7 @@ she can't and points to an administrator / `hello@yarmill.com`. `TODO(verify)` e
   empty state "I am one big ear." + verify disclaimer; bottom chat input "Just ask Yollanda"
   with sparkle/✦ icon + send (↑) button. Document check (Goals) confirmed as a Yollanda surface.
 - *Grounded (no TODO):* universal availability + header entry, two question types, language
-  behaviour, data-scope rule, beta disclaimer, chart Insights + overnight latency, and the
+  behavior, data-scope rule, beta disclaimer, chart Insights + overnight latency, and the
   hard limits (no config/logging/messaging) — all from master reference §5.12 + existing page.
 
 ## 15. Source log
@@ -272,7 +272,7 @@ another Yollanda persona surface. Demo cast used for examples only.
 
 **Confidence: high** on the overlay chrome (now live-confirmed) and on what Yollanda *does*
 per the reference — entry points (header chat + chart Insights + Goals Document check), the two
-question types, language behaviour, the access-scoped data rule, the beta disclaimer, overnight
+question types, language behavior, the access-scoped data rule, the beta disclaimer, overnight
 insight latency, and the hard limits (no config changes, no logging, no messaging the team;
 escalate to admin / `hello@yarmill.com`). **Confidence: low / `TODO(verify)`** on the in-UI
 answer surface — answer format, capabilities/grounding scope, the sparkle/✦ icon's function,

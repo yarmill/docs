@@ -62,12 +62,12 @@ release only finished weeks.
   the same season at four zoom levels, switched at the top of the page.
 - **Left side / right side** — the central concept across Plan and Reality:
   - **Left (text) side** = structured description in the coach's own words (methodology,
-    notes, internal codes). Supports formatting: bullets, colours/highlight, emojis,
+    notes, internal codes). Supports formatting: bullets, colors/highlight, emojis,
     links. In Week view the left side is split into **training phases** (e.g. *daily goal*,
     *morning*, *afternoon*; or early-morning/morning/afternoon; or sport + S&C) — `[CONFIG]`
     phase labels are configured per team.
   - **Right (data) side** = numeric values (minutes, km, reps, load, intensity zones,
-    shots…). Some rows are **auto-calculated and locked/greyed** (sums); a weekly **Total**
+    shots…). Some rows are **auto-calculated and locked/grayed** (sums); a weekly **Total**
     column sums the week.
 - **Three versions of data** (all comparable; the **Season review / RTC** shows them side
   by side):
@@ -124,7 +124,7 @@ release only finished weeks.
     (group sandbox or individual) · auto-save: yes`. Labels per `[CONFIG]`.
   - **Data grid cells (right)** — `type: numeric · default empty · who-can-edit: coach ·
     auto-save: yes`. Units per row `[CONFIG]`.
-  - **Auto-calculated rows / Total column** — `type: derived · locked/greyed · not editable`
+  - **Auto-calculated rows / Total column** — `type: derived · locked/grayed · not editable`
     (sums computed by Yarmill).
 - **States:** empty (blank phases + empty grid) · filled · `TODO(verify)` loading and error
   states · events from the Season Calendar render on their day and are **locked**.
@@ -135,7 +135,7 @@ release only finished weeks.
   day-of-month number). Each cell is a **text field**.
 - **Events:** **Season Calendar events appear as colored chips on their day and are LOCKED here**
   (observed: a green **"Adr"** event and a pink/purple **"New event"**).
-- **Publish button:** in this view the publish button is labelled **"Copy goals"** (not "Copy plan").
+- **Publish button:** in this view the publish button is labeled **"Copy goals"** (not "Copy plan").
 - **Purpose:** mesocycle-level comparison; not a separate data set — a different lens on the
   same plan.
 - `TODO(verify)` exactly how the four-week window moves (which four weeks, prev/next stepping).
@@ -148,12 +148,12 @@ release only finished weeks.
   - **Days** — **Mon … Sun**, each **dated**.
   Each cell is a **free-text theme / main-goal field**.
 - **Controls:** a **⚙ settings button** (configure the cycle structure) · a **year selector** ·
-  publish button labelled **"Copy goals"**.
+  publish button labeled **"Copy goals"**.
 - **Use:** start here at season start; give each meso/week/day a theme. Coaches use free
-  text, colours, emojis.
+  text, colors, emojis.
 - **Events:** Season Calendar events **auto-appear** here and are **locked** (edited only in
   the calendar).
-- `TODO(verify)` exact per-cell controls (colour/emoji pickers, expand/collapse) beyond the
+- `TODO(verify)` exact per-cell controls (color/emoji pickers, expand/collapse) beyond the
   free-text field.
 
 ### 6.4 Annual plan view (`/plan/season`)
@@ -162,7 +162,7 @@ release only finished weeks.
   Dny ZO, Volno, Regenerace [aktivní / pasivní], Závody, Hod. zatížení [Posilovna/síla, Váha],
   Běh [I1/I2/I3/KM], Kolo […]*). **Columns = January … December + Total.** Has a **year selector**.
   `[CONFIG]` the row set is per instance.
-- **Publish button:** labelled **"Copy plan"** (same as Week view).
+- **Publish button:** labeled **"Copy plan"** (same as Week view).
 - **Use:** the season-start intention; the figures the **Season review / RTC** later compares
   plan and reality against.
 - `TODO(verify)` which figures are derived vs manually entered (the **Total** column is presumed
@@ -186,14 +186,14 @@ release only finished weeks.
 
 ### 6.6 Export / print control
 - **Trigger:** the export/print control **next to Copy plan**.
-- **Behaviour (from reference, not yet re-observed):** print/export to PDF; **left side and
+- **Behavior (from reference, not yet re-observed):** print/export to PDF; **left side and
   right side separately**; layout (columns vs vertical), font size, include/exclude week
   goal; remembers settings. Left side commonly printed for noticeboards.
 - `TODO(verify)` the exact menu options live (left/right toggle, layout, PDF settings).
 
 ## 7. Actions & interactions
 - **Edit a day (left text / right numbers):** type into a phase field or grid cell; **auto-saves**
-  (no Save button) — same auto-save behaviour as Reality (green "data saved" indicator
+  (no Save button) — same auto-save behavior as Reality (green "data saved" indicator
   expected) `TODO(verify)` the indicator in Plan specifically.
 - **Switch view:** Week / Goals / Top-down / Annual plan — top-of-page switcher; same season,
   different zoom.
@@ -245,7 +245,7 @@ release only finished weeks.
 ## 10. Configuration & variants
 - `[CONFIG]` **Left-side phases** — the training-phase labels per day (e.g. *daily goal /
   morning / afternoon*, or early-morning/morning/afternoon, or sport + S&C).
-- `[CONFIG]` **Right-side rows** — which data fields exist, their units, colour, intensity
+- `[CONFIG]` **Right-side rows** — which data fields exist, their units, color, intensity
   sub-rows (e.g. I1/I2/I3), and which rows are **calculated/locked** (sums). A generic
   multi-sport baseline includes loading days, sessions, day off, illness/injury, health
   restriction, competition, recovery (active/passive), and total hours by component.
@@ -263,7 +263,7 @@ release only finished weeks.
 - **Individual edits are instant:** editing one athlete's plan needs no publish and is visible
   to them immediately — the opposite of the group sandbox.
 - **Calendar events are locked in Plan:** they can only be changed in the Season Calendar.
-- **Auto-calculated rows are locked/greyed** and can't be typed into.
+- **Auto-calculated rows are locked/grayed** and can't be typed into.
 - **Right-side numbers are manual:** even with watch integrations, plan numbers are entered by
   the coach (analytics still compute time-in-zone etc. from watch data on the Reality side).
 - **Mobile:** athletes read the plan (PWA / iOS widget); planning is a web/coach activity.
@@ -307,9 +307,9 @@ release only finished weeks.
 - **Export/print** menu options live (left/right toggle, columns vs vertical, font size, PDF) — not opened.
 - Empty / loading / error **states**; any future-week or backfill limits on planning.
 - **Copy plan** **destination-dropdown** full option list confirmation; validation (min one day /
-  one athlete?), success/confirmation message, and overwrite-warning behaviour.
+  one athlete?), success/confirmation message, and overwrite-warning behavior.
 - **Goals view** — exactly how the four-week window steps.
-- **Top-down** per-cell controls beyond free text (colour/emoji, expand/collapse).
+- **Top-down** per-cell controls beyond free text (color/emoji, expand/collapse).
 - **Annual plan** — which figures are derived vs entered (Total presumed derived).
 - Goals / Top-down per-view **route slugs** (minor; tabs, not separate URLs — non-blocking).
 

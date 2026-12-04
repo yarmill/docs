@@ -46,7 +46,7 @@ For each screen/view: layout + every panel, control, and field.
 - States: …
 
 ## 7. Actions & interactions
-Every button/menu/action: what it does, side effects, confirmations, auto-save behaviour,
+Every button/menu/action: what it does, side effects, confirmations, auto-save behavior,
 and what gets written to the Activity log.
 
 ## 8. User journeys / flows (per role)

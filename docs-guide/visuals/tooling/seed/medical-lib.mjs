@@ -81,7 +81,7 @@ async function typeInto(page, locator, text) {
 
 // Drive the calendar popover to an ISO date. The grid carries the tail of the
 // previous month and the head of the next, so the target month's days are the
-// `daysInMonth` buttons starting at the first button labelled "1".
+// `daysInMonth` buttons starting at the first button labeled "1".
 async function pickDate(page, hook, iso) {
   const [y, m, d] = iso.split('-').map(Number);
   await page.locator(cy(hook)).first().click();
@@ -183,7 +183,7 @@ export async function wipeAthlete(page, name) {
   await goTo(page, 'medical', { athlete: name, wait: 6500 });
 
   // Deleting is the one irreversible thing these scripts do, so prove where we
-  // are first. idOf bounds it to AFC Richmond, but only if the app honoured the
+  // are first. idOf bounds it to AFC Richmond, but only if the app honored the
   // URL: an expired session or an ignored parameter would leave us on the login
   // page or the whole-group overview, and the loop below would then delete
   // whatever it found there.

@@ -11,7 +11,7 @@ import { useSidebar } from './SidebarContext';
  * Linear-style navigation: collapsible groups from the NavTree (built in
  * lib/nav.ts from .scaffold-ref/docs.json). The group holding the active page
  * starts expanded; collapse state is local and keyboard-operable. The active
- * link is marked by COLOUR ONLY — brand-accent text, no background and no
+ * link is marked by COLOR ONLY — brand-accent text, no background and no
  * indicator bar — matching Linear's restrained active state. The active link
  * scrolls into view on mount.
  */

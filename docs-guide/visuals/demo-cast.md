@@ -34,7 +34,7 @@ log entries, records, and member data is authorized for the AFC Richmond group a
 
 **Never write to any other group, coach, or athlete on any instance** — not the biathlon
 National Team, not Simpson Lisa, not the accounts of real staff. Reading elsewhere to verify
-behaviour is fine; changing anything there needs explicit, per-case confirmation from the
+behavior is fine; changing anything there needs explicit, per-case confirmation from the
 product owner.
 
 ## Where the tooling is
@@ -75,7 +75,7 @@ harness clears them before every shot.
 **The PNG carries the window; the docs frame carries the backdrop.** A figure is exported as
 the app window on **transparency** — its macOS corner, a hairline, a layered shadow, and a **tight** transparent margin on the
 sides that are the window's own edge — **96px at 2x** (~48 CSS px), **176px** for the marketing lead. Keep it tight: the window
-is the subject and the backdrop is a frame, not a mat. The colour behind it comes from CSS in
+is the subject and the backdrop is a frame, not a mat. The color behind it comes from CSS in
 `.ym-frame-media`, so one asset serves both themes and the treatment can be retuned without
 re-rendering anything:
 
@@ -103,12 +103,12 @@ positions — top-left · top · top-right · left · center · right · bottom-
 bottom-right — and crop from that anchor, so the figure keeps the window's own edges (and the
 page background and rounded corners along them) on the sides it touches. A crop taken from the
 middle of the screen, cut on all four sides, leaves the reader with no idea where they are; it
-also produces ugly slivers of grey where a panel's rounded corner is sliced. Choose the anchor
+also produces ugly slivers of gray where a panel's rounded corner is sliced. Choose the anchor
 that best shows *where the thing lives*: the category menu sits left, the Verification popover
 bottom-right, the export menu top-left.
 
 **Not every figure needs callouts.** If the screen explains itself — a group overview whose
-colours are the point, a menu whose items are readable — leave it clean and let the caption
+colors are the point, a menu whose items are readable — leave it clean and let the caption
 carry it. Callouts are for naming parts that aren't self-evident.
 
 **Size callout type against the RENDERED figure, not the raw pixels.** A figure ~2800px wide
@@ -121,7 +121,7 @@ figure.
 **Let the browser lay the cards out, then draw the leaders.** Estimating card heights is what
 makes them collide. A second pass measures each card, then:
 
-1. **Place each card on its own anchor** — centred on it, then swept down to clear overlaps and
+1. **Place each card on its own anchor** — centered on it, then swept down to clear overlaps and
    back up if the stack overruns the bottom. Cards end up as close to their anchors as they can
    get, so most leaders are a single straight line.
 2. **Assign rails right-to-left going down the list** — the topmost callout takes the rail
@@ -151,15 +151,15 @@ icon or control being described.
 **Copy is sentence case** — "What the goal is", not "what the goal is" or "What The Goal Is".
 
 **Callout text is baked into the PNG, so a screen reader can't see it.** Whatever the callouts
-name, the figure's `alt` has to say too — otherwise the labelled parts exist only for sighted
+name, the figure's `alt` has to say too — otherwise the labeled parts exist only for sighted
 readers.
 
 **Callout cards** follow the Figma annotation pattern: a small **chip** carrying the name
 (brand tint, Inter 600) over a line of **body text** (Inter 450) that wraps inside a ~470px
 card, with roomy padding (20px) and a soft shadow. Airy beats dense. Never the browser's
-default bold (700) — Yarmill's type tops out at 590. Don't colour-code the cards themselves:
-on a screen that already uses colour to mean something (Verification's red/amber/green, the
-state pills) coloured callouts fight the UI. Leave those screens un-annotated instead.
+default bold (700) — Yarmill's type tops out at 590. Don't color-code the cards themselves:
+on a screen that already uses color to mean something (Verification's red/amber/green, the
+state pills) colored callouts fight the UI. Leave those screens un-annotated instead.
 
 **Bleed the crop to the frame.** `<Frame bleed="…">` takes the edges where the screenshot is a
 crop and the real screen continues — `top`/`right`/`bottom`/`left`, or `all`. Those edges lose

@@ -6,7 +6,7 @@
 // Hooks are the real ones, read off the live app on 2026-12-02 — see the header
 // of ../seed/season-calendar-lib.mjs for the flows that aren't obvious. Every
 // shot runs inside step(), so a broken click path costs one raw, not the run.
-// Nothing here saves: the New event forms are cancelled, and the event library
+// Nothing here saves: the New event forms are canceled, and the event library
 // is only opened, never applied.
 import { open, HERE, BASE } from '../yarmill.mjs';
 import { cy, shooter, dismissAnnouncements } from '../capture-lib.mjs';
@@ -73,7 +73,7 @@ if (!fs.existsSync(path.join(HERE, 'session.json'))) {
     await page.waitForTimeout(1000);
   });
 
-  // a new event, type picker open. Cancelled, never created.
+  // a new event, type picker open. Canceled, never created.
   await step('new-event-types', async () => {
     await openWall(page);
     await page.locator(cy('planner-new-event')).click();
@@ -87,7 +87,7 @@ if (!fs.existsSync(path.join(HERE, 'session.json'))) {
     await cancelForm(page);
   });
 
-  // a new event, attendees picker with only Jamie ticked. Cancelled.
+  // a new event, attendees picker with only Jamie ticked. Canceled.
   await step('attendees', async () => {
     await openWall(page);
     await page.locator(cy('planner-new-event')).click();

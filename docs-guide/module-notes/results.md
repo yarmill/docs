@@ -150,7 +150,7 @@ so the team reads progress against the field and against its own benchmarks.
   - **Rank** — `field: text` · *Optional* · helper sub-label **"Final ranking"**.
   - **Note** — `field: text (free, textarea)` · *Optional*.
   Only **Date** is required; every other field is **Optional**.
-- **Save behaviour (confirmed live):** **explicit Save/Cancel** — bottom of the form has
+- **Save behavior (confirmed live):** **explicit Save/Cancel** — bottom of the form has
   **Cancel** + **Save result** (magenta) buttons. It is **NOT auto-save** and **NOT
   create-on-open**: opening the form creates nothing; a row is written only when you press
   **Save result**.
@@ -311,7 +311,7 @@ report** in Analytics. `TODO(verify)` exact navigation to the test form.
     configuration, not universal.
 - **From the master reference** (§5.7 tabular modules, §5.11 integrations, §A.3 race analyses,
   §4.0 Analytics reports): the Competition Results / Testing & Diagnostics framing, field-type
-  list, manual-vs-import behaviour, federation databases (IBU SIWIDATA, FIS, …), and the
+  list, manual-vs-import behavior, federation databases (IBU SIWIDATA, FIS, …), and the
   Analytics data flow. **Confidence: high** for the model; **medium/low** for exact in-UI
   field types and form mechanics, which are marked `TODO(verify)`.
 - **Not configured in this instance:** Testing & Diagnostics forms — documented from the

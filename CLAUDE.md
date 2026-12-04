@@ -81,6 +81,8 @@ pages, `sidebarTitle:` to override the sidebar label, `mode: "wide"` for full-wi
   `Co-Authored-By: Claude <noreply@anthropic.com>`
 
 ## Do not
+- Don't use British spelling anywhere — Yarmill is **American English** only (color, behavior,
+  center, canceled, labeled, gray), in prose, alt text and figure callouts alike.
 - Don't skip frontmatter (`title` + `description` minimum) or add a page without its
   `site/.scaffold-ref/docs.json` nav entry.
 - Don't edit, reformat, or remove anything in `internal/`.

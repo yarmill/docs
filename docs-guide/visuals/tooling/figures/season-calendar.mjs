@@ -15,7 +15,7 @@ export const FIGURES = {
   'wall': { src: 'wall.png', align: 'center', size: [3200, 2000], hero: true },
 
   // Zoomed in: full titles, the three-lane November international break
-  // (squad + two call-ups), and the zoom buttons. Centre crop, 2000 wide —
+  // (squad + two call-ups), and the zoom buttons. Center crop, 2000 wide —
   // callout cards scale with the figure's width, so a full-window figure
   // would get cards twice the size of the app beside them (same as Medical).
   'wall-in': {
@@ -26,13 +26,13 @@ export const FIGURES = {
       // No Zoom callout: the tool bar's row has MD27 on it, so its leader
       // would strike through a title. The prose covers zoom.
       { at: [930, 1100], label: 'Overlapping events', sub: 'Sit side by side' },
-      { at: [1790, 1261], label: 'Colour', sub: 'Comes from the event type' },
+      { at: [1790, 1261], label: 'Color', sub: 'Comes from the event type' },
     ],
   },
 
   // Bottom: a new event with its Type picker open — the team's seven types
-  // and their colours. Readable as is; no callouts. The form opens bottom
-  // centre, so 'bottom' keeps it in the middle of the figure.
+  // and their colors. Readable as is; no callouts. The form opens bottom
+  // center, so 'bottom' keeps it in the middle of the figure.
   'new-event-types': { src: 'new-event-types.png', align: 'bottom', size: [2000, 1500] },
 
   // Bottom: the winter camp, every field filled.
@@ -48,7 +48,7 @@ export const FIGURES = {
   },
 
   // Bottom: the Attendees list on a new event, group unticked, one athlete
-  // ticked. The form is cancelled after the shot; nothing was saved.
+  // ticked. The form is canceled after the shot; nothing was saved.
   'attendees': {
     src: 'attendees.png', align: 'bottom', size: [1700, 1200],
     callouts: [

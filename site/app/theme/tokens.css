@@ -35,7 +35,7 @@
   --ym-accent-subtle-fg: #3b02d6;  /* text on subtle accent */
   --ym-accent-ring: rgba(81, 63, 248, 0.4);
 
-  /* Yollanda accent (Blush) — her brand colour, never indigo. */
+  /* Yollanda accent (Blush) — her brand color, never indigo. */
   --ym-blush: #fc7b9b;
 
   /* Changelog tag tints (dot only; labels stay neutral). One soft hue per area. */

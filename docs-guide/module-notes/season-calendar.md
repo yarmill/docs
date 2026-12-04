@@ -3,7 +3,7 @@
 > Internal specification. NOT published. Source for `site/content/docs/plan/season-calendar.mdx`
 > and its figures. Rewritten from scratch on 2026-12-02 from a fresh live pass; the June 2026
 > notes (biathlon instance, "Planner", auto-draft on open, GROUP-panel scoping, lock) are
-> superseded — several of those behaviours are gone.
+> superseded — several of those behaviors are gone.
 
 ## 0. Meta
 - **Module:** Season calendar (*Termínovka*). Formerly "Planner" — never use that name.
@@ -11,14 +11,14 @@
   a few months before `week` (`week=2026-09-01` shows August 2026 → May 2027).
 - **Nav:** main menu → **Planning** → **Season calendar** (GUI 2.0 shell, light).
 - **Roles:** coach (group + athletes), athlete (own calendar).
-- **Config-dependence:** event types + colours, attributes, season boundaries — all part of
+- **Config-dependence:** event types + colors, attributes, season boundaries — all part of
   the instance setup (see §8).
 - **Verified:** 2026-12-02 on **AFC Richmond** (group 14) — coach session Ted Lasso, athlete
   session Jamie Tartt. Seed: `tooling/seed/season-calendar.mjs` (+ `-lib.mjs`); plan:
   [`../visuals/demo-data/season-calendar-afc-richmond.md`](../visuals/demo-data/season-calendar-afc-richmond.md).
 
 ## 1. The wall
-- Months as **columns**, days as **rows**; each event is a block over its dates, coloured by
+- Months as **columns**, days as **rows**; each event is a block over its dates, colored by
   its **type**. Weekend day numbers shaded; today's day + month highlighted (indigo).
 - Header: **"Season 2026"** + faint next-season label; 1 January carries a marker,
   "Start of season 2027". On this instance seasons = calendar years.
@@ -27,16 +27,17 @@
   international break + two call-ups = three lanes). On an athlete's wall, short events render
   as inset chips on top of a long block (matchdays over Jamie's rehab).
 - Multi-month events render as one block per month column.
-- **Floating tool bar** (bottom centre): **New event** `N` (`planner-new-event`) · **Event
+- **Floating tool bar** (bottom center): **New event** `N` (`planner-new-event`) · **Event
   library** (`planner-event-library`) · **Display options** (`planner-display-options`) ·
   zoom **−/+** (`planner-zoom-out` / `-in`).
 - **Zoom:** three levels — out (June→June, ~13 months, every row visible, titles truncate) ·
   default (~10 months) · in (4 months, full titles). Resets on page load.
-- Clicking an empty day does **not** open a form. Events have a resize handle on their end
+- A single click on an empty day does nothing, but **double-clicking a day** or **click-and-dragging
+  across days** starts a new event (confirmed by the product owner 2026-12-04; not exercised live). Events have a resize handle on their end
   (`planner-calendar-event-resize-zone-end`) — drag-to-resize not exercised.
 
 ## 2. The event form (New event / Event detail)
-Dark panel, bottom centre. Fields in order, with hooks:
+Dark panel, bottom center. Fields in order, with hooks:
 
 | Label | Hook | Notes |
 |---|---|---|
@@ -56,7 +57,7 @@ Dark panel, bottom centre. Fields in order, with hooks:
 - Open event ("Event detail"): **⋯** (`planner-event-more`) → **Delete event** · ✕
   (`planner-close-form`) · **Cancel `ESC`** · **Save `CTRL ↵`**.
 - Delete is immediate, with an **Undo** toast. No confirmation, no native dialog.
-- No per-event recolour. (The old lock is removed from the product — see §8.)
+- No per-event recolor. (The old lock is removed from the product — see §8.)
 
 ## 3. Types (AFC Richmond) [CONFIG]
 Competition event (purple) · Competition (orange-red) · Training camp (amber) · Training

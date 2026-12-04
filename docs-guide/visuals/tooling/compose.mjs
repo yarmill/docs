@@ -33,7 +33,7 @@ fs.mkdirSync(WORK, { recursive: true });
 const fileUrl = (p) => 'file://' + p;
 
 const INTER = fileUrl(path.join(REPO, 'site/public/fonts/InterVariable.woff2'));
-const A = '#513ff8';          // --ym-accent — the callout colour
+const A = '#513ff8';          // --ym-accent — the callout color
 const FULL_W = VIEWPORT.width * VIEWPORT.scale;
 const FULL_H = VIEWPORT.height * VIEWPORT.scale;
 
@@ -185,7 +185,7 @@ function routeLeaders(scale) {
   const GAP = 14 * scale;
   const EDGE = 10 * scale;   // never let a card sit flush against the figure edge
 
-  // 1. Put every card as close to its own anchor as it can get: start centred
+  // 1. Put every card as close to its own anchor as it can get: start centered
   //    on the anchor, then sweep down to remove overlaps and sweep back up if
   //    the stack runs past the bottom. Shortest possible leaders, order kept.
   const anchors = dots.map((d) => +d.dataset.ay);

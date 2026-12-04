@@ -247,7 +247,7 @@ value it for retrospectives.
   Technical · Health · Conditions**, each with a **submenu arrow (▸)** to its subcategories
   (e.g. Fitness → Strength). `[CONFIG]` (the top-category list is per-team).
 - **Supervisors picker — LIGHT.** Opened from **Add supervisors**. A **LIGHT searchable
-  multi-select** (search box labelled "Supervisors") listing coaches with **avatars +
+  multi-select** (search box labeled "Supervisors") listing coaches with **avatars +
   checkboxes** (observed: Čermák Ondra, Kříž Dušan, Liška Adam, Marysko soukromej Krystof,
   Nehněvajsa Josef, Simpson Bart, Yarmill Hello), with keyboard hints "select ↵" and
   "select & close ⌘↵". **Note:** this picker is **LIGHT**, unlike the dark Priority/Category
@@ -268,7 +268,7 @@ value it for retrospectives.
   row with **no pills** (observed empty rows: Cihlář Adam, Kožnar Fanoušek). So the overview
   always lists all athletes; empty ones simply have no pills. (Resolved this pass; the earlier
   "only Simpson Lisa appeared" was a session-collision artifact — see §15.)
-- **Pillar/pill colors observed** (caption accuracy): grey/white ≈ not started · teal/blue ≈
+- **Pillar/pill colors observed** (caption accuracy): gray/white ≈ not started · teal/blue ≈
   on track · green ≈ completed · amber ≈ off track · red ≈ failed/canceled.
 
 ## 7. Actions & interactions
@@ -377,7 +377,7 @@ add a **final evaluation** at the end.
 | 4 | A closed goal — both final evaluations + Activity | bottom-right | final evaluation · activity | Comments and final evaluations | `final-evaluations.png` |
 | 5 | Verification popover, on the incomplete goal | bottom-right | — | Check a goal is properly set up | `verification.png` |
 | 6 | Export options menu, open | top-left | — | Export goals | `export-options.png` |
-| 7 | Entire Group overview — all six state colours + one empty row | top | — | See a whole group's goals | `group-overview.png` |
+| 7 | Entire Group overview — all six state colors + one empty row | top | — | See a whole group's goals | `group-overview.png` |
 | 8 | The module from an athlete's own session | left | — | What athletes see | `athlete-view.png` |
 
 All eight are real captures of we.yarmill.com on AFC Richmond (2026-09), composited per
@@ -460,7 +460,7 @@ appears in Entire Group" finding. In a clean coach session the **Entire Group ov
 EVERY group athlete** (athletes with no goals show as labeled rows with no pills — observed
 empties Cihlář Adam, Kožnar Fanoušek), and the **coach Goals sidebar** has a confirmed **Group
 dropdown → Entire Group + full athlete list** (members can include coaches as selectable).
-Pill colors observed for caption accuracy: grey/white ≈ not started, teal/blue ≈ on track,
+Pill colors observed for caption accuracy: gray/white ≈ not started, teal/blue ≈ on track,
 green ≈ completed, amber ≈ off track, red ≈ failed/canceled. (Data note: **Em Krystof** is the
 most goal-rich athlete — best subject for the Entire Group image; Simpson Lisa has one goal.)
 
