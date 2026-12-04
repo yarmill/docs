@@ -117,7 +117,7 @@ if (!fs.existsSync(path.join(HERE, 'session.json'))) {
     await page.waitForTimeout(800);
   });
 
-  // the tool bar's New record button (it was "New quick entry" until 09/2026):
+  // the toolbar's New record button (it was "New quick entry" until 09/2026):
   // it offers Injury / Illness, then the New record dialog opens. Found by its
   // hook rather than its label — the label has already been renamed once.
   await step('quick-entry', async () => {

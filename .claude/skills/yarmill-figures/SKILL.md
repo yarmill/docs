@@ -72,7 +72,7 @@ screen as HTML and pass it off as a screenshot; never shoot a group other than A
   the dot sits just **outside** the element, never on the control. Never white cards, never
   color-coded cards, never callouts on a screen that already uses color to mean something.
 - Bold in the docs is **600**, never 700.
-- Name UI by its real label: **tool bar** (not action bar), **Verification** (not Document
+- Name UI by its real label: **toolbar** (not action bar), **Verification** (not Document
   check), **Open guidelines** — check the live UI, not old notes.
 
 ## Hand-offs

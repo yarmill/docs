@@ -34,7 +34,7 @@
   - Dropdown labels confirmed verbatim: *New / Recurring*, *Open / Closed*, *Full training or
     competition / Modified training or competition / No training or competition*. The
     **Activity log shortens them** — it reads "changed injury status to No training".
-  - Delete confirm is **"Yes, delete"**; the floating tool bar is *+ New record `N`* ·
+  - Delete confirm is **"Yes, delete"**; the floating toolbar is *+ New record `N`* ·
     *?* · bin ("Delete injury").
 - **Render images now?** YES (new GUI; overview is dark)
 

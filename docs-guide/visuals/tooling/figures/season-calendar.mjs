@@ -23,7 +23,7 @@ export const FIGURES = {
     callouts: [
       // Anchored on rows whose leaders cross no other event: the last day of
       // the break (17 Nov, empty across Dec–Feb) and MD16 (19 Dec).
-      // No Zoom callout: the tool bar's row has MD27 on it, so its leader
+      // No Zoom callout: the toolbar's row has MD27 on it, so its leader
       // would strike through a title. The prose covers zoom.
       { at: [930, 1100], label: 'Overlapping events', sub: 'Sit side by side' },
       { at: [1790, 1261], label: 'Color', sub: 'Comes from the event type' },
