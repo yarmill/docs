@@ -27,7 +27,7 @@
   international break + two call-ups = three lanes). On an athlete's wall, short events render
   as inset chips on top of a long block (matchdays over Jamie's rehab).
 - Multi-month events render as one block per month column.
-- **Floating tool bar** (bottom center): **New event** `N` (`planner-new-event`) · **Event
+- **Floating toolbar** (bottom center): **New event** `N` (`planner-new-event`) · **Event
   library** (`planner-event-library`) · **Display options** (`planner-display-options`) ·
   zoom **−/+** (`planner-zoom-out` / `-in`).
 - **Zoom:** three levels — out (June→June, ~13 months, every row visible, titles truncate) ·

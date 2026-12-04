@@ -560,6 +560,12 @@ grey, organise, programme*). Spelling baked into a figure's callouts counts too.
 - **Instance** — a customer's configured Yarmill environment at its own **team URL**
   (`<slug>.yarmill.com`). Prefer "instance"/"team" over "workspace."
 - **Group** — the coach's organizing unit of athletes. Athletes don't see groups.
+- **Toolbar** — one word. The dark floating bar at the bottom of the screen in the newer
+  modules (Goals, Medical, Season calendar); the app gives it no visible name. Say where it
+  is the first time a page mentions it ("the toolbar at the bottom of the screen").
+- **Sport-neutral wording** — pages serve every sport: *competitions*, not matches/races;
+  *at training or competition*, not pitch-side. Sport-specific words belong only in captions
+  that describe a sport-specific example, or on sport pages.
 - **Athlete / Coach / Administrator** — the three account types.
 - **Plan** — the planning module; also the operational plan itself.
 - **Annual plan / plan / reality** — the three comparable versions of training data.

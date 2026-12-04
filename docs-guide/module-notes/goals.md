@@ -107,7 +107,7 @@ value it for retrospectives.
   "Final evaluation", an avatar dot on the left, and a submit/▲ arrow to post). The athlete
   and a coach can each add their own. Distinct from Activity comments. `TODO(verify)`: whether
   it locks after submission and whether each role can post only one.
-- **Verification:** a DARK popover (checklist icon in the **tool bar**, dot badge red when a
+- **Verification:** a DARK popover (checklist icon in the **toolbar**, dot badge red when a
   required item is missing, amber when only recommended ones are) that scores the goal
   against the team's guidelines — **required (red)**, **recommended (amber)**, **done (green
   check)** — and links to **Open guidelines**. No Yollanda branding.
@@ -153,7 +153,7 @@ value it for retrospectives.
   don't fit collapse into a **`+N`** overflow chip, and a closed goal carrying a final evaluation
   shows a **check badge** at the row's top right.
 - Controls: a **download/export icon** (`export-objectives`) at the top of the list; goals are
-  created from the **New goal** button in the floating **tool bar** at the bottom of the goal
+  created from the **New goal** button in the floating **toolbar** at the bottom of the goal
   panel (keyboard **N**) — there is **no `+` at the top of the list** (corrected 09/2026). For a
   coach, the **group** + **athlete** selectors in the sidebar, plus the **Entire Group** entry.
 - States:
@@ -189,7 +189,7 @@ value it for retrospectives.
   opens a confirm dialog — *"Delete goal <title>?"* with **Yes, delete** / **Cancel**.
 - **Key results table** — one row per outcome; columns **STATE · KEY RESULT · START VALUE ·
   CURRENT VALUE · TARGET VALUE · TARGET DATE** (see §6.3). Add as many rows as needed.
-- **Verification** — checklist icon in the **tool bar** → opens the DARK popover (§6.4).
+- **Verification** — checklist icon in the **toolbar** → opens the DARK popover (§6.4).
 - **Final evaluations** — its **own section** below the KR table (a text box, placeholder
   "Final evaluation", avatar dot + submit/▲ arrow); athlete and coach can each add one.
   **Gated on a final state:** no final evaluation can be added until the goal is set to
@@ -219,7 +219,7 @@ value it for retrospectives.
 - Note: **no sub-steps/milestones** — KRs are the only breakdown.
 
 ### 6.4 Verification popover — DARK  *(documented before as "Document check (Yollanda)" — renamed/corrected 09/2026)*
-- Opened from the **checklist icon in the tool bar** at the bottom of the goal detail (dot
+- Opened from the **checklist icon in the toolbar** at the bottom of the goal detail (dot
   badge: red = a required item missing, amber = only recommended ones). **DARK popover**, heading
   **Verification**, with a back arrow. **No Yollanda illustration, no persona quip, no Yollanda
   branding of any kind** — verified 09/2026 on we.yarmill.com. Do not attribute this panel to
@@ -283,7 +283,7 @@ value it for retrospectives.
   result"), enter start/current/target values, **Set date** for target date, set KR state.
 - **Track progress:** update **current value** manually; move the goal/KR **state** as the
   picture changes.
-- **Verification:** click the checklist icon in the tool bar → review required/recommended/done
+- **Verification:** click the checklist icon in the toolbar → review required/recommended/done
   → optionally **Open guidelines**.
 - **Comment:** leave plain timestamped text under **Activity**.
 - **Final evaluation:** add a closing written reflection when the goal wraps up (athlete
@@ -372,7 +372,7 @@ add a **final evaluation** at the end.
 | # | Figure | Anchor | Callouts | Section | File |
 |---|--------|--------|----------|---------|------|
 | 1 | Goal hero — a filled goal, whole window, indigo "marketing" backdrop | center | — | page lead | `goal-hero.png` |
-| 2 | New goal — empty, ready to edit | right | title · describe · attributes · key results · tool bar | Create a goal | `new-goal.png` |
+| 2 | New goal — empty, ready to edit | right | title · describe · attributes · key results · toolbar | Create a goal | `new-goal.png` |
 | 3 | Category menu — two-level, in context | left | — | Goal fields | `category-picker.png` |
 | 4 | A closed goal — both final evaluations + Activity | bottom-right | final evaluation · activity | Comments and final evaluations | `final-evaluations.png` |
 | 5 | Verification popover, on the incomplete goal | bottom-right | — | Check a goal is properly set up | `verification.png` |
@@ -517,7 +517,7 @@ first-hand from the running app and **supersedes** older statements in this file
   2024 → Other.
 - **Verification, not "Document check".** The popover's heading is **Verification** and its
   link is **Open guidelines**. There is **no Yollanda illustration, quip, or branding**.
-- **Create / delete / verify all live in a floating tool bar at the bottom** of the goal
+- **Create / delete / verify all live in a floating toolbar at the bottom** of the goal
   panel, not at the top right: **New goal** (shortcut **N**) · **Verification** · **trash**.
 - **Priority is shown in the list row** as `!` / `!!` / `!!!` before the title.
 - **Final evaluations are gated twice:** the form only renders for the **athlete and the goal's
@@ -570,7 +570,7 @@ Documented in the user docs as of 09/2026. `TODO(verify)`: what the other three 
 - Sidebar carries **only the module list** (Planning: Plan · Goals · Season calendar; Journal:
   Reality · Attendance · Athlete profiles · Wellness questionnaire · Results). **No Group
   dropdown, no athlete list, no Entire Group entry.**
-- Same three season buckets, same goal detail, same **tool bar** — New goal, Verification and
+- Same three season buckets, same goal detail, same **toolbar** — New goal, Verification and
   delete are all present and enabled for the athlete.
 - On a goal **the coach created**, every control is editable for the athlete: the title textarea
   is neither readonly nor disabled, and the status / season / priority / supervisors / category

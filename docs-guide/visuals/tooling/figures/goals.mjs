@@ -25,7 +25,7 @@ export const FIGURES = {
       { at: [1369, 312], label: 'Describe it', sub: 'What success looks like' },
       { at: [2137, 400], label: 'Set the attributes', sub: 'Each one a button' },
       { at: [3120, 592], label: 'Add key results', sub: 'Type into the empty row' },
-      { at: [2419, 1893], label: 'Tool bar', sub: 'New goal · verification · delete' },
+      { at: [2419, 1893], label: 'Toolbar', sub: 'New goal · verification · delete' },
     ],
   },
 
