@@ -248,12 +248,30 @@ Od momentu odpojení se nebudou nová data do Yarmilla synchronizovat.
 - Sportovec může pro usnadnění/urychlení zápisu deníku použít volbu {{translations.importPlan}}, která zkopíruje data pro daný den z pláno do deníku (skutečnosti). Typické použití je, když sportovec trénink splnil podle plánu nebo jen s mírnou změnou oproti plánu. Jakmile plán naimportuje, může si importovaný zápis upravit tak, aby odpovídal tomu, jak trénink skutečně proběhl.{% if copy_plan_days_valid %} Lze to provést ode dneška pro {{ copy_plan_days_valid }} dní zpětně.{% endif %}
 {% endif %}
 
+### Vzkazy sportovce trenérovi v plánu (Motiv dne)
+- Sportovec do plánu psát nemůže. Jednou z cest, jak trenérovi předat informaci, je políčko Motiv dne (na instancích, které mají toto políčko v levé straně).
+- Co sportovec napíše do Motivu dne v {{translations.reality}}, se trenérovi zobrazí v {{translations.plan}} daného sportovce u stejného dne v políčku Motiv dne - jako šedý zástupný text (placeholder).
+- Chová se přesně jako placeholder: jakmile trenér začne do Motivu dne v plánu psát, text sportovce tam zmizí. Do plánu se nekopíruje, zůstává jen ve skutečnosti sportovce.
+- Sportovec tak může trenérovi dát vědět o svých potřebách nebo pevných závazcích (škola, práce, rodinné akce, ...) a trenér je vidí přímo při plánování.
+{% if modules.get("planner") %}- Jde o starší funkci. Pro plánované absence a pevné závazky (rodinná dovolená, zkoušky, výjezdy, ...) je dnes obvykle lepší, když sportovec vytvoří akci v {{ modules["planner"] }}. Sportovec může vytvářet akce ve svém kalendáři, trenér je tam vidí a každá akce se navíc zobrazí v plánu u všech dní, které pokrývá (jako štítek v políčku Motiv dne).
+{% endif %}
+
 ### Troubleshooting
 #### Proč sportovec nevidí plán?
 - Sportovec vidí pouze svůj plán, nevidí na plán nikoho jiného ani na tzv. plán skupiny.
 - Plán pro sportovce může vzniknout tak, že ho trenér napíše přímo k danému sportovci nebo mu ho nakopíruje (ze skupiny či od jiného sportovce).
 - Pokud sportovec nevidí žádný plán, může to být tím, že mu ho trenér zapomněl napsat nebo ho zapomněl zkopírovat od skupiny.
 - Pokud trenér udělal nějakou změnu na plánu celé skupiny, musí tuto změnu zase rozkopírovat k daným sportovcům, aby ji viděli ve svém plánu.
+
+#### Vzkaz sportovce zmizel z Motivu dne v plánu
+- Text sportovce z Motivu dne ve skutečnosti se v plánu zobrazuje jen jako šedý zástupný text (placeholder). Jakmile trenér do Motivu dne v plánu pro daný den cokoliv napíše, už se tam nezobrazuje.
+- Samotný text se neztratil - zůstává v {{translations.reality}} sportovce u daného dne.
+
+#### Jak může sportovec dát trenérovi vědět o dovolené, zkoušce nebo jiném pevném závazku?
+{% if modules.get("planner") %}- Nejlépe vytvořením akce v {{ modules["planner"] }} - trenér ji uvidí v kalendáři a také v plánu u dní, které akce pokrývá.
+- Případně zápisem do Motivu dne v {{translations.reality}} pro daný den - trenér ho uvidí jako šedý zástupný text v Motivu dne v plánu sportovce (dokud tam sám něco nenapíše).
+{% else %}- Zápisem do Motivu dne v {{translations.reality}} pro daný den - trenér ho uvidí jako šedý zástupný text v Motivu dne v plánu sportovce (dokud tam sám něco nenapíše).
+{% endif %}
 
 ---
 
