@@ -54,7 +54,7 @@ Dark panel, bottom center. Fields in order, with hooks:
 
 - New: **Cancel `ESC`** · **Create event `CTRL ↵`** (`planner-save-event`). Nothing is saved
   before Create event — **no auto-draft** (the June "stray New event" is gone).
-- Open event ("Event detail"): **⋯** (`planner-event-more`) → **Delete event** (shortcut **Del** on Windows,
+- Open event ("Event detail"): **⋯** (`planner-event-more`) → **Delete event** (shortcut **Delete** on Windows,
   **⌘ ⌫** on a Mac — per the product owner 2026-12-05) · ✕
   (`planner-close-form`) · **Cancel `ESC`** · **Save `CTRL ↵`**.
 - Delete is immediate, with an **Undo** toast. No confirmation, no native dialog.
