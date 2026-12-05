@@ -89,11 +89,14 @@ From the moment of disconnection, new data will no longer be synchronized to Yar
 
 {% if "garmin" in external_services_codes %}
 #### Garmin specifics
-- When connecting Garmin, it is possible to specify (turn on/off) which of the following data will be sent to Yarmill:
+- When connecting Garmin, in the Garmin window that opens during the connection (on Garmin's side, not in Yarmill), it is possible to specify (turn on/off) which of the following data will be sent to Yarmill:
   - Activity data
   - Sleep data (health data) - body battery, etc.
   - Historical data
 - For the best possible functionality, it is recommended to allow all three types of data. Without historical data, it will not be possible to retrieve past activities and sleep data that were created before the connection.
+- Which Garmin data is synchronized cannot be set in Yarmill. There is no such switch in Yarmill {{translations.settings}}.
+- To change it later (for example to turn off sleep data), it is possible only in the Garmin Connect app.
+- The only option in Yarmill is to disconnect Garmin completely - but that stops the synchronization of all data, including activities.
 {% endif %}
 
 #### Retrieving historical data
@@ -124,6 +127,13 @@ From the moment of disconnection, new data will no longer be synchronized to Yar
 - If the zones should also apply to an earlier period, adjust the validity period (valid from) in {{translations.settings}} -> {{translations.HRzones}} so that it covers that period - or add another set of zones for that period.
 - Activities whose date is not covered by any set of zones with a validity period are calculated using the default set of zones (every user has one and it cannot be deleted).
 {% if "polar" in external_services_codes %}- Exception: if the use of heart rate zones from Polar is turned on (see Polar specifics), Polar activities use the zones that Polar sends, and the zones set in Yarmill (including their validity) are ignored for them.
+{% endif %}
+
+{% if "garmin" in external_services_codes %}
+#### I don't want Yarmill to show my sleep data from Garmin
+- Turning off the synchronization of sleep (health) data from Garmin is possible only in the Garmin Connect app. It cannot be set in Yarmill - there is no such switch in {{translations.settings}}.
+- After sleep data is turned off in Garmin Connect, new sleep data will no longer be sent to Yarmill, while activities will keep synchronizing.
+- Disconnecting Garmin in Yarmill ({{translations.settings}} -> {{translations.appsAndDevices}}) would also stop the sleep data, but it stops all data including activities. So it is not the right solution if the athlete wants to keep synchronizing activities.
 {% endif %}
 
 #### My device is not on the list
