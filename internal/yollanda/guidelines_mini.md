@@ -38,6 +38,11 @@ pohledu.
 - Ze synchronizované aktivity jde také předvyplnit pravou stranu deníku (tabulku tréninkových ukazatelů) - viz sekce "Předvyplnění pravé strany daty ze sporttesteru" v kapitole 4.
 {% endif %}
 - Po propojení zařízení, ze kterých chodí informace o aktivitách, je potřeba zkontrolovat, že má sportovec nastavené tepové zóny ({{translations.settings}} -> {{translations.HRzones}}). Toto nastavení je důležité pro správné zobrazovaní detailu aktivit, počítaní a analýzy času stráveného v jednolivých zónách.
+- Tepové zóny se v Yarmillu nastavují jako sada zón s obdobím platnosti (platnost od - do). Zóny může nastavit sportovec, a také trenér nebo admin.
+- Čas v zónách se u každé aktivity počítá podle té sady zón, do jejíhož období platnosti spadá datum dané aktivity. Nezáleží na tom, kdy byly zóny v Yarmillu zadány nebo upraveny - rozhoduje jen období platnosti.
+- Platí to i zpětně: pokud se zóny nastaví dnes s platností například od 1. 4., použijí se pro všechny aktivity od 1. 4. dál, včetně aktivit, které se do Yarmilla synchronizovaly ještě před nastavením zón. Samotnou aktivitu není potřeba nijak upravovat ani znovu synchronizovat.
+- Každý uživatel má vždy jednu výchozí sadu zón, kterou nelze smazat. Ta se použije pro aktivity, jejichž datum nespadá do období platnosti žádné jiné sady zón. Sada zón, do jejíhož období platnosti datum aktivity spadá, má před výchozí sadou vždy přednost.
+- Pro změnu zón za starší období stačí nastavit (nebo upravit) sadu zón s obdobím platnosti, které toto období pokrývá.
 
 ### Sportovec
 #### Jak zařízení připojit
@@ -85,11 +90,14 @@ Od momentu odpojení se nebudou nová data do Yarmilla synchronizovat.
 
 {% if "garmin" in external_services_codes %}
 #### Garmin specifika
-- Při propojování Garminu je možné specifikovat (zapnout/vypnout), jaké z následujícíh dat se budou posílat do Yarmilla:
+- Při propojování Garminu je v okně Garminu, které se při propojení otevře (na straně Garminu, ne v Yarmillu), možné specifikovat (zapnout/vypnout), jaké z následujícíh dat se budou posílat do Yarmilla:
   - Data o aktivitách
   - Data o spánku (health data) - body battery apod.
   - Historická data
 - Pro nejlepším možné fungování je vhodné povolit všechny tři typy dat. Bez historických dat nebude možné dotáhnout zpětně ty aktivity a data spánku, které vznikly před propojením.
+- Jaká data se z Garminu synchronizují, nejde nastavit v Yarmillu. V {{translations.settings}} Yarmilla takový přepínač není.
+- Pozdější změna (například vypnutí dat o spánku) je možná pouze v aplikaci Garmin Connect. Data, která už se synchronizovala, v Yarmillu zůstávají; přestanou se synchronizovat jen nová data daného typu.
+- Jedinou možností v Yarmillu je Garmin úplně odpojit - tím se ale zastaví synchronizace všech dat, včetně aktivit.
 {% endif %}
 
 #### Dotažení historických dat
@@ -113,6 +121,22 @@ Od momentu odpojení se nebudou nová data do Yarmilla synchronizovat.
 
 #### Jak smažu synchronizovanou aktivitu
 - Nahranou (synchronizovanou) aktivitu nelze aktuálně v Yarmillovi ani editovat ani smazat.
+
+#### Upravil/a jsem tepové zóny - přepočítají se i starší aktivity?
+- Ano, podle období platnosti. Rozhoduje období platnosti sady zón (platnost od - do), ne datum, kdy byly zóny v Yarmillu zadány.
+- Všechny aktivity, jejichž datum spadá do období platnosti, se počítají podle těchto zón - i aktivity synchronizované před změnou. Aktivitu kvůli tomu není potřeba upravovat. Zóny si sportovec může upravit sám (zvládne to i trenér nebo admin), takže není potřeba kontaktovat podporu.
+- Pokud mají zóny platit i pro dřívější období, uprav období platnosti (platnost od) v {{translations.settings}} -> {{translations.HRzones}} tak, aby ho pokrývalo - nebo pro dané období přidej další sadu zón.
+- Aktivity, jejichž datum nespadá do období platnosti žádné sady zón, se počítají podle výchozí sady zón (tu má každý uživatel a nelze ji smazat).
+{% if "polar" in external_services_codes %}- Výjimka: pokud je zapnuté přebírání tepových zón z Polaru (viz Polar specifika), použijí se u Polar aktivit zóny, které pošle Polar, a zóny nastavené v Yarmillu (včetně jejich platnosti) se u nich ignorují.
+{% endif %}
+
+{% if "garmin" in external_services_codes %}
+#### Nechci, aby se v Yarmillu ukazovala data o spánku z Garminu
+- Vypnout synchronizaci dat o spánku (health dat) z Garminu jde pouze v aplikaci Garmin Connect. V Yarmillu to nastavit nejde - v {{translations.settings}} takový přepínač není.
+- Po vypnutí dat o spánku v Garmin Connect se nová data o spánku přestanou do Yarmilla posílat, aktivity se budou synchronizovat dál.
+- Data o spánku, která se synchronizovala před změnou, v Yarmillu zůstávají.
+- Odpojení Garminu v Yarmillu ({{translations.settings}} -> {{translations.appsAndDevices}}) by zastavilo i data o spánku, ale zastaví všechna data včetně aktivit. Není to tedy správné řešení, pokud chce sportovec aktivity synchronizovat dál.
+{% endif %}
 
 #### Moje zařízení není v seznamu
 - To nás zajímá. Napiš nám o něm na <support@yarmill.com>, abychom ho mohli přidat. Seznam integrací neustále rozšiřujeme.
@@ -235,12 +259,30 @@ Od momentu odpojení se nebudou nová data do Yarmilla synchronizovat.
 - Sportovec může pro usnadnění/urychlení zápisu deníku použít volbu {{translations.importPlan}}, která zkopíruje data pro daný den z pláno do deníku (skutečnosti). Typické použití je, když sportovec trénink splnil podle plánu nebo jen s mírnou změnou oproti plánu. Jakmile plán naimportuje, může si importovaný zápis upravit tak, aby odpovídal tomu, jak trénink skutečně proběhl.{% if copy_plan_days_valid %} Lze to provést ode dneška pro {{ copy_plan_days_valid }} dní zpětně.{% endif %}
 {% endif %}
 
+### Vzkazy sportovce trenérovi v plánu (Motiv dne)
+- Sportovec do plánu psát nemůže. Jednou z cest, jak trenérovi předat informaci, je políčko Motiv dne (na instancích, které mají toto políčko v levé straně).
+- Co sportovec napíše do Motivu dne v {{translations.reality}}, se trenérovi zobrazí v {{translations.plan}} daného sportovce u stejného dne v políčku Motiv dne - jako šedý zástupný text (placeholder).
+- Chová se přesně jako placeholder: jakmile trenér začne do Motivu dne v plánu psát, text sportovce tam zmizí. Do plánu se nekopíruje, zůstává jen ve skutečnosti sportovce.
+- Sportovec tak může trenérovi dát vědět o svých potřebách nebo pevných závazcích (škola, práce, rodinné akce, ...) a trenér je vidí přímo při plánování.
+{% if modules.get("planner") %}- Jde o starší funkci. Pro plánované absence a pevné závazky (rodinná dovolená, zkoušky, výjezdy, ...) je dnes obvykle lepší, když sportovec vytvoří akci v {{ modules["planner"] }}. Sportovec může vytvářet akce ve svém kalendáři, trenér je tam vidí a každá akce se navíc zobrazí v plánu u všech dní, které pokrývá (jako štítek v políčku Motiv dne).
+{% endif %}
+
 ### Troubleshooting
 #### Proč sportovec nevidí plán?
 - Sportovec vidí pouze svůj plán, nevidí na plán nikoho jiného ani na tzv. plán skupiny.
 - Plán pro sportovce může vzniknout tak, že ho trenér napíše přímo k danému sportovci nebo mu ho nakopíruje (ze skupiny či od jiného sportovce).
 - Pokud sportovec nevidí žádný plán, může to být tím, že mu ho trenér zapomněl napsat nebo ho zapomněl zkopírovat od skupiny.
 - Pokud trenér udělal nějakou změnu na plánu celé skupiny, musí tuto změnu zase rozkopírovat k daným sportovcům, aby ji viděli ve svém plánu.
+
+#### Vzkaz sportovce zmizel z Motivu dne v plánu
+- Text sportovce z Motivu dne ve skutečnosti se v plánu zobrazuje jen jako šedý zástupný text (placeholder). Jakmile trenér do Motivu dne v plánu pro daný den cokoliv napíše, už se tam nezobrazuje.
+- Samotný text se neztratil - zůstává v {{translations.reality}} sportovce u daného dne.
+
+#### Jak může sportovec dát trenérovi vědět o dovolené, zkoušce nebo jiném pevném závazku?
+{% if modules.get("planner") %}- Nejlépe vytvořením akce v {{ modules["planner"] }} - trenér ji uvidí v kalendáři a také v plánu u dní, které akce pokrývá.
+- Případně zápisem do Motivu dne v {{translations.reality}} pro daný den - trenér ho uvidí jako šedý zástupný text v Motivu dne v plánu sportovce (dokud tam sám něco nenapíše).
+{% else %}- Zápisem do Motivu dne v {{translations.reality}} pro daný den - trenér ho uvidí jako šedý zástupný text v Motivu dne v plánu sportovce (dokud tam sám něco nenapíše).
+{% endif %}
 
 ---
 
