@@ -38,6 +38,10 @@ pohledu.
 - Ze synchronizované aktivity jde také předvyplnit pravou stranu deníku (tabulku tréninkových ukazatelů) - viz sekce "Předvyplnění pravé strany daty ze sporttesteru" v kapitole 4.
 {% endif %}
 - Po propojení zařízení, ze kterých chodí informace o aktivitách, je potřeba zkontrolovat, že má sportovec nastavené tepové zóny ({{translations.settings}} -> {{translations.HRzones}}). Toto nastavení je důležité pro správné zobrazovaní detailu aktivit, počítaní a analýzy času stráveného v jednolivých zónách.
+- Tepové zóny se v Yarmillu nastavují jako sada zón s obdobím platnosti (platnost od - do).
+- Čas v zónách se u každé aktivity počítá podle té sady zón, do jejíhož období platnosti spadá datum dané aktivity. Nezáleží na tom, kdy byly zóny v Yarmillu zadány nebo upraveny - rozhoduje jen období platnosti.
+- Platí to i zpětně: pokud se zóny nastaví dnes s platností například od 1. 4., použijí se pro všechny aktivity od 1. 4. dál, včetně aktivit, které se do Yarmilla synchronizovaly ještě před nastavením zón. Samotnou aktivitu není potřeba nijak upravovat ani znovu synchronizovat.
+- Aktivity mimo období platnosti dané sady zón se počítají podle sady zón platné k jejich datu. Pro změnu zón za starší období stačí nastavit (nebo upravit) sadu zón s obdobím platnosti, které toto období pokrývá.
 
 ### Sportovec
 #### Jak zařízení připojit
@@ -113,6 +117,13 @@ Od momentu odpojení se nebudou nová data do Yarmilla synchronizovat.
 
 #### Jak smažu synchronizovanou aktivitu
 - Nahranou (synchronizovanou) aktivitu nelze aktuálně v Yarmillovi ani editovat ani smazat.
+
+#### Upravil/a jsem tepové zóny - přepočítají se i starší aktivity?
+- Ano, podle období platnosti. Rozhoduje období platnosti sady zón (platnost od - do), ne datum, kdy byly zóny v Yarmillu zadány.
+- Všechny aktivity, jejichž datum spadá do období platnosti, se počítají podle těchto zón - i aktivity synchronizované před změnou. Aktivitu kvůli tomu není potřeba upravovat a nemusí to řešit trenér ani podpora.
+- Pokud mají zóny platit i pro dřívější období, uprav období platnosti (platnost od) v {{translations.settings}} -> {{translations.HRzones}} tak, aby ho pokrývalo - nebo pro dané období přidej další sadu zón.
+{% if "polar" in external_services_codes %}- Výjimka: pokud je zapnuté přebírání tepových zón z Polaru (viz Polar specifika), použijí se u Polar aktivit zóny, které pošle Polar, a zóny nastavené v Yarmillu (včetně jejich platnosti) se u nich ignorují.
+{% endif %}
 
 #### Moje zařízení není v seznamu
 - To nás zajímá. Napiš nám o něm na <support@yarmill.com>, abychom ho mohli přidat. Seznam integrací neustále rozšiřujeme.
