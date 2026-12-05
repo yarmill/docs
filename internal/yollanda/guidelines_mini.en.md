@@ -95,7 +95,7 @@ From the moment of disconnection, new data will no longer be synchronized to Yar
   - Historical data
 - For the best possible functionality, it is recommended to allow all three types of data. Without historical data, it will not be possible to retrieve past activities and sleep data that were created before the connection.
 - Which Garmin data is synchronized cannot be set in Yarmill. There is no such switch in Yarmill {{translations.settings}}.
-- To change it later (for example to turn off sleep data), it is possible only in the Garmin Connect app.
+- To change it later (for example to turn off sleep data), it is possible only in the Garmin Connect app. Data that was already synchronized stays in Yarmill; only new data of the given type stops being synchronized.
 - The only option in Yarmill is to disconnect Garmin completely - but that stops the synchronization of all data, including activities.
 {% endif %}
 
@@ -133,6 +133,7 @@ From the moment of disconnection, new data will no longer be synchronized to Yar
 #### I don't want Yarmill to show my sleep data from Garmin
 - Turning off the synchronization of sleep (health) data from Garmin is possible only in the Garmin Connect app. It cannot be set in Yarmill - there is no such switch in {{translations.settings}}.
 - After sleep data is turned off in Garmin Connect, new sleep data will no longer be sent to Yarmill, while activities will keep synchronizing.
+- Sleep data that was already synchronized before the change stays in Yarmill.
 - Disconnecting Garmin in Yarmill ({{translations.settings}} -> {{translations.appsAndDevices}}) would also stop the sleep data, but it stops all data including activities. So it is not the right solution if the athlete wants to keep synchronizing activities.
 {% endif %}
 

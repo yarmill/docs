@@ -96,7 +96,7 @@ Od momentu odpojení se nebudou nová data do Yarmilla synchronizovat.
   - Historická data
 - Pro nejlepším možné fungování je vhodné povolit všechny tři typy dat. Bez historických dat nebude možné dotáhnout zpětně ty aktivity a data spánku, které vznikly před propojením.
 - Jaká data se z Garminu synchronizují, nejde nastavit v Yarmillu. V {{translations.settings}} Yarmilla takový přepínač není.
-- Pozdější změna (například vypnutí dat o spánku) je možná pouze v aplikaci Garmin Connect.
+- Pozdější změna (například vypnutí dat o spánku) je možná pouze v aplikaci Garmin Connect. Data, která už se synchronizovala, v Yarmillu zůstávají; přestanou se synchronizovat jen nová data daného typu.
 - Jedinou možností v Yarmillu je Garmin úplně odpojit - tím se ale zastaví synchronizace všech dat, včetně aktivit.
 {% endif %}
 
@@ -134,6 +134,7 @@ Od momentu odpojení se nebudou nová data do Yarmilla synchronizovat.
 #### Nechci, aby se v Yarmillu ukazovala data o spánku z Garminu
 - Vypnout synchronizaci dat o spánku (health dat) z Garminu jde pouze v aplikaci Garmin Connect. V Yarmillu to nastavit nejde - v {{translations.settings}} takový přepínač není.
 - Po vypnutí dat o spánku v Garmin Connect se nová data o spánku přestanou do Yarmilla posílat, aktivity se budou synchronizovat dál.
+- Data o spánku, která se synchronizovala před změnou, v Yarmillu zůstávají.
 - Odpojení Garminu v Yarmillu ({{translations.settings}} -> {{translations.appsAndDevices}}) by zastavilo i data o spánku, ale zastaví všechna data včetně aktivit. Není to tedy správné řešení, pokud chce sportovec aktivity synchronizovat dál.
 {% endif %}
 
