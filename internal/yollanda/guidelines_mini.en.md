@@ -37,10 +37,11 @@
 - A synchronized activity can also be used to pre-fill the right side of the diary (the table of training indicators) - see the "Pre-filling the right side with data from a sports watch" section in chapter 4.
 {% endif %}
 - After connecting devices that send activity information, it is necessary to check that the athlete has heart rate zones set ({{translations.settings}} -> {{translations.HRzones}}). This setting is important for the correct display of activity details and for calculating and analyzing time spent in individual zones.
-- Heart rate zones are set in Yarmill as a set of zones with a validity period (valid from - valid to).
+- Heart rate zones are set in Yarmill as a set of zones with a validity period (valid from - valid to). The zones can be set by the athlete, and also by the coach or admin.
 - Time in zones for each activity is calculated using the set of zones whose validity period includes the date of the given activity. It does not matter when the zones were entered or changed in Yarmill - only the validity period counts.
 - This also applies retroactively: if the zones are set today with validity, for example, from 1 April, they are used for all activities from 1 April onwards, including activities that were synchronized to Yarmill before the zones were set. The activity itself does not need to be edited or synchronized again.
-- Activities outside the validity period of a given set of zones are calculated using the set of zones valid on their date. To change the zones for an older period, it is enough to set (or adjust) a set of zones whose validity period covers that period.
+- Every user always has one default set of zones, which cannot be deleted. It is used for activities whose date is not covered by the validity period of any other set of zones. A set of zones whose validity period covers the date of the activity always takes precedence over the default set.
+- To change the zones for an older period, it is enough to set (or adjust) a set of zones whose validity period covers that period.
 
 ### Athlete
 #### How to connect a device
@@ -119,8 +120,9 @@ From the moment of disconnection, new data will no longer be synchronized to Yar
 
 #### I changed my heart rate zones - will older activities be recalculated?
 - Yes, according to the validity period. What decides is the validity period of the set of zones (valid from - valid to), not the date when the zones were entered in Yarmill.
-- All activities whose date falls within the validity period are calculated using these zones - including activities synchronized before the change. The activity does not need to be edited for this, and it does not need to be handled by the coach or support.
+- All activities whose date falls within the validity period are calculated using these zones - including activities synchronized before the change. The activity does not need to be edited for this. The athlete can change the zones themselves (the coach or admin can do it as well), so there is no need to contact support.
 - If the zones should also apply to an earlier period, adjust the validity period (valid from) in {{translations.settings}} -> {{translations.HRzones}} so that it covers that period - or add another set of zones for that period.
+- Activities whose date is not covered by any set of zones with a validity period are calculated using the default set of zones (every user has one and it cannot be deleted).
 {% if "polar" in external_services_codes %}- Exception: if the use of heart rate zones from Polar is turned on (see Polar specifics), Polar activities use the zones that Polar sends, and the zones set in Yarmill (including their validity) are ignored for them.
 {% endif %}
 
