@@ -36,7 +36,7 @@ The live instance labels differ slightly from the master-reference family names.
 
 | Live dropdown label (this instance) | Master-reference name | Doc term used in this spec |
 |---|---|---|
-| **Load and readiness** | Team Daily Readiness ("medical check") | Team daily readiness (§6.1) |
+| **Load and readiness** | Group readiness ("medical check") | Group readiness (§6.1) |
 | **Weekly dashboard of group** | Weekly Dashboard | Weekly dashboard (§6.2) |
 | **Training data analysis** | Training data analysis | Training data analysis (§6.6) |
 | **Report ATP** | Annual Cycle Report / RTC (*Hodnocení RTC*) | Season review (§6.7) |
@@ -151,7 +151,7 @@ the charts.
 > dropdown and its four labels; the per-analysis internals are from the master reference and
 > carry `TODO(verify)` on exact controls/layout until captured live.
 
-### 6.1 Team daily readiness — dropdown label "Load and readiness" — **route `/reporting/medicalCheckTeam`** (confirmed live; body not opened this pass)
+### 6.1 Group readiness — dropdown label "Load and readiness" — **route `/reporting/medicalCheckTeam`** (confirmed live; body not opened this pass)
 - **Purpose:** the morning team overview ("medical check") — open it before training to see who
   needs a conversation.
 - **Route confirmed:** `/reporting/medicalCheckTeam` for the **coach/team** view. **Athlete-scoped
@@ -295,7 +295,7 @@ the charts.
   (none expected).
 
 ## 8. User journeys / flows (per role)
-**Coach — morning check (Team daily readiness):** ANALYTICS ▾ → **Load and readiness** → scan
+**Coach — morning check (Group readiness):** ANALYTICS ▾ → **Load and readiness** → scan
 one row per athlete: health status (Medical), WHOOP Recovery / Garmin Battery, wellness, and any
 athlete notes → flag who needs a conversation before training. *Simpson Lisa* shows No-training
 (ankle) + low recovery → talk to her first.
@@ -324,7 +324,7 @@ questions to the coach. (Confirmed 2026-06-15, *Pé Tomáš*; athlete report **b
 `TODO(verify)`.)
 
 ## 9. Use cases / scenarios
-- **Pre-session triage:** coach opens Team daily readiness and reorders the session around who's
+- **Pre-session triage:** coach opens Group readiness and reorders the session around who's
   recovered, who's flagged in Medical, and who reported poor sleep.
 - **Catching a non-logger:** the Weekly dashboard shows an athlete with red-pencil days all week;
   the coach follows up before the data gap spoils the load analysis.
@@ -381,7 +381,7 @@ questions to the coach. (Confirmed 2026-06-15, *Pé Tomáš*; athlete report **b
 - `TODO(verify)` mobile/PWA behavior for charts (likely web-first; not observed).
 
 ## 12. Cross-module integration & data flow
-- **← Medical:** training-limitation **health status** → Team daily readiness; **illness/injury
+- **← Medical:** training-limitation **health status** → Group readiness; **illness/injury
   periods** → shaded into the background of Training-load and Recovery-indicator charts.
 - **← Plan:** planned load → the **dashed** plan line and the **forecast**; annual plan/plan →
   Season review.
@@ -397,7 +397,7 @@ questions to the coach. (Confirmed 2026-06-15, *Pé Tomáš*; athlete report **b
 ## 13. Shot list (images for the docs page)
 | # | Screen / state | Sample data | Caption (draft) | Callouts | Supports doc section | Role | Render now? |
 |---|----------------|-------------|-----------------|----------|----------------------|------|-------------|
-| 1 | Team daily readiness (filled) | National Team rows; Lisa flagged No-training + low WHOOP recovery + poor sleep, athlete note | "Open before training: each athlete's health, device recovery, and wellness in one row — with their notes surfaced." | Health status (Medical) · WHOOP Recovery / Garmin Battery · Wellness · note indicator | Team daily readiness | coach | shot list only |
+| 1 | Group readiness (filled) | National Team rows; Lisa flagged No-training + low WHOOP recovery + poor sleep, athlete note | "Open before training: each athlete's health, device recovery, and wellness in one row — with their notes surfaced." | Health status (Medical) · WHOOP Recovery / Garmin Battery · Wellness · note indicator | Group readiness | coach | shot list only |
 | 2 | Weekly dashboard (mixed symbols) | National Team × 7 days; ✔ / red dot / red pencil / coffee / ambulance mix | "Who actually filled their diary this microcycle — at a glance — and where to follow up." | symbol legend · an unfilled-diary cell · the weekly-email toggle | Weekly dashboard | coach | shot list only |
 | 3 | Training load + ACWR (filled) | Lisa: load trend dashed plan vs solid reality + forecast; ACWR line crossing 1.3 | "Load trend (plan dashed, reality solid) and ACWR against the 0.8–1.3 safe zone." | dashed plan / solid reality · forecast tail · ACWR safe-zone band · summary cards | Training load analysis | coach | shot list only |
 | 4 | Recovery indicators (filled) | Lisa: resting HR + 7-day rolling avg vs period avg; illness period shaded | "Recovery metrics over time, with illness and injury periods shaded in." | resting HR · 7-day rolling avg · period avg · illness shading | Recovery indicators | coach | shot list only |
@@ -473,7 +473,7 @@ athlete route, and the self-scoped filters; the **athlete report bodies** (`load
 were **not opened**.
 - **Render now? NO** — shot list (§13) still to be captured live before rendering.
 
-**Master reference (§5.6, §5.8, §5.11–5.13):** the remaining per-analysis internals — Team Daily Readiness
+**Master reference (§5.6, §5.8, §5.11–5.13):** the remaining per-analysis internals — Group readiness
 columns (Health status / WHOOP Recovery / Garmin Battery / Wellness + note indicators, verified
 06/2026 in the reference); Weekly Dashboard symbol legend + Monday-email; Training Load + ACWR
 formula, 0.8–1.3 zones, dashed/solid + forecast, configurable metric; Recovery Indicators (sleep,
@@ -492,7 +492,7 @@ confirmed; only the `loadAthlete` body layout is unopened), and mobile.
   | Page section (H2) | Fed by |
   |-------------------|--------|
   | intro + audience line + `<Info>` "which analyses you see depends on setup" | §1, §0, §3, §10 |
-  | Team daily readiness (+ image 1) | §6.1, §12 |
+  | Group readiness (+ image 1) | §6.1, §12 |
   | Weekly dashboard (+ image 2) | §6.2 |
   | Training load analysis (ACWR) (+ image 3) | §6.3, §4 |
   | Recovery indicators analysis (+ image 4) | §6.4, §12 |
@@ -510,7 +510,7 @@ confirmed; only the `loadAthlete` body layout is unopened), and mobile.
 - **UI label → doc term:**
   | UI label | Doc term |
   |----------|----------|
-  | Load and readiness | Team daily readiness |
+  | Load and readiness | Group readiness |
   | Weekly dashboard of group | Weekly dashboard |
   | Report ATP | Season review |
   | ACWR | acute:chronic workload ratio |

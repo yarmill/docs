@@ -256,7 +256,7 @@ Results module. `[CONFIG]`
   without re-entry.
 - **Complete readiness picture:** an athlete who sleeps with an Oura/WHOOP/Garmin gets sleep,
   resting HR, HRV, and a recovery/readiness score feeding the Recovery Indicators and Team
-  Daily Readiness — the coach's morning check is data-backed.
+  Group readiness — the coach's morning check is data-backed.
 - **Continuous glucose:** an athlete on **Dexcom** streams glucose into Yarmill. `TODO(verify)`
   exactly where glucose surfaces in the UI.
 - **Brand switch without losing history:** an athlete moves from Polar to Garmin; their
@@ -316,7 +316,7 @@ Results module. `[CONFIG]`
   metric.
 - **→ Analytics / Recovery Indicators:** sleep duration, resting HR, HRV, skin-temperature
   deviation, **Oura readiness / Garmin body battery** — all device-fed.
-- **→ Analytics / Team Daily Readiness:** **WHOOP Recovery** and **Garmin Battery** columns are
+- **→ Analytics / Group readiness:** **WHOOP Recovery** and **Garmin Battery** columns are
   populated from connected devices (verified columns 06/2026).
 - **→ Results:** **results databases** (SIWIDATA/FIS/etc.) pull competition results into the
   Results module. `[CONFIG]`
@@ -376,7 +376,7 @@ Results module. `[CONFIG]`
 Grounded primarily in the **master reference** §5.11 (Integrations + HR-zone engine), with
 supporting facts from §0/§5.7 (watch records appear below the Training Log entry, don't replace
 the diary), §5.9/§7 (HR zones set in Settings → athlete profile; first-steps for athletes), and
-§5.13 (Recovery Indicators, Team Daily Readiness columns — WHOOP/Garmin verified 06/2026). The
+§5.13 (Recovery Indicators, Group readiness columns — WHOOP/Garmin verified 06/2026). The
 existing page `en/platform/integrations.mdx` and the provided **observed facts** (connect flow,
 self-connect provider list, Apple-from-iPhone, Garmin both toggles, read-only imports, HR-zone
 two-capabilities) are folded in **without TODO** as instructed. **Not re-opened live** for this
@@ -448,7 +448,7 @@ data, and the **read-only** nature of imports (reference-asserted) — see §14.
   | (optional) Team & results integrations — `<Info>` configured per team `[CONFIG]` | §10, §12 |
 - **Cross-links** (exact paths to link from this page):
   - `/en/reality/training-log` (imported activities appear under the day)
-  - `/en/analytics/analytics` (time-in-zone, Recovery Indicators, Team Daily Readiness)
+  - `/en/analytics/analytics` (time-in-zone, Recovery Indicators, Group readiness)
   - `/en/platform/athlete-profile` (where HR zones are set)
   - `/en/results/results` (results databases) — only if the team/results section is kept
 - **UI label → doc term:**

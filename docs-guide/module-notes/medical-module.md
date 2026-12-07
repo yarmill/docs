@@ -229,7 +229,7 @@ record (same detail layout, scoped to self; edit where permitted).
 - Closed records segregated under "Closed" with a check; still openable/readable.
 
 ## 12. Cross-module integration & data flow
-- **→ Analytics / Team daily readiness:** the training-limitation status feeds the morning
+- **→ Analytics / Group readiness:** the training-limitation status feeds the morning
   readiness overview, so "who's out" is already known.
 - **→ Analytics / Recovery indicators & Training load analysis:** illness and injury periods
   are shaded into the **background of those graphs**, so load and recovery trends are read in
@@ -352,7 +352,7 @@ nav is the full classic top-nav with **no group/athlete switcher**; athlete Sett
   spec; the diagnosis takes the H2 slot key results hold in Goals, because it is the second
   procedure *and* the one standardised codelist in a module that is otherwise
   permission- and config-dependent; Circumstances deliberately gets no section of its own.
-- **Cross-links:** `/en/analytics/analytics` (Team daily readiness, recovery & training-load
+- **Cross-links:** `/en/analytics/analytics` (Group readiness, recovery & training-load
   charts) · `/en/tutorials/read-readiness` · `/en/platform/files`.
 - **UI labels — use them verbatim, do not translate them into nicer words.** An earlier
   version of this table mapped "Injury Status → training limitation", the page followed it,
