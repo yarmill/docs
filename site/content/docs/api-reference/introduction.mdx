@@ -4,7 +4,7 @@ description: "Send data into Yarmill from an external system over a JSON HTTPS A
 icon: "code"
 ---
 
-The Yarmill Ingest API accepts data from a system outside Yarmill — a laboratory, a testing device, a federation database — and writes it into your team's Yarmill. You send JSON over HTTPS with a token, and the service answers every request.
+The Yarmill Ingest API accepts data from a system outside Yarmill — a laboratory, a testing device, a federation database — and writes it into your workspace. You send JSON over HTTPS with a token, and the service answers every request.
 
 <PageMeta audience="Developers integrating an external system" where="JSON HTTPS API" />
 
@@ -31,7 +31,7 @@ The full interactive reference — every endpoint, schema, and the current error
 
 <Info>
   What Yarmill *does* with the data once it lands — which module it appears in, how it's
-  labeled, which roles can see it — depends on how your team's Yarmill is configured. Agree the
+  labeled, which roles can see it — depends on how your workspace is configured. Agree the
   `originType` values and their downstream mapping with Yarmill before you start sending.
 </Info>
 

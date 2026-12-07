@@ -88,7 +88,7 @@ cd site && node scripts/linear-curate.mjs timeline 2026-05   # or a YYYY-MM-DD s
   important capability in Improvements (Improvements = genuinely minor items only).
 - **Benefit / jobs-to-be-done framing** for features: name real use cases + concrete terms a
   coach knows (VALD → CMJ trends, pre-season testing, L/R asymmetry; name devices).
-- **Instance-specific behavior** → `<Info>` ("connected per team"), never stated as universal.
+- **Instance-specific behavior** → `<Info>` ("connected per workspace"), never stated as universal.
 - **Voice:** Linear's register — imperative, benefit-first, concrete, calm, no fluff. Pattern:
   set up the context/problem, then "Now …" delivers the change + benefit. **No ellipses.**
   Polish with `anthropic-skills:yarmill-copy` if needed.

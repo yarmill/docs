@@ -12,7 +12,7 @@ The central card for each person on the team — contacts, equipment sizes, IDs,
 {/* TODO(yarmill): hero visual — Personal info card filled, with the in-place pencil */}
 
 <Info>Beyond **Personal info**, which sections and fields a card holds — and who edits each
-field — is configured per team. Your team may add sports info, sizes, measurements,
+field — is configured per workspace. Your workspace may add sports info, sizes, measurements,
 contacts, documents, or external IDs, or almost nothing else.</Info>
 
 The card replaces the scattered spreadsheets of contacts, sizes, and administrative records, and stays current because both coach and athlete can keep it up to date.
@@ -29,15 +29,15 @@ Open **Athlete profiles** and select an athlete to load their card. **Personal i
 <ParamField path="Status">A code-list value (for example **Active**). Read-only in this example — no pencil.</ParamField>
 <ParamField path="Notes">Free text, edited with the pencil.</ParamField>
 
-**Edit in place.** Click the pencil next to a field, change the value, and save. Whether a given field can be edited depends on your team's configuration.
+**Edit in place.** Click the pencil next to a field, change the value, and save. Whether a given field can be edited depends on your workspace's configuration.
 
-<Note>Which Personal info fields are read-only is set per team. In the demo team
+<Note>Which Personal info fields are read-only is set per workspace. In the demo workspace
 **Email** and **Status** carry no pencil for either coaches or athletes; elsewhere the
 read-only set may differ.</Note>
 
-## Your team's sections
+## Your workspace's sections
 
-Beyond Personal info, the card can carry additional sections — each a panel of fields using the same in-place pencil pattern. The sections, fields, labels, types, and edit permissions are all configured for your team, so the examples below are illustrative rather than universal.
+Beyond Personal info, the card can carry additional sections — each a panel of fields using the same in-place pencil pattern. The sections, fields, labels, types, and edit permissions are all configured for your workspace, so the examples below are illustrative rather than universal.
 
 <ParamField path="Sports info">Sport club, sport classification, and equipment specifics such as ski or pole length.</ParamField>
 <ParamField path="Equipment & sizes">Shirt, short, and shoe sizes — typically left athlete-editable so they stay current.</ParamField>
@@ -46,7 +46,7 @@ Beyond Personal info, the card can carry additional sections — each a panel of
 <ParamField path="Documents">Personal and administrative records — passport number and validity, anti-doping certificates, attached files.</ParamField>
 <ParamField path="External IDs">Values such as an IBU ID that link the athlete to a federation database, so Yarmill records join up with the outside systems already in use — and results can be imported back. Biathlon teams: see [Set an athlete's IBU ID](/en/sport-specific/biathlon/ibu-id).</ParamField>
 
-<Info>These sections are not present on every card. Your team may configure some, all,
+<Info>These sections are not present on every card. Your workspace may configure some, all,
 or none of them, in whatever order suits how your team works.</Info>
 
 ## Who can edit what
@@ -57,7 +57,7 @@ or none of them, in whatever order suits how your team works.</Info>
 
 ## What athletes see
 
-Athletes open **Athlete profiles** to find **only their own** card — no group panel and no athlete switcher. Within it, they edit the fields their team has marked athlete-editable. In the demo team that's **First name**, **Last name**, **Date of birth**, **Gender**, and **Notes**; **Email** and **Status** are read-only.
+Athletes open **Athlete profiles** to find **only their own** card — no group panel and no athlete switcher. Within it, they edit the fields marked athlete-editable in their workspace. In the demo workspace that's **First name**, **Last name**, **Date of birth**, **Gender**, and **Notes**; **Email** and **Status** are read-only.
 
 <Tip>Filling your card is the first thing to do in a new account, alongside
 [connecting your devices](/en/platform/integrations) and setting your heart-rate zones.</Tip>

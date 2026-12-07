@@ -129,9 +129,9 @@ queued visuals (Goals/Medical done; Wellness input-form wizard is the next new-G
 Cleanup still pending: stray "New event" 15/06/2026 on Lisa's Planner (manual 1-click delete).
 
 ## Key facts / decisions (carry forward)
-- **Future terminology TODO:** user-facing pages say **"team"** for a customer's configured
-  environment (not "instance"). The product owner may later switch to **"workspace"** — then
-  rename it across `site/content/` in one pass (see writing guide §9, *Team / instance*).
+- **Terminology (done 2026-12-07):** user-facing pages call a customer's configured environment
+  a **workspace** (not "instance", not "team"); see writing guide §9, *Workspace / instance*.
+  The app's login label still says "team URL" until it's renamed.
 - **UI shells:** classic light top-nav for most modules; **GUI 2.0 (totem panel — not "icon
   rail")** for **Goals + Medical** (normal screens light; **overviews + modals/dropdowns DARK**);
   **Planner** = its own light year-wall.
