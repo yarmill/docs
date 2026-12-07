@@ -13,7 +13,7 @@ Turn the data from Plan, Reality, devices, wellness, and Medical into answers �
 
 Analytics is where the diary pays off: is the load right, is the athlete recovering, did the season go to plan.
 
-<Info>Analytics is a **set of reports configured per team and sport** — if a report is missing, the module may not be enabled, you may lack permission, or the input data isn't being collected. Ask your administrator.</Info>
+<Info>Analytics is a **set of reports configured per workspace and sport** — if a report is missing, the module may not be enabled, you may lack permission, or the input data isn't being collected. Ask your administrator.</Info>
 
 ## How a report works
 
@@ -24,11 +24,11 @@ Analytics is where the diary pays off: is the load right, is the athlete recover
 - a top bar with a **week or period navigator** (for example ◀ 15/06 – 21/06/2026 ▶), plus top-right an **email/share** control and an **export/download** dropdown;
 - the **report body** — KPI cards, charts, grids, and tables.
 
-The exact report list, variants, KPIs, and chart set vary per team. Two report shapes are described below; your team may have more.
+The exact report list, variants, KPIs, and chart set vary per workspace. Two report shapes are described below; your workspace may have more.
 
 ## Group readiness
 
-**The morning team overview — open it before training to see who needs a conversation.** For each athlete it combines the **health status** from the [Medical module](/en/medical/medical-module) (the training-limitation flag), **device recovery** (for example WHOOP recovery or Garmin Body Battery), and **wellness** from the [wellness questionnaire](/en/reality/wellness-questionnaire), with athletes' notes surfaced.
+**The morning group overview — open it before training to see who needs a conversation.** For each athlete it combines the **health status** from the [Medical module](/en/medical/medical-module) (the training-limitation flag), **device recovery** (for example WHOOP recovery or Garmin Body Battery), and **wellness** from the [wellness questionnaire](/en/reality/wellness-questionnaire), with athletes' notes surfaced.
 
 Device columns depend on what each athlete has connected — see [Integrations](/en/platform/integrations).
 
@@ -46,7 +46,7 @@ Where it's enabled, turn on the **weekly email** to get the dashboard in your in
 
 ## Training load analysis
 
-**An athlete's load trend, plan and reality side by side** — **dashed for plan, solid for reality** — plus a short **forecast** from the planned week. The load metric is configured per team (for example **sRPE**, **TRIMP**, or total training time).
+**An athlete's load trend, plan and reality side by side** — **dashed for plan, solid for reality** — plus a short **forecast** from the planned week. The load metric is configured per workspace (for example **sRPE**, **TRIMP**, or total training time).
 
 The centerpiece is **ACWR** — the acute:chronic workload ratio, average load over the last 7 days divided by the last 28 — charted against the **0.8–1.3 safe zone**: below it undertraining, above it elevated injury risk. Summary cards show the current ACWR, time in the safe zone, and the last week's load and recovery totals. Illness and injury periods from the [Medical module](/en/medical/medical-module) are shaded into the chart background, so trends read in health context.
 
@@ -62,7 +62,7 @@ This analysis needs a device the athlete sleeps with; without one it's empty. Se
 
 ## Wellness
 
-**The [wellness questionnaire](/en/reality/wellness-questionnaire), trended.** Each metric (for example sleep, stress, mood, soreness, fatigue) for the selected day and across a **four-week trend**, per athlete or for the group, with athletes' notes alongside. The exact items depend on how your team configured the questionnaire.
+**The [wellness questionnaire](/en/reality/wellness-questionnaire), trended.** Each metric (for example sleep, stress, mood, soreness, fatigue) for the selected day and across a **four-week trend**, per athlete or for the group, with athletes' notes alongside. The exact items depend on how the questionnaire is configured for your workspace.
 
 {/* TODO(yarmill): verify the exact entry point in your instance. */}
 
@@ -75,7 +75,7 @@ This analysis needs a device the athlete sleeps with; without one it's empty. Se
 - a **sport-tester data** section — *time by activities* and *time by heart-rate zones* from Apple, Garmin, Polar, and Suunto devices;
 - a **WHOOP data** section — *time by activities* and *time by HR zones*.
 
-Device sections are empty for athletes without that device connected. The exact KPIs and charts vary per team and sport.
+Device sections are empty for athletes without that device connected. The exact KPIs and charts vary per workspace and sport.
 
 {/* TODO(yarmill): verify the "- sporttesters" dashboard variant differences and the HR-zone-time calculation note. */}
 
@@ -91,9 +91,9 @@ Device sections are empty for athletes without that device connected. The exact 
 
 ## What athletes see
 
-Athletes get a **reduced, self-scoped subset** of the reports — their own data only, with no group dashboards and no athlete switcher. In the demo team the athlete menu shows **three** reports (load and readiness, training data analysis, and the season review); the group **Weekly dashboard** is absent.
+Athletes get a **reduced, self-scoped subset** of the reports — their own data only, with no group dashboards and no athlete switcher. In the demo workspace the athlete menu shows **three** reports (load and readiness, training data analysis, and the season review); the group **Weekly dashboard** is absent.
 
-The athlete's training data analysis is the same report with **Filters scoped to themselves** (Athlete = self, Season, Trend detail) and the same KPI cards and monthly trend charts, including device data. Coaches keep the full group reports and team variants. Which reports and charts appear still depends on team setup.
+The athlete's training data analysis is the same report with **Filters scoped to themselves** (Athlete = self, Season, Trend detail) and the same KPI cards and monthly trend charts, including device data. Coaches keep the full group reports. Which reports and charts appear still depends on your workspace's setup.
 
 ## How it connects
 

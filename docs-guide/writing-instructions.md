@@ -109,10 +109,12 @@ mental model:
 - **PWA** — "add to home screen" from the web app; the recommended phone experience for
   coaches, and works for athletes too. Don't forget it when writing "Where" notes.
 
-**Instances & login:** each customer has its own configured instance at
-`<slug>.yarmill.com` (the **team URL**). Login is email + password; the mobile app also
-asks for the team URL slug (found in the confirmation email). In docs, use a neutral
-placeholder like `your-team.yarmill.com` — never a real customer's slug.
+**Workspaces & login:** each customer has its own configured **workspace** (internally: an
+*instance*) at `<slug>.yarmill.com` — the **workspace URL**. Login is email + password; the
+mobile app also asks for the workspace URL (found in the confirmation email). The app's own
+label still says "team URL" (12/2026; it's being renamed) — the docs say **workspace URL**
+regardless. In docs, use a neutral placeholder like `your-club.yarmill.com` — never a real
+customer's slug.
 
 **Yollanda** — the in-product AI layer (chat over the athlete's data + how-to guidance,
 and chart "Insight" explanations). Athletes can query only their own data; coaches any
@@ -211,7 +213,7 @@ shared library with role-aware doors**:
   is likely.
 - **Sensitive data** (medical, wellness, menstrual cycle) — visibility depends on
   instance setup and roles. Docs must never imply a fixed visibility rule; say it is
-  permission-controlled and configured per team. Use a neutral, clinical, respectful
+  permission-controlled and configured per workspace. Use a neutral, clinical, respectful
   tone for these topics.
 - **"You can't see it" is usually permissions or configuration** — make this the
   standard first troubleshooting step, pointing to the administrator.
@@ -293,7 +295,7 @@ the canonical six areas; the sidebar order/grouping comes from `site/.scaffold-r
 
 1. **`get-started/`** — Concepts (the hub), role on-ramps (`for-coaches` / `for-athletes`
    / `for-admins`), registration & first steps (profile → connect devices → set HR zones),
-   login & team URL.
+   login & workspace URL.
 2. **`plan/`** — `plan` (season top-down, goals/4-week, week; left/right sides; Copy plan &
    individualization; print/export), `season-calendar`, `goals` (objectives & key results).
 3. **`reality/`** — `training-log` (daily diary, Import plan, backfill), `attendance`,
@@ -316,7 +318,7 @@ the canonical six areas; the sidebar order/grouping comes from `site/.scaffold-r
 Mobile/PWA scope isn't a separate area — fold surface differences into the relevant page
 with `<Tabs>` and the `<PageMeta where>` line.
 
-**The Concepts page is load-bearing.** It establishes: instance & team URL → groups →
+**The Concepts page is load-bearing.** It establishes: workspace & workspace URL → groups →
 roles → the six areas → plan vs. reality (and the three data versions) → left/right
 side → Copy plan / Import plan → zones → configurability itself ("your instance is
 tailored"). Everything else leans on it.
@@ -557,12 +559,14 @@ grey, organise, programme*). Spelling baked into a figure's callouts counts too.
 
 **Glossary — canonical EN terms (verified against the Master Reference):**
 
-- **Team** (user-facing) / **instance** (internal) — a customer's configured Yarmill
-  environment at its own **team URL** (`<slug>.yarmill.com`). **Published pages say
-  "team"** ("configured for your team", "on other teams") — never "instance", which is
-  internal vocabulary for these guides. Decided by the product owner 2026-12-07.
-  **TODO (future):** the user-facing word may change to **"workspace"** — if it does, rename
-  "team" in this sense across `site/content/` in one pass.
+- **Workspace** (user-facing) / **instance** (internal) — a customer's own configured
+  Yarmill (a club, federation, academy…) at its own **workspace URL** (`<slug>.yarmill.com`).
+  **Published pages say "workspace"** ("configured for your workspace", "in other
+  workspaces", "set up for your workspace") — never "instance" (too technical) and never
+  "team" in this sense (in sport, a team is a squad — and often a *group* inside a
+  workspace). Decided by the product owner 2026-12-07, after a brief stop at "team".
+  *Team* stays for people and sport ("each person on the team", "biathlon teams"); *group*
+  is the training group. Where a caveat reads fine without the noun ("set up for you"), drop it.
 - **Group** — the coach's organizing unit of athletes. Athletes don't see groups.
 - **Toolbar** — one word. The dark floating bar at the bottom of the screen in the newer
   modules (Goals, Medical, Season calendar); the app gives it no visible name. Say where it
@@ -635,7 +639,7 @@ established English sports-science wording:
 - Keys/literals as `code`.
 - Numbers: spell out one–nine in prose; digits with units (5 km, 30 min, 3 × 400 m).
 - Oxford comma. **"We" = Yarmill, "you" = the reader.** No emoji in doc body.
-- Placeholder team URL: `your-team.yarmill.com`. Support contact: `hello@yarmill.com`.
+- Placeholder workspace URL: `your-club.yarmill.com`. Support contact: `hello@yarmill.com`.
 
 ---
 

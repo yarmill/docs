@@ -13,11 +13,11 @@ Record races, matches, and structured tests in a configurable per-athlete table,
 
 Results answers the closing question of the training loop: did the work produce the effect?
 
-<Info>Results tables are **configured per team and sport** — columns, form fields, types, and dropdown values are all set for your sport, so the examples below are one team's setup, not universal.</Info>
+<Info>Results tables are **configured per workspace and sport** — columns, form fields, types, and dropdown values are all set for your sport, so the examples below are one workspace's setup, not universal.</Info>
 
 ## The results table
 
-**Pick an athlete first.** Results is a per-athlete module — choose someone from the group panel and their table loads, one row per result, under a configured title (for this team, **"Races results"**). A **New result** button sits top-right.
+**Pick an athlete first.** Results is a per-athlete module — choose someone from the group panel and their table loads, one row per result, under a configured title (in this workspace, **"Races results"**). A **New result** button sits top-right.
 
 **Columns are configured per sport.** For a biathlon team they are **Date · Location · Weather · Discipline · Rank · Note**. A filled row reads, for example: **24/06/2025 · Zermatt · ☀️ sunny · Slopestyle · 1. · Top** — where **Weather** comes from a dropdown and renders with an emoji. Your sport's columns will differ.
 
@@ -36,7 +36,7 @@ Before any results exist, the table reads **"No records"** rather than showing a
     fields.
   </Step>
   <Step title="Fill in the fields">
-    Enter the result. For this team's setup, that's:
+    Enter the result. For this workspace's setup, that's:
 
     <ParamField path="Date" required>
       A date field. **Required**, and it defaults to today.
