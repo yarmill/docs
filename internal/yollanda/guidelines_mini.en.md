@@ -37,6 +37,11 @@
 - A synchronized activity can also be used to pre-fill the right side of the diary (the table of training indicators) - see the "Pre-filling the right side with data from a sports watch" section in chapter 4.
 {% endif %}
 - After connecting devices that send activity information, it is necessary to check that the athlete has heart rate zones set ({{translations.settings}} -> {{translations.HRzones}}). This setting is important for the correct display of activity details and for calculating and analyzing time spent in individual zones.
+- Heart rate zones are set in Yarmill as a set of zones with a validity period (valid from - valid to). The zones can be set by the athlete, and also by the coach or admin.
+- Time in zones for each activity is calculated using the set of zones whose validity period includes the date of the given activity. It does not matter when the zones were entered or changed in Yarmill - only the validity period counts.
+- This also applies retroactively: if the zones are set today with validity, for example, from 1 April, they are used for all activities from 1 April onwards, including activities that were synchronized to Yarmill before the zones were set. The activity itself does not need to be edited or synchronized again.
+- Every user always has one default set of zones, which cannot be deleted. It is used for activities whose date is not covered by the validity period of any other set of zones. A set of zones whose validity period covers the date of the activity always takes precedence over the default set.
+- To change the zones for an older period, it is enough to set (or adjust) a set of zones whose validity period covers that period.
 
 ### Athlete
 #### How to connect a device
@@ -84,11 +89,14 @@ From the moment of disconnection, new data will no longer be synchronized to Yar
 
 {% if "garmin" in external_services_codes %}
 #### Garmin specifics
-- When connecting Garmin, it is possible to specify (turn on/off) which of the following data will be sent to Yarmill:
+- When connecting Garmin, in the Garmin window that opens during the connection (on Garmin's side, not in Yarmill), it is possible to specify (turn on/off) which of the following data will be sent to Yarmill:
   - Activity data
   - Sleep data (health data) - body battery, etc.
   - Historical data
 - For the best possible functionality, it is recommended to allow all three types of data. Without historical data, it will not be possible to retrieve past activities and sleep data that were created before the connection.
+- Which Garmin data is synchronized cannot be set in Yarmill. There is no such switch in Yarmill {{translations.settings}}.
+- To change it later (for example to turn off sleep data), it is possible only in the Garmin Connect app. Data that was already synchronized stays in Yarmill; only new data of the given type stops being synchronized.
+- The only option in Yarmill is to disconnect Garmin completely - but that stops the synchronization of all data, including activities.
 {% endif %}
 
 #### Retrieving historical data
@@ -112,6 +120,22 @@ From the moment of disconnection, new data will no longer be synchronized to Yar
 
 #### How do I delete a synchronized activity
 - An uploaded (synchronized) activity currently cannot be edited or deleted in Yarmill.
+
+#### I changed my heart rate zones - will older activities be recalculated?
+- Yes, according to the validity period. What decides is the validity period of the set of zones (valid from - valid to), not the date when the zones were entered in Yarmill.
+- All activities whose date falls within the validity period are calculated using these zones - including activities synchronized before the change. The activity does not need to be edited for this. The athlete can change the zones themselves (the coach or admin can do it as well), so there is no need to contact support.
+- If the zones should also apply to an earlier period, adjust the validity period (valid from) in {{translations.settings}} -> {{translations.HRzones}} so that it covers that period - or add another set of zones for that period.
+- Activities whose date is not covered by any set of zones with a validity period are calculated using the default set of zones (every user has one and it cannot be deleted).
+{% if "polar" in external_services_codes %}- Exception: if the use of heart rate zones from Polar is turned on (see Polar specifics), Polar activities use the zones that Polar sends, and the zones set in Yarmill (including their validity) are ignored for them.
+{% endif %}
+
+{% if "garmin" in external_services_codes %}
+#### I don't want Yarmill to show my sleep data from Garmin
+- Turning off the synchronization of sleep (health) data from Garmin is possible only in the Garmin Connect app. It cannot be set in Yarmill - there is no such switch in {{translations.settings}}.
+- After sleep data is turned off in Garmin Connect, new sleep data will no longer be sent to Yarmill, while activities will keep synchronizing.
+- Sleep data that was already synchronized before the change stays in Yarmill.
+- Disconnecting Garmin in Yarmill ({{translations.settings}} -> {{translations.appsAndDevices}}) would also stop the sleep data, but it stops all data including activities. So it is not the right solution if the athlete wants to keep synchronizing activities.
+{% endif %}
 
 #### My device is not on the list
 - We are interested in that. Write to us about it at <support@yarmill.com> so that we can add it. We are constantly expanding the list of integrations.
@@ -234,12 +258,30 @@ From the moment of disconnection, new data will no longer be synchronized to Yar
 - To make diary entry easier/faster, the athlete can use the {{translations.importPlan}} option, which copies the data for the given day from the plan into the diary (reality). Typical use is when the athlete completed the training according to the plan or with only a slight change compared to the plan. Once the plan is imported, the athlete can edit the imported entry so that it matches how the training actually took place.{% if copy_plan_days_valid %} This can be done from today for {{ copy_plan_days_valid }} days back.{% endif %}
 {% endif %}
 
+### Athlete's notes for the coach in the plan (Daily goal)
+- The athlete cannot write into the plan. One way to pass information to the coach is the Daily goal field (on instances whose left side has this field).
+- What the athlete writes into Daily goal in {{translations.reality}} is shown to the coach in that athlete's {{translations.plan}} on the same day, in the Daily goal field - as grey placeholder text.
+- It behaves exactly like placeholder text: as soon as the coach starts writing into the Daily goal field in the plan, the athlete's text disappears there. It is not copied into the plan; it stays only in the athlete's reality.
+- This way the athlete can let the coach know about their needs or fixed commitments (school, work, family events, ...), and the coach sees them right when planning.
+{% if modules.get("planner") %}- This is an older feature. For planned absences and fixed commitments (family vacation, exams, trips, ...) it is now usually better for the athlete to create an event in {{ modules["planner"] }}. The athlete can create events in their own calendar, the coach sees them there, and each event is also shown in the plan on every day it covers (as a chip in the Daily goal field).
+{% endif %}
+
 ### Troubleshooting
 #### Why can't the athlete see the plan?
 - The athlete can see only their own plan; they cannot see anyone else’s plan or the so-called group plan.
 - The athlete’s plan can be created either by the coach writing it directly for the given athlete or by copying it to them (from the group or from another athlete).
 - If the athlete cannot see any plan, it may be because the coach forgot to write it for them or forgot to copy it from the group.
 - If the coach made a change to the whole group’s plan, they must copy this change again to the given athletes so they can see it in their plan.
+
+#### The athlete's note disappeared from Daily goal in the plan
+- The athlete's text from Daily goal in reality is shown in the plan only as grey placeholder text. As soon as the coach writes anything into the Daily goal field in the plan for that day, it is no longer shown there.
+- The text itself is not lost - it remains in the athlete's {{translations.reality}} for that day.
+
+#### How can the athlete let the coach know about a vacation, exam, or other fixed commitment?
+{% if modules.get("planner") %}- Preferably by creating an event in {{ modules["planner"] }} - the coach sees it in the calendar and also in the plan on the days the event covers.
+- Alternatively by writing it into Daily goal in {{translations.reality}} for the given day - the coach sees it as grey placeholder text in Daily goal in the athlete's plan (until they write something there themselves).
+{% else %}- By writing it into Daily goal in {{translations.reality}} for the given day - the coach sees it as grey placeholder text in Daily goal in the athlete's plan (until they write something there themselves).
+{% endif %}
 
 ---
 
