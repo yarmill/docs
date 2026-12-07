@@ -52,16 +52,30 @@ export const FIGURES = {
     ],
   },
 
-  // Right of the window: the OSIICS picker mid-search. This is the figure that
-  // carries the diagnosis section, so it is the one that gets annotated.
+  // Right of the window: the OSIICS picker mid-search ("hamstring strain" →
+  // four results, list opening upward from the search box). Two callouts: the
+  // Side select shares its row with Cancel and Add, so a third leader would
+  // strike through both — Side is covered in the prose instead.
   'diagnosis-picker': {
     src: 'diagnosis-picker.png', align: 'right', size: [2000, 2000],
     callouts: [
-      { at: [2100, 986], label: 'OSIICS code', sub: 'Beside every diagnosis in the list' },
-      { at: [2100, 1267], label: 'Search in plain words', sub: 'Type the problem, not the code' },
-      { at: [2340, 1357], label: 'Side', sub: 'Left, right, bilateral, or unknown' },
+      { at: [1990, 1406], label: 'OSIICS code', sub: 'Beside every diagnosis in the list' },
+      { at: [2080, 1760], label: 'Search', sub: 'By name or by code' },
     ],
   },
+
+  // Top-right: the hero's Status log (12/2026) — red days out, amber days
+  // modified, today outlined, the hatched projection to the expected return.
+  // Anchors sit at the right end of each row so no leader crosses a day cell.
+  'status-log': {
+    src: 'record.png', align: 'top-right', size: [2000, 1100],
+    callouts: [
+      { at: [2730, 763], label: 'Status today', sub: "How long it has held, and when they're back" },
+      { at: [2749, 888], label: 'Projection', sub: "Today's status carried forward" },
+      { at: [1832, 1003], label: 'Expected return', sub: "The day they're due back" },
+    ],
+  },
+
 
   // The whole window, from Jamie's own session: the point is what ISN'T in the
   // sidebar — no group dropdown, no athlete list, no Entire Group — but a left
@@ -71,6 +85,8 @@ export const FIGURES = {
 };
 
 // Shot but deliberately NOT published:
+// - `help.png` — the toolbar's ? menu (Open guidelines · Open OSIICS medical
+//   coding system): two links, covered in a sentence of prose.
 // - `new-record.png` — an empty record. Goals needs its equivalent because a
 //   goal starts blank; here the way in is quick entry, and the hero already
 //   shows a filled record, so an empty one adds a figure without adding a fact.

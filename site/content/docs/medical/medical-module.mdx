@@ -8,20 +8,20 @@ Every injury and illness an athlete has had, kept as one record each — and on 
 
 <PageMeta audience="Coaches, medical staff & athletes" where="Web app" />
 
-<Frame variant="marketing" caption="One health record: what it is and how much it limits training, when it started and when they're due back, how it happened, the note, and the coded diagnosis.">
-  <img src="/images/medical/record.png" alt="An open Medical record for a right ankle sprain: the properties row reading New, Open, No training and Club physiotherapist; the start and expected-return dates; circumstances for competition, contact, domestic training environment, moderate and grass; a clinical note; the OSIICS diagnosis AL1 Sprain lateral collateral ligament ankle tagged right, ankle, ligament; and the athlete's other records listed beside it as two open and four closed." />
+<Frame variant="marketing" caption="One health record: what it is, when it started and when they're due back, how it happened, how much they could train each day, and the coded diagnosis.">
+  <img src="/images/medical/record.png" alt="An open Medical record for a right hamstring strain: the properties row reading New, Open and Club physiotherapist; the date of injury and the expected return; circumstances for competition, non-contact, competition, mild and grass; the Status log with red days after the injury, amber days up to today and a hatched amber projection to the expected return; the note; the OSIICS diagnosis TMB Biceps femoris strain grade 1 - 2 tagged right, thigh, muscle injury and muscle/tendon; and the athlete's other records listed beside it as two open and five closed." />
 </Frame>
 
-<Tip>Set the **Injury status** the day a problem appears, even if nothing else is filled in
-yet. It's what colors the athlete on the group screen, and what
+<Tip>Set the athlete's **status** for today the day a problem appears, even if nothing else
+is filled in yet. It's what colors the athlete on the group screen, and what
 [Group readiness](/en/analytics/analytics) reads the next morning.</Tip>
 
 ## Where to find Injuries & Illnesses
 
-**Open the Medical module from the main menu.** As a **coach or medical staff member**, pick one of your groups and then an athlete, or choose **Entire Group** to see that squad at once. As an **athlete**, you go straight to your own records, if your team gives you access to them.
+**Open the Medical module from the main menu.** As a **coach or medical staff member**, pick one of your groups and then an athlete, or choose **Entire Group** to see the whole group at once. As an **athlete**, you go straight to your own records, if your team gives you access to them.
 
 <Info>Medical data is sensitive, so who can see and edit it is **permission-controlled and
-configured per team**, and also per group — a coach can have full access to one squad and
+configured per team**, and also per group — a coach can have full access to one group and
 read-only access to another. If you don't see this module, it may not be enabled for your
 team — ask your administrator.</Info>
 
@@ -29,14 +29,14 @@ team — ask your administrator.</Info>
 
 **The group overview is one row per athlete**, and it's the screen you'll use day to day. Each row carries:
 
-- a **status pill** — the athlete's **worst** current **Injury status**, the field that says how much they can do right now, across everything they have open. Green means full training, which is not the same as an empty record: an athlete can be back in the session with an injury still open;
+- a **status pill** — the athlete's **worst status today** across everything they have open, which says how much they can do right now. Green means full training, which is not the same as an empty record: an athlete can be back in the session with an injury still open;
 - their **open health problems**, each with an icon marking it as an injury or an illness;
-- the **expected return to full training**, or a dash when no date has been set. A date that has passed turns red and says how many days overdue it is.
+- the **expected return to full training**, or a dash when no date has been set. Once the date has passed, it also says how many days overdue it is.
 
 An athlete with nothing open still gets a row, marked **No health problems**.
 
 <Frame bleed="bottom" caption="A green pill means full training, not an empty record — one of these athletes is back in training with an injury still open.">
-  <img src="/images/medical/overview.png" alt="The Medical module's group overview, a dark table with one row per athlete: two athletes green with no health problems, one amber whose expected return has passed and is flagged as overdue, one red with an illness due back imminently, one green with an injury still open, and one red with two open injuries — one of them with no return date at all." />
+  <img src="/images/medical/overview.png" alt="The Medical module's group overview, a dark table with one row per athlete: two athletes green with no health problems, one amber whose expected return has just passed and is marked as overdue, one red with an illness due back shortly, one green with an injury still open and no return date, and one amber with two open injuries, one with a return date and one without." />
 </Frame>
 
 ## Log an injury or illness
@@ -50,13 +50,14 @@ An athlete with nothing open still gets a row, marked **No health problems**.
     The record opens straight away, ready to edit. Type over the placeholder title.
   </Step>
   <Step title="Fill in what you know">
-    Set the **Injury status** first — it's the field the rest of Yarmill reads — then the
-    dates, the diagnosis, the circumstances, a note, and whoever is looking after it. There's
-    no Save: **everything auto-saves**, and every change is written to **Activity**.
+    Set the dates first, then today's **status** in the **Status log** — it's what the rest of
+    Yarmill reads — then the diagnosis, the circumstances, a note, and whoever is looking
+    after it. There's no Save: **everything auto-saves**, and changes are written to
+    **Activity**.
   </Step>
 </Steps>
 
-A new record starts with its **Date of injury** set to today, its **Treatment status** at **Open**, its **Classification** at **New**, and its **Injury status** at **Modified training** for you to correct.
+A new record starts with its **Date of injury** set to today, its **Treatment status** at **Open**, its **Classification** at **New** (injuries only), and today's status at **Modified training** for you to correct.
 
 <Frame bleed="right bottom" caption="The + above the record list is the way in: pick injury or illness, and the record opens.">
   <img src="/images/medical/create-picker.png" alt="The Medical module with the plus button above an athlete's record list selected, opening a two-item menu offering Injury or Illness." />
@@ -79,8 +80,9 @@ discards it.
 
 ## What a record holds
 
-Every field on a record, in the order the record shows them. The first four sit together in
-the **Properties** row, the three dates under **Key dates**.
+Every field on a record, in the order the record shows them. **Classification**, **Treatment
+status** and **Responsible staff** sit together in the **Properties** row, the three dates under
+**Key dates**.
 
 <ParamField path="Name">
   What the problem is, in the athlete's record and in every list — for example, "Right ankle
@@ -94,17 +96,11 @@ the **Properties** row, the three dates under **Key dates**.
 
 <ParamField path="Classification" default="New">
   **New** or **Recurring** — the flag that makes a repeat problem visible as a pattern rather
-  than as another isolated entry.
+  than as another isolated entry. Injuries only.
 </ParamField>
 
 <ParamField path="Treatment status" default="Open">
   **Open** or **Closed**. Closing a record moves it to the Closed list.
-</ParamField>
-
-<ParamField path="Injury status" default="Modified training">
-  How much the athlete can do right now: **Full training or competition** (green), **Modified
-  training or competition** (amber), or **No training or competition** (red). This is the
-  color on the group overview.
 </ParamField>
 
 <ParamField path="Responsible staff">
@@ -116,8 +112,8 @@ the **Properties** row, the three dates under **Key dates**.
 </ParamField>
 
 <ParamField path="Expected return to full training">
-  When you expect the athlete back. This is the date the group overview shows, and the one it
-  turns red once it has passed. Clear it with the **×** if it stops being meaningful.
+  When you expect the athlete back. This is the date the group overview shows, and where the
+  Status log's projection ends. Clear it with the **×** if it stops being meaningful.
 </ParamField>
 
 <ParamField path="Closure date">
@@ -129,6 +125,12 @@ the **Properties** row, the three dates under **Key dates**.
   Surface**. The values in each list are **configured for your team**: a football club might
   log mechanism, playing surface and severity from purpose-built lists, while another team has
   a different set or none at all.
+</ParamField>
+
+<ParamField path="Status log" default="Modified training">
+  How much the athlete could do on each day of the problem: **Full training** (green),
+  **Modified training** (amber) or **No training** (red). Today's status is the color on the
+  group overview. See [Track the return to training](#track-the-return-to-training).
 </ParamField>
 
 <ParamField path="Note">
@@ -145,28 +147,29 @@ the **Properties** row, the three dates under **Key dates**.
 </ParamField>
 
 <ParamField path="Activity">
-  The automatic change log, and the comment box. See
-  [Track the return to training](#track-the-return-to-training).
+  The automatic change log, and the comment box.
 </ParamField>
 
 ## Code the diagnosis
 
-**Add a diagnosis from the record's Diagnosis section.** Type what you're looking for in plain
-words — `ankle sprain`, `tonsillitis` — pick the entry from the list, set the **Side** if it's
+**Add a diagnosis from the record's Diagnosis section.** Search by name or by code —
+`ankle sprain`, `tonsillitis` or `AL1` — pick the entry from the list, set the **Side** if it's
 an injury (an illness hasn't got one), and select **Add**, or press **Ctrl ↵** (**⌘ ↵** on a
 Mac). Yarmill tags the record with the body region and structure that follow from the code, so
 `AL1 Sprain lateral collateral ligament ankle` carries *ankle* and *ligament* without anyone
 typing them.
 
 The list is filtered by the record's type — injury codes for an injury, illness codes for an
-illness — and the record links straight out to the full **OSIICS code list**.
+illness — and the record links straight out to the full **OSIICS code list**. So does the
+**?** in the toolbar at the bottom of the screen: **Open OSIICS medical coding system** opens
+the full list, and **Open guidelines** opens this page.
 
 <Info>A team can **pin the diagnoses it uses most** to the top of the list, so the everyday
 cases are there before you type anything. Which ones are pinned is chosen by the team and
 **configured for your team** — it doesn't follow your usage on its own.</Info>
 
-<Frame bleed="left" caption="Four results for 'ankle sprain' — the general `ALJ`, and three more specific codes.">
-  <img src="/images/medical/diagnosis-picker.png" alt="The diagnosis picker open on a record, the search box holding the words ankle sprain and the results listing Ankle sprains ALJ, Sprain lateral collateral ligament ankle AL1, Sprain medial collateral deltoid ligament ankle AL2 and Ankle multiple ligaments sprain ALM, above a row with a Diagnosis select, a Side select, Cancel and Add. Three parts are labeled: the OSIICS code beside every diagnosis in the list; search in plain words, type the problem, not the code; and side, left, right, bilateral, or unknown." />
+<Frame bleed="left" caption="Four results for 'hamstring strain', each with its OSIICS code — and the code works as a search term too.">
+  <img src="/images/medical/diagnosis-picker.png" alt="The diagnosis picker open on a record, the search box holding hamstring strain and the results listing Hamstring strain/tear TM1, Grade 3 hamstring strain TMHR, Medial hamstring tendon strain at knee KTH and Lateral hamstring tendon strain at knee KT9, above a row with a Diagnosis select, a Side select, Cancel and Add. Two parts are labeled: OSIICS code, beside every diagnosis in the list; and search, by name or by code." />
 </Frame>
 
 ### What OSIICS is, and why the code matters
@@ -196,21 +199,35 @@ version is published open access in JSAMS Plus
 
 ## Track the return to training
 
-**Keep the Injury status current** — it's the field the rest of Yarmill reads for availability. A
-typical recovery walks it back up: **No training or competition** while the athlete is out,
-**Modified training or competition** as they start doing some of the session, **Full training or
-competition** when they're available again. Move the **Expected return to full training** as the picture changes rather than leaving a
-date to go red.
+**The Status log is one cell per day, from the date of injury.** Each day carries a status —
+**No training** while the athlete is out, **Modified training** as they start doing some of the
+session, **Full training** when they're available again — so the log shows the whole return at
+a glance. Above it, the current status says how long the athlete has been in it and when
+they're expected back.
 
-**Every change is logged automatically** under **Activity**, with who made it and when — the
-status changes, the dates, the diagnosis, each circumstance. Use the comment box to add what
-the log can't infer: how the session went, what the consultant said.
+- **Click a day to change its status.** Each click moves it to the next one: Modified →
+  Full → No → Modified. Today's cell is outlined, and today's status is the one the group
+  overview and Group readiness read.
+- **The days after today are a projection,** hatched: today's status carried forward to the
+  **Expected return to full training**, which is marked as the day they're back. They change
+  when today's status or the expected return does.
+- **Move the expected return as the picture changes** rather than letting it pass. A record
+  with no expected return shows a short run of empty days ahead of today.
+
+<Frame bleed="left bottom" caption="The days out in red, the modified days in amber, and the projection to the expected return — click any day up to today to change it.">
+  <img src="/images/medical/status-log.png" alt="The Status log of an open hamstring strain: a header with the current status, Modified training, how long it has held and how long until the expected return; red day cells from the date of injury, then amber ones up to today, which is outlined, then hatched amber days and a hatched green expected-return day. Three parts are labeled: status today, how long it has held, and when they're back; projection, today's status carried forward; and expected return, the day they're due back." />
+</Frame>
+
+**Changes are logged automatically** under **Activity**, with who made them and when — today's
+status, the dates, the diagnosis, each circumstance. Use the comment box to add what the log
+can't infer: how the session went, what the consultant said.
 
 ## Close a record, and the history it leaves
 
 **When a problem resolves, set its treatment status to Closed.** Yarmill stamps the **closure
-date**, moves the record to the **Closed** list, and sets its **Injury status** to **Full
-training or competition** — so the athlete's availability updates without a second step.
+date**, moves the record to the **Closed** list, and ends the Status log on that day, marked
+**Full training** with a check — so the athlete's availability updates without a second step,
+and the log reads how long the problem took to resolve.
 
 A record that turns out not to be over can be **reopened**: set its treatment status back to
 **Open** and it returns to the open list.
@@ -220,7 +237,7 @@ can be marked **Recurring** against something you can point at — the basis for
 next one rather than only managing this one.
 
 <Frame bleed="right" caption="One athlete's record list: what's open now, and everything that's been closed, with its closure date.">
-  <img src="/images/medical/record-list.png" alt="An athlete's health records in the Medical module, split into Open with two entries and Closed with four, each card carrying an injury or illness icon, a colored status pill, a classification glyph, and — on the closed ones — a check and the date it was closed, going back to 2024." />
+  <img src="/images/medical/record-list.png" alt="An athlete's health records in the Medical module, split into Open with two entries and Closed with five, each card carrying an injury or illness icon, a colored status pill, a classification glyph on the injuries, and — on the closed ones — a check and the date it was closed, going back to 2024." />
 </Frame>
 
 ## Delete a record
@@ -240,7 +257,7 @@ lists, the full detail of each one, and they can add a new record themselves aft
 visit, an X-ray, or an MRI.
 
 **On other teams the module isn't shown to athletes at all.** Which one you have is a
-configured permission, so check your own setup before telling a squad to keep their records up
+configured permission, so check your own setup before asking athletes to keep their records up
 to date.
 
 <Frame caption="The same module from an athlete's own account — their records, and no group to switch to.">
@@ -249,7 +266,7 @@ to date.
 
 ## How it connects
 
-- The **Injury status** flows into [Group readiness](/en/analytics/analytics), where
+- Today's **status** flows into [Group readiness](/en/analytics/analytics), where
   it sits alongside the day's [wellness questionnaire](/en/reality/wellness-questionnaire) and
   device recovery from [integrations](/en/platform/integrations), so the morning overview
   already knows who's out — see [Read the Group readiness board](/en/tutorials/read-readiness).

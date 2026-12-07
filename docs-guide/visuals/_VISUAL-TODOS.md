@@ -52,6 +52,14 @@
 - Captured but not published: `wall-out`, `athlete-wall`, `athlete-view`, `event-library`
   (reasons in the footer of `figures/season-calendar.mjs`).
 
+## medical — RE-SHOT (2026-12-07)
+> Status moved into its own **Status log** (12/2026), so the set was re-shot on re-based demo
+> data (today = 2026-12-07; the hero is now Jamie's **right hamstring strain**, the ankle sprain
+> is closed). New figure `status-log` (top-right crop of the hero, 3 callouts). The diagnosis
+> search now types "hamstring strain" and has 2 callouts (Side dropped — its leader would
+> strike through Cancel/Add). `help.png` (the ? menu) is captured, not published.
+> ☐ `athlete-view` still from 2026-09 — re-shoot with Jamie's session.
+
 ## medical — DONE (2026-09-21)
 > Shot on the live app from the seeded AFC Richmond data, coach **Ted Lasso** and athlete
 > **Jamie Tartt**. The old rendered mockups on the retired National Team / Simpson Lisa cast

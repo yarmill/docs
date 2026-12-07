@@ -37,6 +37,36 @@
   - Delete confirm is **"Yes, delete"**; the floating toolbar is *+ New record `N`* ·
     *?* · bin ("Delete injury").
 - **Render images now?** YES (new GUI; overview is dark)
+- **Re-verified live 2026-12-07 (AFC Richmond, coach Ted Lasso) — supersedes the Status /
+  Injury status notes below wherever they disagree:**
+  - **Status moved out of Properties** into its own section, **Status log** (`status-log`,
+    `status-log-current-status`, `status-log-day`). Properties is now Classification
+    (`classification-button`, **injuries only** — an illness has none) · Treatment status ·
+    Responsible staff. `health-issue-status-button` is gone.
+  - **Status log:** one cell per day from the date of injury. Cells carry `data-date`,
+    `data-kind` (`status` = past/today, clickable button · `expected` = projected, `role=img` ·
+    `planned` = the expected-return day · `closed` = the closure day · `empty` = no expected
+    return), `data-status` (`no-training` / `modified-training` / `full-training`) and an
+    aria-label/tooltip "Thu, 03/12/2026: Modified training". Clicking a past day or today
+    **cycles** Modified → Full → No → Modified (no menu). Today = `aria-current=date`,
+    outlined. Range: start → expected return (future) · start → today (open, return passed) ·
+    start → closure date (closed) · start → today + ~5–17 empty days (no expected return).
+  - **Header:** current status · "In this status N days" · "Expected return in N days"; closed:
+    "Resolved in N days". Closing marks the closure day Full training with a check.
+  - **Activity:** only changes to *today's* status are logged ("changed injury status to Full
+    training"); edits to past days are not.
+  - **Overview:** pill = worst of today's status across open records. Overdue = "→ N days
+    overdue" in **plain gray** — nothing turns red (the September docs were wrong).
+  - **Diagnosis search matches codes** too (`AL1` → AL1).
+  - **Toolbar ?** (`medical-help-button`): **Open guidelines** → docs.yarmill.com/en/medical/
+    medical-module · **Open OSIICS medical coding system** → Yarmill's Google Sheet.
+  - **Files** on a record do **not** show up in the Files module (product owner).
+  - **New record** dialog unchanged: Record type · Name of injury · Status (default Modified
+    training) · Date of injury · Files · Open full detail / Save
+    (`quick-input-type-button`, `quick-input-status-button`, `quick-input-date-input`,
+    `quick-input-add-files`).
+  - Demo data re-based to 2026-12-07 with day-by-day status logs (`seed/medical.mjs`
+    `statusLog`; `seed/medical-lib.mjs` `setStatusLog`).
 
 ## 1. Purpose & why it exists
 One place for the team's health picture — who is injured or ill, how it limits their

@@ -14,7 +14,7 @@ import fs from 'fs';
 import path from 'path';
 
 const shot = shooter('medical');
-const HERO = 'Right ankle sprain (lateral)';
+const HERO = 'Right hamstring strain (grade 1)';   // re-based 2026-12-07
 
 async function step(label, fn) {
   try { await fn(); }
@@ -88,13 +88,28 @@ if (!fs.existsSync(path.join(HERE, 'session.json'))) {
     await page.waitForTimeout(1200);
     const row = page.locator('[data-floating-ui-portal], [role="dialog"]').last();
     await row.locator('input').first().click({ force: true });
-    await page.keyboard.type('ankle sprain', { delay: 25 });
+    await page.keyboard.type('hamstring strain', { delay: 25 });
     await page.waitForTimeout(2500);
     await shot(page, 'diagnosis-picker');
+    // Close the result list first, THEN cancel the add-diagnosis row: with the
+    // list open, the Cancel click lands on the list and the row stays behind
+    // in every later shot.
+    await page.keyboard.press('Escape');
+    await page.waitForTimeout(600);
     const cancel = page.getByRole('button', { name: /^Cancel$/ }).first();
     if (await cancel.count()) await cancel.click();
-    await page.keyboard.press('Escape');
     await page.waitForTimeout(1000);
+    if (await page.getByRole('button', { name: /^Cancel$/ }).count()) console.log('  !! add-diagnosis row still open');
+  });
+
+  // the ? in the toolbar: links to the guidelines (this docs page) and to the
+  // OSIICS code list
+  await step('help', async () => {
+    await page.locator(cy('medical-help-button')).first().click();
+    await page.waitForTimeout(1200);
+    await shot(page, 'help');
+    await page.keyboard.press('Escape');
+    await page.waitForTimeout(600);
   });
 
   // the circumstances submenu (captured, not published — see figures/medical.mjs)

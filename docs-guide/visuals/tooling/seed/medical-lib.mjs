@@ -29,7 +29,6 @@ const CY = {
   title: 'health-issue-title',
   classification: 'classification-button',
   treatment: 'treatment-status-button',
-  limitation: 'health-issue-status-button',
   staff: 'responsible-staff-button',
   startDate: 'health-issue-date-button',
   expectedReturn: 'expected-return-date-button',
@@ -82,7 +81,7 @@ async function typeInto(page, locator, text) {
 // Drive the calendar popover to an ISO date. The grid carries the tail of the
 // previous month and the head of the next, so the target month's days are the
 // `daysInMonth` buttons starting at the first button labeled "1".
-async function pickDate(page, hook, iso) {
+export async function pickDate(page, hook, iso) {
   const [y, m, d] = iso.split('-').map(Number);
   await page.locator(cy(hook)).first().click();
   await page.waitForTimeout(900);
@@ -222,6 +221,33 @@ export async function wipeAthlete(page, name) {
  * how it happened, the note, who's looking after it, then the comments — and
  * the close last of all, so the closure date lands after everything else.
  */
+// The record's Status log (12/2026): one cell per day from the date of injury.
+// Days up to today are buttons; a click moves the day to the next status —
+// Modified → Full → No → Modified — with no menu. Later days are the app's
+// projection (data-kind "expected"/"planned") and can't be set.
+const STATUS = { No: 'no-training', Modified: 'modified-training', Full: 'full-training' };
+export async function setStatusLog(page, segments, until = null) {
+  const days = page.locator(`${cy('status-log-day')}[data-kind="status"]`);
+  const n = await days.count();
+  let changed = 0;
+  for (let i = 0; i < n; i++) {
+    const d = days.nth(i);
+    const date = await d.getAttribute('data-date');
+    if (until && date > until) break;   // a closed record's log ends at closure
+    let target = null;
+    for (const [from, st] of segments) if (date >= from) target = STATUS[st];
+    if (!target) continue;
+    for (let k = 0; k < 3 && (await d.getAttribute('data-status')) !== target; k++) {
+      await d.click();
+      await page.waitForTimeout(650);
+      changed++;
+    }
+    const got = await d.getAttribute('data-status');
+    if (got !== target) throw new Error(`${date} stuck on ${got}, wanted ${target}`);
+  }
+  console.log(`      status log: ${n} days, ${changed} clicks`);
+}
+
 export async function seedRecord(page, r) {
   await page.locator(cy(CY.add)).first().click();
   await page.waitForTimeout(1000);
@@ -232,13 +258,15 @@ export async function seedRecord(page, r) {
   await page.keyboard.press('Tab');
   await page.waitForTimeout(P);
 
-  if (r.limitation) await step('limitation', () => setFromDropdown(page, CY.limitation, r.limitation));
   if (r.classification && r.classification !== 'New') {
     await step('classification', () => setFromDropdown(page, CY.classification, r.classification));
   }
   if (r.startDate) await step('start date', () => pickDate(page, CY.startDate, r.startDate));
   if (r.expectedReturn) await step('expected return', () => pickDate(page, CY.expectedReturn, r.expectedReturn));
   if (r.diagnosis?.code) await step(`diagnosis ${r.diagnosis.code}`, () => setDiagnosis(page, r.diagnosis));
+  // The Status log needs the dates in place first (they set its range), and
+  // it must be set BEFORE closing: closing shrinks the range to the closure date.
+  if (r.statusLog) await step('status log', () => setStatusLog(page, r.statusLog, r.treatment === 'Closed' ? r.closureDate : null));
 
   for (const [category, value] of r.circumstances || []) {
     await step(`circumstance ${category}/${value}`, () => setCircumstance(page, category, value));
