@@ -1,5 +1,11 @@
 # Seed plan: Medical module — AFC Richmond
 
+> **Re-based 2026-12-07.** The data now lives in `../tooling/seed/medical.mjs` (its header has the
+> current story): today = 2026-12-07, every record carries a day-by-day `statusLog`, the hero is
+> Jamie's right hamstring strain (MD13, 28 Nov), the ankle sprain closed on 4 Oct after the
+> return-to-play test, Sam has a new upper respiratory infection, Roy's knee is three days
+> overdue. Where this plan and the seed file disagree, the seed file is right.
+
 The demo data to create in the **Medical module (Injuries & Illnesses)** for the AFC Richmond
 group before re-shooting the Medical page visuals. See [`../demo-cast.md`](../demo-cast.md) for the cast
 and the write-scope rule: **Ted Lasso** is the coach, **Jamie Tartt** the athlete (and the

@@ -24,7 +24,7 @@
   athlete's behalf** via New record, verified). Medical/staff review via Analytics where permitted.
 - **Config-dependence:** **high** — the **dimension set, scale labels, and number of items are
   configured per instance/team** (ASMR is `[CONFIG]` in the master reference). Mechanics (one
-  record per day; edit/delete; feeds Wellness + Team daily readiness) are universal.
+  record per day; edit/delete; feeds Wellness + Group readiness) are universal.
 - **Explored:** 2026-06-15 · **clean coach session** (coach *Bart Simpson*) · group *National
   Team* · athlete *Em Krystof* (rich wellness data) · **coach table + 7-step input wizard opened
   live** this pass (see §15); Analytics linkage of wellness not re-confirmed this pass.
@@ -68,7 +68,7 @@ just history.
   the full classic top-nav with **no group/athlete switcher**, scoped to themselves, Settings =
   "Personal".)
 - **Coach:** **reviews** — selects an athlete via the left group panel to see that athlete's
-  records, and uses **Analytics** for the group view (Wellness trends + Team daily readiness).
+  records, and uses **Analytics** for the group view (Wellness trends + Group readiness).
   A coach **can also create/edit an athlete's record on the athlete's behalf** — **New record**
   opens the same fill-in wizard, and each table row has per-row **edit/delete** (verified live).
 - **Medical / staff:** review via Analytics where their account has access. `TODO(verify)` exact
@@ -100,7 +100,7 @@ just history.
 - **ASMR:** *Athlete Self-Monitoring Report* — the internal/clinical name; user-facing label is
   **Wellness questionnaire**.
 - **Wellness (analysis):** the Analytics view that trends each metric over time (§12).
-- **Team daily readiness:** the Analytics morning overview that combines this self-report with
+- **Group readiness:** the Analytics morning overview that combines this self-report with
   device recovery and medical status (§12).
 - Demo note: the National Team demo is biathlon; **Em Krystof** carries rich wellness history
   for screenshots/trends. Verified field labels on we.yarmill.com: **Date, Sleep, Stress, Mood,
@@ -116,10 +116,10 @@ just history.
     questionnaire"** (the day's ⋯ menu in the Training Log / Reality), which opens the same 7-step
     wizard (confirmed athlete session 2026-06-15, §3, §15).
 - **Coach review path:** select an athlete → see their records; or go to **Analytics → Wellness**
-  (trends) and **Analytics → Team daily readiness** (morning overview).
+  (trends) and **Analytics → Group readiness** (morning overview).
 - **Related modules:** [Training Log](/en/reality/training-log) (alternate entry point + the
-  diary it complements), [Analytics](/en/analytics/analytics) (Wellness + Team daily readiness),
-  [Medical module](/en/medical/medical-module) (its status also feeds Team daily readiness),
+  diary it complements), [Analytics](/en/analytics/analytics) (Wellness + Group readiness),
+  [Medical module](/en/medical/medical-module) (its status also feeds Group readiness),
   [Integrations](/en/platform/integrations) (device recovery that sits beside wellness in
   readiness).
 
@@ -198,7 +198,7 @@ readiness — before today's session.
 **Athlete — fix yesterday:** open the list → find the day → **edit** the values or note (or
 **delete** a mistaken record).
 
-**Coach — morning readiness check:** open **Analytics → Team daily readiness** → scan each
+**Coach — morning readiness check:** open **Analytics → Group readiness** → scan each
 athlete's **Wellness** column next to **device recovery** (WHOOP/Garmin) and **Health status**
 (Medical) → spot anyone flagging → adjust today's plan **before** the session.
 
@@ -228,7 +228,7 @@ each metric trended over ~4 weeks → distinguish a one-off bad night from a dow
   three-dots menu is part of the per-instance field/menu setup.
 - `[CONFIG]` **Visibility** — whether the module is enabled and where it surfaces.
 - Universal (not configurable): **one record per day**, **edit/delete per record**, and the
-  feeds into **Wellness analysis** + **Team daily readiness**.
+  feeds into **Wellness analysis** + **Group readiness**.
 
 ## 11. Edge cases, limits, gotchas
 - **One record per day** — re-opening a day edits, doesn't duplicate (`TODO(verify)` exact
@@ -249,8 +249,8 @@ each metric trended over ~4 weeks → distinguish a one-off bad night from a dow
 ## 12. Cross-module integration & data flow
 - **→ Analytics / Wellness:** every record feeds the **Wellness** analysis, which **trends each
   metric over four weeks** (individual and group).
-- **→ Analytics / Team daily readiness:** the day's self-report is one column of the morning
-  **Team daily readiness** overview, **combined with device recovery** (e.g. WHOOP Recovery,
+- **→ Analytics / Group readiness:** the day's self-report is one column of the morning
+  **Group readiness** overview, **combined with device recovery** (e.g. WHOOP Recovery,
   Garmin Battery) and **medical status** (Health status from the Medical module) — the single
   morning "who's ready" view.
 - **← Training Log:** an alternate entry point to fill in (the day's ⋯ menu); the wellness
@@ -265,7 +265,7 @@ each metric trended over ~4 weeks → distinguish a one-off bad night from a dow
 | 1 | **Input-form wizard (new GUI) — Sleep step** | Em Krystof; New record → Continue to **Sleep**: "How did you sleep today?" + 5 option rows (1 Excellent … 5 Very bad sleep) + green progress bar + breadcrumb | "A minute a day: one question at a time — rate how you slept and feel, add a note." | Green progress bar · the question · 5 option rows (number badge + label) · Back/Continue bar | Fill it in | athlete | **new GUI — PRIORITY render target** |
 | 2 | Coach record table (module under OTHER) | Em Krystof: several days of records — Date · Sleep · Stress · Mood · Soreness · Fatigue · Notes; per-row edit/delete; share-link + New record | "Each day is one record — review, edit, or delete from the table." | New record · share-link icon · a row's values · edit/delete · funnel filters | Fill it in / coach review | coach | classic UI — **render later** |
 | 3 | Analytics — Wellness trend | Em Krystof: each metric trended ~4 weeks | "In Analytics, the Wellness analysis trends each metric over four weeks." | metric trend lines | For coaches | coach | reuse Analytics shot — render later |
-| 4 | Analytics — Team daily readiness | National Team morning: Wellness column beside WHOOP/Garmin recovery + Health status | "Team daily readiness combines wellness with device recovery and medical status." | Wellness column · recovery columns · health status | For coaches | coach | reuse Analytics shot — render later |
+| 4 | Analytics — Group readiness | National Team morning: Wellness column beside WHOOP/Garmin recovery + Health status | "Group readiness combines wellness with device recovery and medical status." | Wellness column · recovery columns · health status | For coaches | coach | reuse Analytics shot — render later |
 
 ## 14. Open questions / TODO(verify)
 > Resolved this pass (now in the body): coach route `/evidence/wellness?…`; the 7-step wizard
@@ -307,7 +307,7 @@ Team*, athlete *Em Krystof* (rich daily log), classic top-nav UI. Confirmed live
   on the athlete's behalf); athletes fill the same wizard.
 
 Earlier facts grounded in the **master reference §5.6** (Wellness / ASMR; one record per day;
-feeds Wellness analysis + Team daily readiness), **§5.13/Analytics** (Wellness trends; Team daily
+feeds Wellness analysis + Group readiness), **§5.13/Analytics** (Wellness trends; Team daily
 readiness columns: Health status, WHOOP Recovery, Garmin Battery, Wellness), the **dual-UI note**,
 and the **existing docs page** `en/reality/wellness-questionnaire.mdx`.
 
@@ -337,9 +337,9 @@ items remain `TODO(verify)`. Demo cast for images: **National Team**, athlete **
   | Fill it in — `<Steps>` (open → step through dimensions → note → submit) + wizard image (new GUI, priority) | §6.2, §7, §8 |
   | One record per day — edit/delete from the table | §4, §6.1, §7, §11 |
   | `<Tip>` fill it in each morning — before the session | §1, §11 |
-  | For coaches — select an athlete; Analytics Wellness + Team daily readiness | §3, §8, §12 |
+  | For coaches — select an athlete; Analytics Wellness + Group readiness | §3, §8, §12 |
   | Why it matters / where it goes | §1, §12 |
-- **Cross-links:** `/en/analytics/analytics` (Wellness trend + Team daily readiness),
+- **Cross-links:** `/en/analytics/analytics` (Wellness trend + Group readiness),
   `/en/reality/training-log` (the ⋯ menu entry point + the diary it complements),
   `/en/medical/medical-module` and `/en/platform/integrations` (the other readiness inputs).
 - **UI label → doc term:**

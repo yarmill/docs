@@ -24,9 +24,9 @@ Analytics is where the diary pays off: is the load right, is the athlete recover
 - a top bar with a **week or period navigator** (for example ◀ 15/06 – 21/06/2026 ▶), plus top-right an **email/share** control and an **export/download** dropdown;
 - the **report body** — KPI cards, charts, grids, and tables.
 
-The exact report list, variants, KPIs, and chart set vary per instance. Two report shapes are described below; your team may have more.
+The exact report list, variants, KPIs, and chart set vary per team. Two report shapes are described below; your team may have more.
 
-## Team daily readiness
+## Group readiness
 
 **The morning team overview — open it before training to see who needs a conversation.** For each athlete it combines the **health status** from the [Medical module](/en/medical/medical-module) (the training-limitation flag), **device recovery** (for example WHOOP recovery or Garmin Body Battery), and **wellness** from the [wellness questionnaire](/en/reality/wellness-questionnaire), with athletes' notes surfaced.
 
@@ -75,7 +75,7 @@ This analysis needs a device the athlete sleeps with; without one it's empty. Se
 - a **sport-tester data** section — *time by activities* and *time by heart-rate zones* from Apple, Garmin, Polar, and Suunto devices;
 - a **WHOOP data** section — *time by activities* and *time by HR zones*.
 
-Device sections are empty for athletes without that device connected. The exact KPIs and charts vary per instance and sport.
+Device sections are empty for athletes without that device connected. The exact KPIs and charts vary per team and sport.
 
 {/* TODO(yarmill): verify the "- sporttesters" dashboard variant differences and the HR-zone-time calculation note. */}
 
@@ -91,7 +91,7 @@ Device sections are empty for athletes without that device connected. The exact 
 
 ## What athletes see
 
-Athletes get a **reduced, self-scoped subset** of the reports — their own data only, with no group dashboards and no athlete switcher. In the demo instance the athlete menu shows **three** reports (load and readiness, training data analysis, and the season review); the group **Weekly dashboard** is absent.
+Athletes get a **reduced, self-scoped subset** of the reports — their own data only, with no group dashboards and no athlete switcher. In the demo team the athlete menu shows **three** reports (load and readiness, training data analysis, and the season review); the group **Weekly dashboard** is absent.
 
 The athlete's training data analysis is the same report with **Filters scoped to themselves** (Athlete = self, Season, Trend detail) and the same KPI cards and monthly trend charts, including device data. Coaches keep the full group reports and team variants. Which reports and charts appear still depends on team setup.
 
@@ -101,7 +101,7 @@ Analytics is the output layer — it reads from every collection module and prod
 data of its own:
 
 - The **training limitation** from the [Medical module](/en/medical/medical-module) drives
-  Team daily readiness, and illness/injury periods are shaded into the load and recovery
+  Group readiness, and illness/injury periods are shaded into the load and recovery
   charts.
 - Planned load from [Plan](/en/plan/plan) is the **dashed** line and the forecast; logged
   [Reality](/en/reality/training-log) and sport-watch data are the **solid** reality line,

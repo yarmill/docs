@@ -274,7 +274,7 @@ Attendance-driven copy in §12.)
   (who filled the diary), and the **RTC / Season review** (annual plan / plan / reality
   side-by-side). See [Analytics](/en/analytics/analytics).
 - **→ Wellness questionnaire:** the daily self-report is added from the day's ⋯ menu and feeds
-  Wellness + Team Daily Readiness. See [Wellness questionnaire](/en/reality/wellness-questionnaire).
+  Wellness + Group readiness. See [Wellness questionnaire](/en/reality/wellness-questionnaire).
 - **→ Yollanda:** the AI reads the athlete's training log + plan (in beta, mainly the left text side).
 
 ## 13. Shot list — executable visual-todo

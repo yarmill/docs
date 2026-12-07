@@ -300,7 +300,7 @@ the canonical six areas; the sidebar order/grouping comes from `site/.scaffold-r
    `wellness-questionnaire`.
 4. **`results/`** — Testing & Diagnostics forms, Competition Results (manual + imported).
 5. **`analytics/`** — training data, Weekly Dashboard, Load & Readiness (Training Load /
-   ACWR, Recovery, Wellness, Team Daily Readiness), Season review (RTC). Heavy
+   ACWR, Recovery, Wellness, Group readiness), Season review (RTC). Heavy
    CONFIG-caveating throughout.
 6. **`medical/`** — records, statuses, who can see what (permission-controlled).
 7. **`platform/`** — the substrate: `yollanda` (what it answers, entry points, limits,
@@ -557,8 +557,12 @@ grey, organise, programme*). Spelling baked into a figure's callouts counts too.
 
 **Glossary — canonical EN terms (verified against the Master Reference):**
 
-- **Instance** — a customer's configured Yarmill environment at its own **team URL**
-  (`<slug>.yarmill.com`). Prefer "instance"/"team" over "workspace."
+- **Team** (user-facing) / **instance** (internal) — a customer's configured Yarmill
+  environment at its own **team URL** (`<slug>.yarmill.com`). **Published pages say
+  "team"** ("configured for your team", "on other teams") — never "instance", which is
+  internal vocabulary for these guides. Decided by the product owner 2026-12-07.
+  **TODO (future):** the user-facing word may change to **"workspace"** — if it does, rename
+  "team" in this sense across `site/content/` in one pass.
 - **Group** — the coach's organizing unit of athletes. Athletes don't see groups.
 - **Toolbar** — one word. The dark floating bar at the bottom of the screen in the newer
   modules (Goals, Medical, Season calendar); the app gives it no visible name. Say where it

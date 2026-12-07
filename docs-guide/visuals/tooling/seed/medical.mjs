@@ -2,17 +2,21 @@
 // The prose version (and the reasoning behind the status spread) is
 // docs-guide/visuals/demo-data/medical-afc-richmond.md.
 //
-// PROPOSAL — not yet seeded. Nothing here has been written to the live app.
+// Seeded on the live app. Re-based on **2026-12-07** (first seeded 2026-09-20):
+// the open records read as "now" on that date — Jamie's hamstring a week and a
+// half old, Sam's infection two days old, Roy's knee three days overdue — and
+// the dates agree with the Season calendar seed (ankle sprain at MD3, back
+// after the return-to-play test; hamstring at MD13).
 //
-// Reference date for every date below: **2026-09-20**. If the seed runs much
-// later, shift the whole set so "recent", "overdue" and "closed months ago"
-// still read correctly (see the prose plan).
+// `statusLog` drives the record's **Status log**: segments of [from, status],
+// each running until the next one starts, up to today or the closure date.
+// Status is 'No' | 'Modified' | 'Full' (No / Modified / Full training). Days
+// after today are the app's own projection and can't be set.
 //
 // Field notes for the driver:
 //
-// - `limitation` is the exact UI label of the training limitation (Injury Status):
-//   'Full training or competition' | 'Modified training or competition' |
-//   'No training or competition'.
+// - `statusLog` replaced `limitation` in 12/2026, when Status moved out of
+//   Properties into the record's own Status log (see the header).
 // - `diagnosis.query` is the string typed into the OSIICS search box;
 //   `diagnosis.code` is the code expected in the result list. Every code below
 //   was read out of the **OSIICS version 16 workbook** published on
@@ -47,13 +51,33 @@ export const SEED = {
   // split reads as a real career log, and the ankle sprain is the hero shot.
   'Tartt Jamie': [
     {
-      title: 'Right ankle sprain (lateral)',
+      // The hero: open, a week and a half old, with the Status log showing
+      // the days out, the days modified, and the projection to the return.
+      title: 'Right hamstring strain (grade 1)',
       type: 'Injury',
       classification: 'New',
       treatment: 'Open',
-      limitation: 'No training or competition',
+      statusLog: [['2026-11-28', 'No'], ['2026-12-04', 'Modified']],
+      startDate: '2026-11-28',
+      expectedReturn: '2026-12-19',
+      diagnosis: { query: 'biceps femoris', code: 'TMB', side: 'Right' }, // TMB Biceps femoris strain grade 1 - 2
+      circumstances: [['Activity', 'Competition'], ['Injury mechanism', 'Non-contact'], ['Location', 'Competition'], ['Severity', 'Mild'], ['Surface', 'Grass']],
+      staff: 'Club physiotherapist',
+      note: 'Felt the right hamstring tighten sprinting onto a through ball in the second half and came off as a precaution. Grade 1 on the scan. Bike and isometrics first, then a graded running program; aiming for the squad on the 19th.',
+      comments: [
+        'Pain-free walking, isometrics at full effort. Bike only until Thursday.',
+        'Straight-line running at 60% today, no reaction. Sprints next week if it holds.',
+      ],
+    },
+    {
+      title: 'Right ankle sprain (lateral)',
+      type: 'Injury',
+      classification: 'New',
+      treatment: 'Closed',
+      statusLog: [['2026-09-06', 'No'], ['2026-09-21', 'Modified']],
       startDate: '2026-09-06',
       expectedReturn: '2026-10-04',
+      closureDate: '2026-10-04', // back after the return-to-play test on 2 Oct (Season calendar)
       diagnosis: { query: 'ankle sprain', code: 'AL1', side: 'Right' }, // AL1 Sprain lateral collateral ligament ankle — the one confirmed code
       circumstances: [['Activity', 'Competition'], ['Injury mechanism', 'Contact'], ['Location', 'Domestic training environment'], ['Severity', 'Moderate'], ['Surface', 'Grass']],
       staff: 'Club physiotherapist',
@@ -68,7 +92,7 @@ export const SEED = {
       type: 'Injury',
       classification: 'Recurring',
       treatment: 'Open',
-      limitation: 'Full training or competition',
+      statusLog: [['2026-09-14', 'Modified'], ['2026-09-20', 'Full']],
       startDate: '2026-09-14',
       expectedReturn: null, // leave empty — the overview needs one "–" in the expected-return column
       diagnosis: { query: 'Achilles tendinopathy', code: 'QTA', side: 'Left' }, // QTA Achilles tendinopathy
@@ -82,7 +106,7 @@ export const SEED = {
       type: 'Illness',
       classification: 'New',
       treatment: 'Closed',
-      limitation: 'No training or competition',
+      statusLog: [['2026-01-12', 'No'], ['2026-01-18', 'Modified']],
       startDate: '2026-01-12',
       expectedReturn: '2026-01-20',
       closureDate: '2026-01-21',
@@ -97,7 +121,7 @@ export const SEED = {
       type: 'Injury',
       classification: 'New',
       treatment: 'Closed',
-      limitation: 'Modified training or competition',
+      statusLog: [['2025-11-03', 'Modified']],
       startDate: '2025-11-03',
       expectedReturn: '2025-11-21',
       closureDate: '2025-11-24',
@@ -112,7 +136,7 @@ export const SEED = {
       type: 'Injury',
       classification: 'New',
       treatment: 'Closed',
-      limitation: 'No training or competition',
+      statusLog: [['2025-02-08', 'No'], ['2025-03-01', 'Modified']],
       startDate: '2025-02-08',
       expectedReturn: '2025-03-15',
       closureDate: '2025-03-21',
@@ -127,7 +151,7 @@ export const SEED = {
       type: 'Injury',
       classification: 'New',
       treatment: 'Closed',
-      limitation: 'Modified training or competition',
+      statusLog: [['2024-09-18', 'Modified']],
       startDate: '2024-09-18',
       expectedReturn: '2024-10-01',
       closureDate: '2024-10-02',
@@ -148,9 +172,9 @@ export const SEED = {
       type: 'Injury',
       classification: 'Recurring',
       treatment: 'Open',
-      limitation: 'Modified training or competition',
+      statusLog: [['2026-08-10', 'Modified']],
       startDate: '2026-08-10',
-      expectedReturn: '2026-08-30', // deliberately in the past → "21 days overdue" on 2026-09-20
+      expectedReturn: '2026-12-04', // deliberately just past → the one "N days overdue" row in the overview
       diagnosis: { query: 'patellofemoral', code: 'KCP', side: 'Right' }, // KCP Patellofemoral joint chondral pain
       circumstances: [['Activity', 'Training'], ['Injury mechanism', 'Non-contact'], ['Severity', 'Mild']],
       staff: 'Club doctor',
@@ -162,7 +186,7 @@ export const SEED = {
       type: 'Injury',
       classification: 'New',
       treatment: 'Closed',
-      limitation: 'Modified training or competition',
+      statusLog: [['2025-03-02', 'Modified']],
       startDate: '2025-03-02',
       expectedReturn: '2025-04-14',
       closureDate: '2025-04-20',
@@ -180,14 +204,29 @@ export const SEED = {
       title: 'Acute tonsillitis',
       type: 'Illness',
       classification: 'New',
-      treatment: 'Open',
-      limitation: 'No training or competition',
+      treatment: 'Closed',
+      statusLog: [['2026-09-18', 'No']],
       startDate: '2026-09-18',
       expectedReturn: '2026-09-24',
+      closureDate: '2026-09-24',
       diagnosis: { query: 'tonsillitis', code: 'MPIT', side: 'Unknown' }, // MPIT Tonsillitis — an illness code
       circumstances: [],
       staff: 'Club doctor',
       note: 'Fever and a sore throat, seen by the club doctor and started on antibiotics. No training until 48 hours fever-free.',
+      comments: [],
+    },
+    {
+      title: 'Upper respiratory tract infection',
+      type: 'Illness',
+      classification: 'New',
+      treatment: 'Open',
+      statusLog: [['2026-12-05', 'No']],
+      startDate: '2026-12-05',
+      expectedReturn: '2026-12-09',
+      diagnosis: { query: 'upper respiratory', code: 'MPIX' }, // MPIX Other upper respiratory tract infection
+      circumstances: [],
+      staff: 'Club doctor',
+      note: 'Sore throat and a temperature after the trip back from the away game. Kept away from the group, rest and fluids; the club doctor reviews on Wednesday.',
       comments: [],
     },
   ],
@@ -199,9 +238,9 @@ export const SEED = {
       type: 'Injury',
       classification: 'Recurring',
       treatment: 'Open',
-      limitation: 'Full training or competition',
+      statusLog: [['2026-09-11', 'Modified'], ['2026-09-28', 'Full']],
       startDate: '2026-09-11',
-      expectedReturn: '2026-09-28',
+      expectedReturn: null, // back in full training, still monitored — no return date left to show
       diagnosis: { query: 'groin', code: 'GP1', side: 'Right' }, // GP1 Chronic non specific / functional groin pain
       circumstances: [['Activity', 'Competition'], ['Injury mechanism', 'Non-contact']],
       staff: 'Club physiotherapist',
@@ -218,7 +257,7 @@ export const SEED = {
       type: 'Injury',
       classification: 'New',
       treatment: 'Closed',
-      limitation: 'No training or competition',
+      statusLog: [['2026-02-14', 'No'], ['2026-03-14', 'Modified']],
       startDate: '2026-02-14',
       expectedReturn: '2026-03-28',
       closureDate: '2026-04-02',
