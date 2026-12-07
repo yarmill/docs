@@ -227,3 +227,34 @@
   first box can't be labeled accurately yet. Draw it once that's confirmed.
 - Lands in: images/api-reference/file-flow.png  →  used by
   en/api-reference/register-a-file.mdx (hero)
+## Phone + keyboard shortcuts pages (migrated from the Notion "Tipy a Triky" page)
+> Web-app shots: AFC Richmond, coach Ted Lasso, via `yarmill-figures`. Phone recordings need a
+> real device (iOS Safari / Android Chrome); motion follows the `yarmill-visuals` brief.
+
+### yarmill-on-your-phone — Hero   [composition]   ☐
+- State: phone home screen with the Yarmill icon, next to Yarmill open full-screen (no browser bar).
+- Lands in: images/phone/hero.png  →  used by en/get-started/yarmill-on-your-phone.mdx
+
+### yarmill-on-your-phone — Install on iPhone   [motion: GIF/MP4]   ☐
+- Flow: Safari → Share → Add to Home Screen → Add → icon appears on the home screen.
+- Reference: old Notion video pwaEn.mp4 (re-record in the current UI; real device recording, not a mockup).
+- Lands in: images/phone/install-ios.mp4  →  used by en/get-started/yarmill-on-your-phone.mdx
+
+### yarmill-on-your-phone — Install on Android   [motion: GIF/MP4]   ☐
+- Flow: Chrome → ⋮ → Add to Home screen / Install app → confirm → icon on the home screen.
+- Reference: old Notion video pwaAndroidEn.mov (re-record in the current UI; real device recording, not a mockup).
+- Lands in: images/phone/install-android.mp4  →  used by en/get-started/yarmill-on-your-phone.mdx
+
+### keyboard-shortcuts — Quick menu (⌘K)   [motion: GIF]   ☐
+- Flow: press ⌘K → menu opens → type a few letters → list filters → Enter opens the result.
+- Verify first what the menu offers in GUI 2.0.
+- Lands in: images/shortcuts/quick-menu.gif  →  used by en/get-started/keyboard-shortcuts.mdx
+
+### keyboard-shortcuts — Emoji picker   [still]   ☐
+- State: a Plan/Reality day's text side with the macOS emoji picker open over it.
+- Lands in: images/shortcuts/emoji-picker.png  →  used by en/get-started/keyboard-shortcuts.mdx
+
+### keyboard-shortcuts — ⌘-click to clear a day   [motion: GIF]   ☐
+- Flow: right-side grid → ⌘-click the Wednesday header → editable cells highlight → Delete →
+  cells empty, Total column updates. Verify the behaviour in GUI 2.0 first.
+- Lands in: images/shortcuts/select-delete.gif  →  used by en/get-started/keyboard-shortcuts.mdx
