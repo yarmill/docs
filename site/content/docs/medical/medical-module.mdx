@@ -24,7 +24,6 @@ is filled in yet. It's what colors the athlete on the group screen, and what
 configured per team**, and also per group — a coach can have full access to one group and
 read-only access to another. If you don't see this module, it may not be enabled for your
 team — ask your administrator.</Info>
-{/* TODO(yarmill): verify per-group access levels (full in one group, read-only in another) — not in the Master Reference or the module notes. */}
 
 ## Who can train today
 
@@ -221,7 +220,8 @@ they're expected back.
 </Frame>
 
 **Changes are logged automatically** under **Activity**, with who made them and when — changes
-to today's status, the dates, the diagnosis, each circumstance. Use the comment box to add what the log
+to today's status, the dates, the diagnosis, each circumstance.
+{/* TODO(yarmill): edits to past days in the Status log aren't logged in Activity yet — a fix is planned (product owner, 2026-12-07). When it ships, change "changes to today's status" to "every status change". */} Use the comment box to add what the log
 can't infer: how the session went, what the consultant said.
 
 ## Close a record, and the history it leaves
@@ -255,15 +255,15 @@ was suspected and ruled out is worth keeping.
 ## What athletes see
 
 **Where their team allows it, athletes work with their own records** — their Open and Closed
-lists, the full detail of each one, and they can add a new record themselves after a doctor's
-visit, an X-ray, or an MRI.
+lists, the full detail of each one, their Status log, and they can add a new record themselves
+after a doctor's visit, an X-ray, or an MRI.
 
 **On other teams the module isn't shown to athletes at all.** Which one you have is a
 configured permission, so check your own setup before asking athletes to keep their records up
 to date.
 
 <Frame caption="The same module from an athlete's own account — their records, and no group to switch to.">
-  <img src="/images/medical/athlete-view.png" alt="The Medical module in an athlete's own session: the sidebar lists Injuries & Illnesses and stops there, with no group dropdown, no athlete list and no Entire Group entry, and the record list shows only that athlete's own open and closed records, with one of them open beside it." />
+  <img src="/images/medical/athlete-view.png" alt="The Medical module in an athlete's own session: the sidebar lists Injuries & Illnesses and stops there, with no group dropdown, no athlete list and no Entire Group entry, and the record list shows only that athlete's own open and closed records, with one of them open beside it, Status log included." />
 </Frame>
 
 ## How it connects

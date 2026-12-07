@@ -54,7 +54,9 @@
   - **Header:** current status · "In this status N days" · "Expected return in N days"; closed:
     "Resolved in N days". Closing marks the closure day Full training with a check.
   - **Activity:** only changes to *today's* status are logged ("changed injury status to Full
-    training"); edits to past days are not.
+    training"); edits to past days are not — **a bug, fix planned** (product owner 2026-12-07).
+  - **Per-group access** confirmed (full in one group, read-only in another). **Athlete (Jamie,
+    own session):** same controls as the coach on own records, Status log days included.
   - **Overview:** pill = worst of today's status across open records. Overdue = "→ N days
     overdue" in **plain gray** — nothing turns red (the September docs were wrong).
   - **Diagnosis search matches codes** too (`AL1` → AL1).
