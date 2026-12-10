@@ -1,0 +1,88 @@
+---
+title: "Keyboard shortcuts"
+description: "Switch modules from the keyboard, add emoji as you type, and clear a whole day or row in one go."
+---
+
+A few keys that make Yarmill faster on a computer.
+
+<PageMeta audience="Everyone" where="Web app" />
+
+| Shortcut | Mac | Windows |
+| --- | --- | --- |
+| [Switch modules (quick menu)](#switch-modules-with-the-quick-menu) | <Kbd>⌘</Kbd> <Kbd>K</Kbd> | <Kbd>Ctrl</Kbd> <Kbd>K</Kbd> |
+| [Add an emoji or symbol](#add-an-emoji-or-symbol) | <Kbd>Control</Kbd> <Kbd>⌘</Kbd> <Kbd>␣</Kbd> | <Kbd>Win</Kbd> <Kbd>.</Kbd> |
+| [Select a whole day or row](#clear-a-whole-day-or-row) | <Kbd>⌘</Kbd> + click | <Kbd>Ctrl</Kbd> + click |
+| Delete the selected cells | <Kbd>⌫</Kbd> | <Kbd>Delete</Kbd> |
+
+## Switch modules with the quick menu
+
+The quick menu lets you move around Yarmill without the mouse. Press <Kbd>⌘</Kbd> <Kbd>K</Kbd>
+on a Mac or <Kbd>Ctrl</Kbd> <Kbd>K</Kbd> on Windows, from any screen. The menu opens with the main
+modules already listed: Reality, Plan, and your Analytics dashboards.
+
+<Steps>
+  <Step title="Open it">
+    Press <Kbd>⌘</Kbd> <Kbd>K</Kbd> or <Kbd>Ctrl</Kbd> <Kbd>K</Kbd>.
+  </Step>
+  <Step title="Type where you want to go">
+    A few letters are enough. For example, type *rea* to get **Go to Reality**.
+    {/* TODO(yarmill): verify "rea" → Go to Reality (filtering verified with "set" and athlete names, 12/2026). */}
+  </Step>
+  <Step title="Go">
+    Use the arrow keys to pick a result and press <Kbd>↵</Kbd> Enter.
+  </Step>
+</Steps>
+
+The same menu also takes you to:
+
+- **One athlete** — type their name to open any of their modules, for example
+  *Go to Plan / AFC Richmond / Tartt Jamie*.
+- **Another group** — type the group's name.
+- **Settings** — *Go to Settings / Personal*, *Go to Settings / Groups*.
+
+<Frame caption="Press ⌘K and the main modules are one keystroke away.">
+  {/* TODO(yarmill): re-shoot — quick menu open over Plan with nothing typed (the default module list). Spec ready: node capture.mjs keyboard-shortcuts && node compose.mjs keyboard-shortcuts --publish. Needs a fresh Ted Lasso session. */}
+</Frame>
+
+## Add an emoji or symbol
+
+Emoji, arrows, ticks, and other symbols work in the text side of [Plan](/en/plan/plan) and
+the [Training Log](/en/reality/training-log), and in notes and other text fields. Open your
+computer's emoji picker while you type:
+
+- **Mac** — <Kbd>Control</Kbd> + <Kbd>⌘</Kbd> Command + <Kbd>␣</Kbd> Space
+- **Windows** — <Kbd>Win</Kbd> + <Kbd>.</Kbd> (period)
+
+Search for the one you want and press <Kbd>↵</Kbd> Enter to insert it.
+
+<Tip>Phones have emoji on the keyboard already — this shortcut is for when you're on a computer.</Tip>
+
+## Clear a whole day or row
+
+On the numbers side of [Plan](/en/plan/plan) and the [Training Log](/en/reality/training-log),
+you can clear many cells at once instead of one by one:
+
+<Steps>
+  <Step title="Select the cells">
+    Hold <Kbd>⌘</Kbd> (Mac) or <Kbd>Ctrl</Kbd> (Windows) and click a **day's header** to
+    select all its editable cells — or click a **row's name** to select that row across the
+    whole week.
+  </Step>
+  <Step title="Delete them">
+    Press <Kbd>⌫</Kbd> (Mac) or <Kbd>Delete</Kbd> (Windows). Calculated cells — group rows like
+    **Total Time** and the **Total** column — are never selected; they update on their own.
+  </Step>
+</Steps>
+
+It works the same on a group's plan, an athlete's plan, and an athlete's Reality.
+
+{/* Verified live 12/2026 on AFC Richmond (Mac, Chrome): ⌘-click day header and row name, in Plan (Entire Group) and Reality; ⌫ and Delete both clear; copy/paste of a selection did not work. TODO(yarmill): confirm Ctrl-click on Windows. */}
+
+<Frame bleed="left bottom" caption="⌘-click a day's header, then press ⌫ to clear the day.">
+  <img src="/images/keyboard-shortcuts/select-day.png" alt="The Plan week grid for Entire Group with Wednesday selected: its editable cells are highlighted after ⌘-clicking the day header, while calculated rows like Total Time and Run are skipped and update on their own." />
+</Frame>
+
+## Related
+
+- [Yarmill on your phone](/en/get-started/yarmill-on-your-phone) — add Yarmill to your home screen
+- [Plan](/en/plan/plan) · [Training Log](/en/reality/training-log)

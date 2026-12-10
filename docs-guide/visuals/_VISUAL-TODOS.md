@@ -227,3 +227,36 @@
   first box can't be labeled accurately yet. Draw it once that's confirmed.
 - Lands in: images/api-reference/file-flow.png  →  used by
   en/api-reference/register-a-file.mdx (hero)
+## Phone + keyboard shortcuts pages (migrated from the Notion "Tipy a Triky" page)
+> Web-app shots: AFC Richmond, coach Ted Lasso, via `yarmill-figures`. Phone recordings need a
+> real device (iOS Safari / Android Chrome); motion follows the `yarmill-visuals` brief.
+
+### yarmill-on-your-phone — Hero   [composition]   ☐
+- State: phone home screen with the Yarmill icon, next to Yarmill open full-screen (no browser bar).
+- Lands in: images/phone/hero.png  →  used by en/get-started/yarmill-on-your-phone.mdx
+
+### yarmill-on-your-phone — Install on iPhone   [motion: GIF/MP4]   ☐
+- Flow: Safari → Share → Add to Home Screen → Add → icon appears on the home screen.
+- Reference: old Notion video pwaEn.mp4 (re-record in the current UI; real device recording, not a mockup).
+- Lands in: images/phone/install-ios.mp4  →  used by en/get-started/yarmill-on-your-phone.mdx
+
+### yarmill-on-your-phone — Install on Android   [motion: GIF/MP4]   ☐
+- Flow: Chrome → ⋮ → Add to Home screen / Install app → confirm → icon on the home screen.
+- Reference: old Notion video pwaAndroidEn.mov (re-record in the current UI; real device recording, not a mockup).
+- Lands in: images/phone/install-android.mp4  →  used by en/get-started/yarmill-on-your-phone.mdx
+
+### keyboard-shortcuts — Quick menu (⌘K)   [still]   ☐ re-shoot
+- State: ⌘K over Plan, nothing typed — the default module list. The page frames the menu as
+  the keyboard way to switch modules (a first shot with an athlete name typed was rejected).
+  Capture + figure spec are ready; needs a fresh Ted Lasso session.
+- Specs: tooling/capture/keyboard-shortcuts.mjs + tooling/figures/keyboard-shortcuts.mjs
+- Lands in: images/keyboard-shortcuts/quick-menu.png  →  used by en/get-started/keyboard-shortcuts.mdx
+
+### keyboard-shortcuts — Emoji picker   [dropped]
+- The picker is macOS UI, not Yarmill — the headless capture can't show it, and the text
+  carries the shortcut on its own. Figure removed from the page.
+
+### keyboard-shortcuts — ⌘-click to clear a day   [still]   ☑
+- Shot 2026-12-10: Entire Group week grid, Wednesday selected by ⌘-click (Total Time / Run
+  skipped), two callouts. Scratch values typed and cleared in the same capture run.
+- Lands in: images/keyboard-shortcuts/select-day.png  →  used by en/get-started/keyboard-shortcuts.mdx

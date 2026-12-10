@@ -1315,3 +1315,39 @@
 @media (prefers-reduced-motion: reduce) {
   .ym-row-link:hover .ym-row-arrow { transform: none; }
 }
+
+/* Key caps in prose (<kbd> in MDX) — the "Shortcut Icons" component from the
+   Yarmill GUI Library 1.5 (Figma node 4069:5811), bordered variant: mono glyph,
+   Neutral glyph (#6F6E8C light / #A3A2B5 dark = --ym-muted), 1px Neutral-Darker
+   border in dark (= --ym-line), 4px radius, 16px tall, 12px glyph, 2–3px padding. */
+#ym-page kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 3px;
+  font-family: var(--ym-font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  vertical-align: middle;
+  color: var(--ym-muted);
+  background: transparent;
+  border: 1px solid var(--ym-line);
+  border-radius: 4px;
+}
+#ym-page kbd[data-glyph] { padding: 0 1px; }
+#ym-page kbd + kbd { margin-left: 2px; }
+#ym-page .ym-kbd-glyph {
+  display: block;
+  width: 12px;
+  height: 12px;
+  background-color: currentColor;
+  -webkit-mask: var(--ym-kbd-src) center / 12px 12px no-repeat;
+  mask: var(--ym-kbd-src) center / 12px 12px no-repeat;
+}
