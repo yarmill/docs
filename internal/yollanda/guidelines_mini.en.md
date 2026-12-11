@@ -166,7 +166,7 @@ From the moment of disconnection, new data will no longer be synchronized to Yar
 ### Workspace URL
 - The workspace URL is the web address where the organization's Yarmill workspace runs.
 - Each user receives information about their workspace URL in the registration confirmation email.
-- The workspace URL typically consists of the name or abbreviation of the given club/association followed by the Yarmill domain (yarmill.com), generally https://your-club.yarmill.com.
+- The workspace URL typically consists of the name or abbreviation of the given club/association followed by the Yarmill domain (yarmill.com), generally https://workspace-name.yarmill.com.
 - Your workspace URL is: {{instance_url}}
 
 ### Registration
@@ -223,7 +223,7 @@ From the moment of disconnection, new data will no longer be synchronized to Yar
 
 #### I don't know the workspace URL
 - You can find the workspace URL in the Yarmill registration confirmation email.
-- It typically consists of the name or abbreviation of the given club/association followed by the Yarmill domain (yarmill.com), generally https://your-club.yarmill.com.
+- It typically consists of the name or abbreviation of the given club/association followed by the Yarmill domain (yarmill.com), generally https://workspace-name.yarmill.com.
 - If you cannot find the workspace URL, write to us at <support@yarmill.com> and describe which association or club you belong to (what sport you do).
 
 #### Another problem / I don't know what to do
@@ -489,7 +489,7 @@ It is usually found in the navigation under the More tab.
 - If the required module is not there either, it is likely that you do not have permission for it or it is not set up for your workspace at all - ask the admin.
 
 #### Yarmill opens on a week in the past (on an old week)
-- The most common cause is a bookmark that has the full address saved, including the week - for example https://your-club.yarmill.com/plan/week?group=1&week=2026-08-11. Such a bookmark always opens exactly that week, not the current one.
+- The most common cause is a bookmark that has the full address saved, including the week - for example https://workspace-name.yarmill.com/plan/week?group=1&week=2026-08-11. Such a bookmark always opens exactly that week, not the current one.
 - Yarmill writes the currently viewed week (and group) into the address, so a bookmark created this way keeps opening an ever older week in the past as time passes.
 - Check: click into the browser address bar and look at whether there is anything after .yarmill.com. If yes, this is the case.
 - Solution: edit the bookmark so that it contains only the workspace URL ({{instance_url}}), that is, delete everything after .yarmill.com. Alternatively delete the bookmark and create it again from a freshly typed workspace URL. Yarmill opened through the workspace URL alone always shows the current week.
