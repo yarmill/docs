@@ -39,16 +39,18 @@ Sign in to Yarmill in your phone's browser first, then:
     </Steps>
 
     <Frame caption="Yarmill in Safari → ☰ → Share → View More → Add to Home Screen → Add, and it's on your home screen.">
-      <video className="ym-phone ym-phone-framed" controls muted playsInline preload="metadata" poster="/images/yarmill-on-your-phone/add-to-home-screen-iphone-poster.jpg">
-        <source src="/images/yarmill-on-your-phone/add-to-home-screen-iphone.mp4" type="video/mp4" />
+      <video className="ym-phone ym-phone-framed" controls muted playsInline preload="metadata" poster="/images/yarmill-on-your-phone/add-to-home-screen-iphone-poster.png">
+        <source src="/images/yarmill-on-your-phone/add-to-home-screen-iphone.mov" type='video/quicktime; codecs="hvc1"' />
+        <source src="/images/yarmill-on-your-phone/add-to-home-screen-iphone.webm" type="video/webm" />
       </video>
     </Frame>
     {/* Recorded 2026-12-11 on the iOS Simulator (iPhone 18 Pro, iOS 27.2), Jamie Tartt (AFC
     Richmond demo), already signed in: home screen → Safari → "yarmill" → the Season calendar
     from history → ☰ → Share → View More → Add to Home Screen → Add → the icon (held). Waits
     are cut. Frame: "iPhone 18 Pro - Black - Portrait" from Apple's iOS and iPadOS 27 Figma kit
-    (docs-guide/visuals/tooling/sim-frame.sh); clipped to the device silhouette by
-    .ym-phone-framed. */}
+    (docs-guide/visuals/tooling/sim-frame.sh). The video itself is transparent outside the
+    device: HEVC with alpha (.mov, Safari) first, VP9 with alpha (.webm, Chrome/Firefox) second;
+    Chrome declines the hvc1 source, so it never plays the HEVC without its alpha. */}
   </Tab>
   <Tab title="Android">
     <Steps>
