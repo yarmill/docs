@@ -231,19 +231,21 @@
 > Web-app shots: AFC Richmond, coach Ted Lasso, via `yarmill-figures`. Phone recordings need a
 > real device (iOS Safari / Android Chrome); motion follows the `yarmill-visuals` brief.
 
-### yarmill-on-your-phone — Hero   [composition]   ☐
-- State: phone home screen with the Yarmill icon, next to Yarmill open full-screen (no browser bar).
-- Lands in: images/phone/hero.png  →  used by en/get-started/yarmill-on-your-phone.mdx
+### yarmill-on-your-phone — Hero   [composition]   ☑ (shot 2026-12-11)
+- State: Jamie Tartt's Season calendar at iPhone size, full-screen, in a drawn iPhone frame
+  (capture/yarmill-on-your-phone.mjs + compose-phone.mjs). No home-screen mockup: the videos show it.
+- Lands in: images/yarmill-on-your-phone/phone-calendar.png  →  used by en/get-started/yarmill-on-your-phone.mdx
 
-### yarmill-on-your-phone — Install on iPhone   [motion: GIF/MP4]   ☐
+### yarmill-on-your-phone — Install on iPhone   [motion: GIF/MP4]   ☑ interim (Notion video, trimmed + name blurred)
+- Next: re-record on a clean iOS Simulator (no personal home screen / name / Face ID).
 - Flow: Safari → Share → Add to Home Screen → Add → icon appears on the home screen.
 - Reference: old Notion video pwaEn.mp4 (re-record in the current UI; real device recording, not a mockup).
-- Lands in: images/phone/install-ios.mp4  →  used by en/get-started/yarmill-on-your-phone.mdx
+- Lands in: images/yarmill-on-your-phone/add-to-home-screen-iphone.mp4  →  used by en/get-started/yarmill-on-your-phone.mdx
 
-### yarmill-on-your-phone — Install on Android   [motion: GIF/MP4]   ☐
+### yarmill-on-your-phone — Install on Android   [motion: GIF/MP4]   ☑ interim (Notion video, trimmed)
 - Flow: Chrome → ⋮ → Add to Home screen / Install app → confirm → icon on the home screen.
 - Reference: old Notion video pwaAndroidEn.mov (re-record in the current UI; real device recording, not a mockup).
-- Lands in: images/phone/install-android.mp4  →  used by en/get-started/yarmill-on-your-phone.mdx
+- Lands in: images/yarmill-on-your-phone/add-to-home-screen-android.mp4  →  used by en/get-started/yarmill-on-your-phone.mdx
 
 ### keyboard-shortcuts — Quick menu (⌘K)   [dropped]
 - Shot 2026-12-11, then removed when the page became a cheat sheet (no hero).
