@@ -241,10 +241,11 @@
 - Lands in: images/yarmill-on-your-phone/phones-goals-yollanda.png  →  used by en/get-started/yarmill-on-your-phone.mdx
 
 ### yarmill-on-your-phone — Install on iPhone   [motion: GIF/MP4]   ☑ (recorded 2026-12-11)
-- iOS Simulator (iPhone 18 Pro, iOS 27.2), Jamie Tartt, starting on the Season calendar:
-  ☰ → Share → View More → Add to Home Screen → Add → icon on the home screen (held ~2 s; the
-  web app isn't opened). `simctl status_bar override --time 9:41`, `recordVideo`, waits cut,
-  device body from `compose-sim-phones.mjs frame` overlaid in ffmpeg.
+- iOS Simulator (iPhone 18 Pro, iOS 27.2), Jamie Tartt, already signed in in Safari: home
+  screen → Safari (blank start page) → type "yarmill" → Season calendar from history → ☰ →
+  Share → View More → Add to Home Screen → Add → icon on the home screen (held ~2 s).
+  `simctl status_bar override --time 9:41`, `recordVideo`, waits cut (and a 1-frame menu flash
+  during load), Xcode's own device frame from `tooling/sim-frame.sh` overlaid in ffmpeg.
 - Lands in: images/yarmill-on-your-phone/add-to-home-screen-iphone.mp4  →  used by en/get-started/yarmill-on-your-phone.mdx
 
 ### yarmill-on-your-phone — Install on Android   [motion: GIF/MP4]   ☑ interim (Notion video, trimmed)

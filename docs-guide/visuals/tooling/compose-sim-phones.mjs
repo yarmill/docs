@@ -8,7 +8,8 @@
 //     raw/<module>/<rawX>.png are `xcrun simctl io <udid> screenshot` PNGs (1206×2622,
 //     iPhone 18 Pro, 402×874 pt at 3×).
 //
-//   node compose-sim-phones.mjs frame <out.png> [screenW]
+//   node compose-sim-phones.mjs frame <out.png> [screenW]   (superseded for videos by
+//     sim-frame.sh, which uses Xcode's real iPhone 18 Pro chrome; kept for other sizes)
 //     A device-body overlay for a screen recording: opaque bezel, transparent rounded
 //     screen hole for a screenW-wide recording (default 540, so 540×1174). ffmpeg
 //     overlays it on the padded recording; the page rounds the video's outer corners
