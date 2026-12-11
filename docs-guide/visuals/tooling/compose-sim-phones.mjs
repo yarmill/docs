@@ -140,7 +140,7 @@ if (mode === 'hero') {
              font: 600 ${Math.round(BADGE * 0.58)}px/${BADGE}px Inter, system-ui, sans-serif; text-align: center;
              font-feature-settings: 'tnum'; }
   </style></head><body>${spec.phones.map(phone).join('')}</body></html>`;
-  const { browser, page } = await openLocal({ width: W, height: H, scale: 2 });
+  const { browser, page } = await openLocal({ width: W, height: H, scale: 3 }); // 3×: a wide strip zooms to the full screen width only if the file has the pixels (ZoomImage caps at natural size)
   await page.setContent(html, { waitUntil: 'load' });
   await page.evaluate(() => document.fonts.ready);
   const outDir = path.join(HERE, 'out', mod);

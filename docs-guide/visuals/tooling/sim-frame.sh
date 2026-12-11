@@ -17,6 +17,16 @@
 # simulator's tap space (721×1568) — an indigo dot with a white edge and a ripple, 0.7 s,
 # peaking at t (so give t ≈ the moment the screen reacts, minus ~0.1 s).
 #
+# Optional branded cards and an icon pulse, from the environment:
+#   COVER=<png> [COVER_S=1.8]  a 1206×2622 card (sim-card.mjs cover) shown first, then
+#                              crossfaded (XF, default 0.5 s) into the recording; the poster
+#                              frame (0.5 s) is then the cover.
+#   END=<png> [END_S=2.6]      a card (sim-card.mjs end) crossfaded in over the held last frame.
+#   PULSE="t:x:y …"            at recording second t, a rounded-square indigo ripple growing
+#                              out of the app icon centered at x,y (tap space) — for the new
+#                              home-screen icon. Two of them, 0.55 s apart, read as one pulse.
+# Tap and pulse times are on the recording's cut timeline, before any cover.
+#
 # Segments are kept (in seconds of <in.mp4>, cutting waits and iOS's app-launch zoom, whose
 # rounded window reads as a weird oval); the last frame is held for hold-seconds (default 2.2).
 # Writes <out>.mov (HEVC + alpha, hvc1, for Safari), <out>.webm (VP9 + alpha, Chrome/Firefox)
@@ -26,6 +36,7 @@
 # profiles, ffmpeg with libvpx-vp9 and prores_ks.
 set -euo pipefail
 IN=$1; OUT=$2; SEGS=$3; HOLD=${4:-2.2}; TAPS=${5:-}
+COVER=${COVER:-}; COVER_S=${COVER_S:-1.8}; END=${END:-}; END_S=${END_S:-2.6}; XF=${XF:-0.5}; PULSE=${PULSE:-}
 HERE=$(cd "$(dirname "$0")" && pwd); FRAME="$HERE/assets/iphone-18-pro-black-portrait.png"
 DT="/Library/Developer/CoreSimulator/Profiles/DeviceTypes/iPhone 18 Pro.simdevicetype/Contents/Resources"
 SCREEN=$(ls "$DT"/*.pdf | grep -v sensor_bar | head -1); TMP=$(mktemp -d)
@@ -49,8 +60,34 @@ for tp in $TAPS; do
   TAPF="$TAPF;color=c=black@0:s=320x320:d=0.7:r=30,format=rgba,geq=r='if(between($D,54,61),255,81)':g='if(between($D,54,61),255,63)':b='if(between($D,54,61),255,248)':a='$ENV*255*max(max(lt($D,54)*0.62,between($D,54,61)*0.95),lt(abs($D-(61+89*min(T/0.45,1))),5)*lt(T,0.45)*(1-T/0.45)*0.8)',setpts=PTS+$st/TB[tap$m];[vt$m][tap$m]overlay=$px:$py:eof_action=pass[vt$((m+1))]"
   m=$((m+1))
 done
-ffmpeg -v error -y -i "$IN" -loop 1 -i "$FRAME" -loop 1 -i "$TMP/screen.png" -loop 1 -i "$TMP/shadow.png" -filter_complex \
-  "$SPLIT;$F${C}concat=n=$n:v=1:a=0,tpad=stop_mode=clone:stop_duration=$HOLD,scale=1206:2622,setsar=1,format=rgba[vt0]$TAPF;[vt$m]null[v];[2]format=rgba,alphaextract[sm];[v][sm]alphamerge=shortest=1,pad=1350:2760:72:69:color=black@0[vp];[vp][1]overlay=0:0:shortest=1[dev];[3]format=rgba[sh];[sh][dev]overlay=$P:$P:shortest=1,scale=680:1306:flags=lanczos,format=yuva444p10le[o]" \
+# The pulse: signed distance e from the icon's rounded square (192 px, r 44 — iOS's mask at 3×);
+# an indigo ring with a white inner edge rides e = 6→110 px over 0.8 s, fading out.
+E='(hypot(max(abs(X-300)-52,0),max(abs(Y-300)-52,0))+min(max(abs(X-300)-52,abs(Y-300)-52),0)-44)'
+G='(6+104*min(T/0.8,1))'
+for pp in $PULSE; do
+  IFS=: read t x y <<< "$pp"
+  px=$(echo "$x*1206/721-300" | bc -l | cut -d. -f1); py=$(echo "$y*1206/721-300" | bc -l | cut -d. -f1)
+  for dt in 0 0.55; do
+    st=$(echo "$t+$dt" | bc -l)
+    TAPF="$TAPF;color=c=black@0:s=600x600:d=0.8:r=30,format=rgba,geq=r='if(lt($E,$G-5),255,81)':g='if(lt($E,$G-5),255,63)':b='if(lt($E,$G-5),255,248)':a='255*lt(abs($E-$G),8)*(1-T/0.8)*0.95',setpts=PTS+$st/TB[tap$m];[vt$m][tap$m]overlay=$px:$py:eof_action=pass[vt$((m+1))]"
+    m=$((m+1))
+  done
+done
+# Cover and end cards, crossfaded on the recording before it is clipped and framed.
+RECLEN=$(echo "$HOLD$(for s in $SEGS; do printf '+%s-%s' "${s#*:}" "${s%:*}"; done)" | bc -l)
+CARDS=""; EXTRA=(); k=4; CUR="vt$m"
+if [ -n "$COVER" ]; then
+  EXTRA+=(-loop 1 -t "$(echo "$COVER_S+$XF" | bc -l)" -i "$COVER")
+  CARDS="$CARDS;[$k]fps=30,scale=1206:2622,setsar=1,format=gbrap,settb=1/30[cov];[$CUR]format=gbrap,settb=1/30[rc];[cov][rc]xfade=transition=fade:duration=$XF:offset=$COVER_S,format=rgba[wc]"
+  CUR=wc; k=$((k+1)); RECLEN=$(echo "$RECLEN+$COVER_S" | bc -l)
+fi
+if [ -n "$END" ]; then
+  EXTRA+=(-loop 1 -t "$(echo "$END_S+$XF" | bc -l)" -i "$END")
+  CARDS="$CARDS;[$k]fps=30,scale=1206:2622,setsar=1,format=gbrap,settb=1/30[endc];[$CUR]format=gbrap,settb=1/30[re];[re][endc]xfade=transition=fade:duration=$XF:offset=$(echo "$RECLEN-$XF" | bc -l),format=rgba[we]"
+  CUR=we
+fi
+ffmpeg -v error -y -i "$IN" -loop 1 -i "$FRAME" -loop 1 -i "$TMP/screen.png" -loop 1 -i "$TMP/shadow.png" "${EXTRA[@]}" -filter_complex \
+  "$SPLIT;$F${C}concat=n=$n:v=1:a=0,tpad=stop_mode=clone:stop_duration=$HOLD,scale=1206:2622,setsar=1,format=rgba[vt0]$TAPF$CARDS;[$CUR]null[v];[2]format=rgba,alphaextract[sm];[v][sm]alphamerge=shortest=1,pad=1350:2760:72:69:color=black@0[vp];[vp][1]overlay=0:0:shortest=1[dev];[3]format=rgba[sh];[sh][dev]overlay=$P:$P:shortest=1,scale=680:1306:flags=lanczos,format=yuva444p10le[o]" \
   -map "[o]" -an -c:v prores_ks -profile:v 4444 -alpha_bits 16 "$TMP/master.mov"
 ffmpeg -v error -y -i "$TMP/master.mov" -c:v hevc_videotoolbox -allow_sw 1 -alpha_quality 0.9 -q:v 55 -tag:v hvc1 -pix_fmt bgra -an -movflags +faststart "$OUT.mov"
 ffmpeg -v error -y -i "$TMP/master.mov" -c:v libvpx-vp9 -pix_fmt yuva420p -b:v 0 -crf 32 -row-mt 1 -deadline good -cpu-used 2 -auto-alt-ref 0 -an "$OUT.webm"
