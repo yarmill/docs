@@ -452,7 +452,7 @@ Od momentu odpojení se nebudou nová data do Yarmilla synchronizovat.
 - Horní panel = horní menu, hlavní rozcestník, hlavní moduly (Skutečnost, Plán, Analytika, ...).
 - Moduly v horním menu jsou podle specifického nastavení instance.
 - Při nedostatku místa se volby horního menu schovávají pod položku Ostatní.
-- Uživatelské menu (avatar vpravo nahoře) slouží ke změně jazyka, odhlášení, změně hesla, přepnutí do jiného týmu (jiné instance Yarmilla), případně obsahuje odkazy na nápovědu a tipy a triky.
+- Uživatelské menu (avatar vpravo nahoře) slouží ke změně jazyka, odhlášení, změně hesla, přepnutí do jiného týmu (jiné instance Yarmilla), případně obsahuje odkazy na nápovědu.
 - Trenér a admin má na levé straně obrazovky výběr skupin a sportovců.
 - Pracujeme na novém vzhledu celé platformy => aktuálně se může UI aplikace měnit v závislosti na vybraném modulu (některé nové moduly Yarmilla jsou už v novém designu - například Cíle, Zdravotní modul), zatímco jiné budeme redesignovat postupně v následujících týdnech.
 

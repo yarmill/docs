@@ -451,7 +451,7 @@ From the moment of disconnection, new data will no longer be synchronized to Yar
 - Top bar = top menu, main navigation hub, main modules (Reality, Plan, Analytics, ...).
 - The modules in the top menu depend on the specific settings of the instance.
 - When there is not enough space, the top menu options are hidden under the More item.
-- The user menu (avatar in the top right) is used to change the language, sign out, change the password, switch to another team (another Yarmill instance), and may also contain links to help and tips and tricks.
+- The user menu (avatar in the top right) is used to change the language, sign out, change the password, switch to another team (another Yarmill instance), and may also contain links to help.
 - Coach and admin have a selection of groups and athletes on the left side of the screen.
 - We are working on a new look for the whole platform => currently, the application UI may change depending on the selected module (some new Yarmill modules are already in the new design - for example Goals, Medical module), while others will be redesigned gradually over the following weeks.
 
