@@ -237,8 +237,9 @@
   (capture/yarmill-on-your-phone.mjs + compose-phone.mjs). No home-screen mockup: the videos show it.
 - Lands in: images/yarmill-on-your-phone/phone-yollanda-answer.png  →  used by en/get-started/yarmill-on-your-phone.mdx
 
-### yarmill-on-your-phone — Install on iPhone   [motion: GIF/MP4]   ☑ interim (Notion video, trimmed + name blurred)
-- Next: re-record on a clean iOS Simulator (no personal home screen / name / Face ID).
+### yarmill-on-your-phone — Install on iPhone   [motion: GIF/MP4]   ☑ (recorded 2026-12-11)
+- iOS Simulator (iPhone 18 Pro, iOS 27.2), Jamie Tartt: ☰ → Share → View More → Add to Home
+  Screen → Add → icon → opens full-screen. `xcrun simctl io <udid> recordVideo`, waits cut.
 - Flow: Safari → Share → Add to Home Screen → Add → icon appears on the home screen.
 - Reference: old Notion video pwaEn.mp4 (re-record in the current UI; real device recording, not a mockup).
 - Lands in: images/yarmill-on-your-phone/add-to-home-screen-iphone.mp4  →  used by en/get-started/yarmill-on-your-phone.mdx
