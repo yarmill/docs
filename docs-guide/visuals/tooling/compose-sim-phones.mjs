@@ -80,16 +80,30 @@ if (mode === 'hero') {
   const [mod, name, specPath] = args;
   const spec = JSON.parse(fs.readFileSync(path.resolve(specPath), 'utf8'));
   const img = (n) => 'data:image/png;base64,' + fs.readFileSync(path.join(HERE, 'raw', mod, `${n}.png`)).toString('base64');
-  const bezel = 'data:image/png;base64,' + fs.readFileSync(BEZEL_PNG).toString('base64');
-  const maskPng = path.join(os.tmpdir(), 'iphone-18-pro-screen-mask.png');
-  execFileSync('sips', ['-s', 'format', 'png', SCREEN_MASK_PDF, '--out', maskPng], { stdio: 'ignore' });
+  // "device": "pixel-10-pro" → the Pixel 10 Pro (Moonstone) from the BRIX Templates
+  // Community Figma mockups, exported at 1.4562× so its 1280×2857 screen opening at 63,64
+  // takes the emulator's 1280×2856 capture 1:1 (assets/pixel-10-pro-moonstone.png, screen
+  // cut out with the camera hole kept; assets/pixel-10-pro-screen-mask.png, corner r 170).
+  // Otherwise Apple's iPhone 18 Pro (geometry in points, captures 1206×2622).
+  const pixel = spec.device === 'pixel-10-pro';
+  const D = pixel
+    ? { BW: 1414, BH: 2983, SX: 63, SY: 64, SW: 1280, SH: 2857, SPX: 1280, SPY: 2856 }
+    : { BW, BH, SX, SY, SW, SH, SPX: 1206, SPY: 2622 };
+  const bezel = 'data:image/png;base64,' + fs.readFileSync(pixel ? path.join(HERE, 'assets', 'pixel-10-pro-moonstone.png') : BEZEL_PNG).toString('base64');
+  let maskPng = path.join(HERE, 'assets', 'pixel-10-pro-screen-mask.png');
+  if (!pixel) {
+    maskPng = path.join(os.tmpdir(), 'iphone-18-pro-screen-mask.png');
+    execFileSync('sips', ['-s', 'format', 'png', SCREEN_MASK_PDF, '--out', maskPng], { stdio: 'ignore' });
+  }
   const screenMask = 'data:image/png;base64,' + fs.readFileSync(maskPng).toString('base64');
+  {
+  const { BW, BH, SX, SY, SW, SH } = D;
   // Sized for the docs column (~550–650 px wide, so ~0.45× of this canvas): the stroke shows
   // at ~2 px and the badge at ~18 px there; click-to-zoom shows the full-resolution render.
   const PW = 236, k = PW / BW, PH = Math.round(BH * k);
   const GAP = 26, M = 22, n = spec.phones.length;
   const W = n * PW + (n - 1) * GAP + 2 * M, H = PH + 2 * M;
-  const SPX = 1206, SPY = 2622, s = (SW * k) / SPX;          // capture px → CSS px
+  const { SPX, SPY } = D, s = (SW * k) / SPX;          // capture px → CSS px
   const STROKE = 4.5, BADGE = 32;                            // CSS px
   const sw = STROKE / s, half = sw / 2;                      // in capture px
   const DIRS = { t: [0, -1], b: [0, 1], l: [-1, 0], r: [1, 0], tl: [-1, -1], tr: [1, -1], bl: [-1, 1], br: [1, 1] };
@@ -153,6 +167,7 @@ if (mode === 'hero') {
     const dest = path.join(REPO, 'site/public/images', mod, `${name}.png`);
     fs.copyFileSync(out, dest);
     console.log('  → ' + path.relative(REPO, dest));
+  }
   }
 } else {
   console.error('usage: compose-sim-phones.mjs hero <module> <out> <rawTop> <rawBottom> [--publish] | steps <module> <out> <spec.json> [--publish]');

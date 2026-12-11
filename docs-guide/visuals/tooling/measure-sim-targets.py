@@ -1,4 +1,4 @@
-# Measure tap targets in iOS Simulator captures (1206×2622) from their pixels, so the rings
+# Measure tap targets in simulator/emulator captures (any size: iPhone 1206×2622, Pixel 1280×2856) from their pixels, so the rings
 # drawn by `compose-sim-phones.mjs steps` sit exactly on the real controls.
 #   python3 -I measure-sim-targets.py raw/<module>/<raw>.png <kind> x0 y0 x1 y1
 # kinds: dark   — bbox of dark ink (glyphs, text) in the box
@@ -8,7 +8,7 @@
 import subprocess, sys, json
 path, kind, *box = sys.argv[1:]
 x0, y0, x1, y1 = map(int, box)
-W, H = 1206, 2622
+W, H = map(int, subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'stream=width,height', '-of', 'csv=p=0', path], capture_output=True, text=True, check=True).stdout.strip().split(','))
 raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', path, '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], capture_output=True, check=True).stdout
 px = lambda x, y: raw[(y * W + x) * 3:(y * W + x) * 3 + 3]
 lum = lambda p: 0.299 * p[0] + 0.587 * p[1] + 0.114 * p[2]
