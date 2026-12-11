@@ -24,7 +24,7 @@
 {% if has_team_services %}- Who can connect which service is determined by the list of available integrations below. For most devices and applications the athlete makes the connection; for team-level integrations it is the coach or the administrator who does it.
 {% else %}- Only the athlete can connect the device. Neither the coach nor the administrator can do it.
 {% endif %}
-#### Available integrations on this instance
+#### Available integrations in this workspace
 {% if athlete_services %}- **Athletes can connect**: {{ athlete_services | map(attribute="label") | join(", ") }}.
 {% endif %}{% if coach_services %}- **Coaches can connect**: {{ coach_services | map(attribute="label") | join(", ") }}.
 {% endif %}{% if admin_services %}- **Administrators can connect**: {{ admin_services | map(attribute="label") | join(", ") }}.
@@ -74,7 +74,7 @@ From the moment of disconnection, new data will no longer be synchronized to Yar
 #### Polar specifics
 - Yarmill retrieves both activities (training sessions) and health data from Polar.
 - Health data means information about sleep, resting heart rate, HRV, and Nightly Recharge (Polar's own overnight recovery score). It is synchronized from Polar devices that can measure it - that is, Polar watches with sleep measurement and the Polar Loop band.
-- Polar health data behaves the same as health data from other services (Garmin, WHOOP, Oura Ring): it is shown in {{translations.reality}} on the given day and is used in {{translations.recoveryAnalysis}} (if available on this instance - see the overview of analytical outputs below).
+- Polar health data behaves the same as health data from other services (Garmin, WHOOP, Oura Ring): it is shown in {{translations.reality}} on the given day and is used in {{translations.recoveryAnalysis}} (if available in this workspace - see the overview of analytical outputs below).
 - Health data is synchronized automatically as soon as the athlete has their Polar account connected. Athletes who already have Polar connected do not need to do anything or connect anything again.
 - Polar can also send information about configured heart rate zones for each activity.
 - Enabling/disabling the use of heart rate zones directly from Polar is shown in the web application under the {{translations.appsAndDevices}} section when Polar integration is connected.
@@ -104,7 +104,7 @@ From the moment of disconnection, new data will no longer be synchronized to Yar
 - Retrieving historical data is possible for Garmin, Oura Ring, and WHOOP. We handle it individually. Write to us at <support@yarmill.com>.
 
 ### Coach and Admin
-- They can see the synchronized data of their athletes in their training diary ({{translations.reality}}) (depending on the instance settings). This applies to both activity and sleep data.
+- They can see the synchronized data of their athletes in their training diary ({{translations.reality}}) (depending on the workspace settings). This applies to both activity and sleep data.
 - They can also see the data in the relevant analyses that use it, if they have access to them (e.g. {{translations.trendAnalysis}} or {{translations.recoveryAnalysis}}, if available - see the overview of analytical outputs below).
 
 ### Troubleshooting / Problems
@@ -145,18 +145,16 @@ From the moment of disconnection, new data will no longer be synchronized to Yar
 
 ---
 
-## 2) Access, sign-in, and team URL
+## 2) Access, sign-in, and workspace URL
 
 ### Common principles
-- Yarmill works on the principle of separate instances for each team.
-- An instance means a separate version, a separate workspace, configured specifically for the given sport and according to the requirements and methodology of the specific team.
-- Each Yarmill instance has its own URL (for example csb.yarmill.com, sigma.yarmill.com, etc.).
-- Team here means a sports association, federation, departmental sports organization, or club (typically in the case of football and team sports).
-- Coaches, athletes, physiotherapists, and other users always sign in to their Yarmill instance, or the instance of their team (association, club).
-- Team URL means the specific URL address where the Yarmill instance of the given team is hosted.
-- Users need to know their team URL in order to sign in to their Yarmill.
-- Each user of the given instance must be invited by an administrator. Yarmill works as a closed application – team administrators determine whom they invite into the application. It is not possible to register on your own.
-- In this regard, Yarmill does not work like publicly available applications that you just download, install, register for, and use. Nor like public web applications where anyone can create an account and use them. That is not possible due to the very specific setup for each team.
+- Every organization - a sports association, federation, departmental sports organization, academy, or club - has its own Yarmill workspace.
+- A workspace is the organization's own Yarmill, configured specifically for its sport and according to its requirements and training methodology.
+- Each workspace has its own web address - the workspace URL (for example csb.yarmill.com, sigma.yarmill.com, etc.).
+- Coaches, athletes, physiotherapists, and other users always sign in to their organization's workspace.
+- Users need to know their workspace URL in order to sign in to their Yarmill.
+- Each user of a workspace must be invited by an administrator. Yarmill works as a closed application – workspace administrators decide whom they invite into it. It is not possible to register on your own.
+- In this regard, Yarmill does not work like publicly available applications that you just download, install, register for, and use. Nor like public web applications where anyone can create an account and use them. That is not possible due to the very specific setup of each workspace.
 
 {% if available_languages %}
 ### Localization (language versions)
@@ -165,37 +163,37 @@ From the moment of disconnection, new data will no longer be synchronized to Yar
 - The mobile application automatically uses the phone language if it is on the list of available languages.
 {% endif %}
 
-### Team URL
-- The team URL is the web address where the Yarmill instance for the given team runs.
-- Each user receives information about their team URL in the registration confirmation email.
-- The team URL typically consists of the name or abbreviation of the given club/association followed by the Yarmill domain (yarmill.com), generally https://team-name.yarmill.com.
-- URL of your team is: {{instance_url}}
+### Workspace URL
+- The workspace URL is the web address where the organization's Yarmill workspace runs.
+- Each user receives information about their workspace URL in the registration confirmation email.
+- The workspace URL typically consists of the name or abbreviation of the given club/association followed by the Yarmill domain (yarmill.com), generally https://afc-richmond.yarmill.com.
+- Your workspace URL is: {{instance_url}}
 
 ### Registration
 - Yarmill works as a closed application. Every user must be invited. It is not possible to register on your own without an invitation.
-- The invitation to Yarmill (the given Yarmill instance) for coaches, athletes, and other users is sent by the instance administrator.
+- The invitation to Yarmill (the given workspace) for coaches, athletes, and other users is sent by the workspace administrator.
 - Registration takes place through an invitation that the user receives by email.
-- In the invitation, the user clicks the registration button (joining the given team), which takes them to the web registration form.
+- In the invitation, the user clicks the registration button (joining the workspace), which takes them to the web registration form.
 - As part of registration, each user approves the license terms (the so-called EULA), fills in basic information, sets their avatar, and creates a password for access to Yarmill.
-- After completing registration, the user receives a confirmation email, which also includes the team URL.
+- After completing registration, the user receives a confirmation email, which also includes the workspace URL.
 - The registration invitation has a limited validity period. If the user misses it, registration will not be allowed and they must contact the admin to renew the invitation.
 
 ### Sign-in
 - Sign-in works only for registered users (that is, those who were invited and completed the registration process).
-- To sign in to Yarmill, it is necessary to know the URL of the team the user wants to sign in to.
+- To sign in to Yarmill, it is necessary to know the URL of the workspace the user wants to sign in to.
 - The sign-in credentials are the email address (the one to which the user received the invitation and registration confirmation) and the password they set during registration.
 
 #### Procedure for signing in to the Yarmill web application
-1. In a web browser, enter the full team URL (into the address bar). The second option is to open the Yarmill website at https://yarmill.com, click Sign in, and then complete the pre-filled team URL (the ending ".yarmill.com" part is pre-filled).
-2. The sign-in screen of the given instance (the given team) will open.
+1. In a web browser, enter the full workspace URL (into the address bar). The second option is to open the Yarmill website at https://yarmill.com, click Sign in, and then complete the pre-filled workspace URL (the ending ".yarmill.com" part is pre-filled).
+2. The sign-in screen of the given workspace will open.
 3. Enter your email and password (the sign-in credentials you know from registration) and confirm.
 - It is not necessary to sign out of the application. Until signing out, Yarmill remains signed in on the given computer, so it is not necessary to re-enter sign-in credentials when closing and reopening it.
 
 #### Procedure for signing in to the Yarmill mobile application
 - The mobile application works only for athletes. Coaches, admins, and other users use only the web version of Yarmill.
 1. Open the mobile application on an iOS or Android device.
-2. In the first step, enter the team URL. (The initial "https://" part and the ending ".yarmill.com" part, which is already fixed and pre-filled, are not entered. The athlete enters only the part with the team abbreviation/name.)
-3. A sign-in screen with the name of your team will appear (based on the entered team URL).
+2. In the first step, enter the workspace URL. (The initial "https://" part and the ending ".yarmill.com" part, which is already fixed and pre-filled, are not entered. The athlete enters only the part with the club or association abbreviation/name.)
+3. A sign-in screen with the name of your workspace will appear (based on the entered workspace URL).
 4. Enter your email and password (the sign-in credentials you know from registration) and confirm.
 
 ### Using Yarmill on mobile
@@ -223,10 +221,10 @@ From the moment of disconnection, new data will no longer be synchronized to Yar
 - The sign-in email is the one to which the invitation to register for Yarmill was sent.
 - If you do not know the email, you must ask the admin or your coach to check in Yarmill and tell you what it is.
 
-#### I don't know the team URL
-- You can find the team URL in the Yarmill registration confirmation email.
-- It typically consists of the name or abbreviation of the given club/association followed by the Yarmill domain (yarmill.com), generally https://team-name.yarmill.com.
-- If you cannot find the team URL, write to us at <support@yarmill.com> and describe which association or club you belong to (what sport you do).
+#### I don't know the workspace URL
+- You can find the workspace URL in the Yarmill registration confirmation email.
+- It typically consists of the name or abbreviation of the given club/association followed by the Yarmill domain (yarmill.com), generally https://afc-richmond.yarmill.com.
+- If you cannot find the workspace URL, write to us at <support@yarmill.com> and describe which association or club you belong to (what sport you do).
 
 #### Another problem / I don't know what to do
 - Write to us at <support@yarmill.com>. We try to respond within a few minutes.
@@ -249,17 +247,17 @@ From the moment of disconnection, new data will no longer be synchronized to Yar
   - a verbal description of the training content - sometimes called the left side - and
   - numerical recording - the so-called right side, which contains a set of general (OTU) and specific (STU) training indicators that quantify the training by time, count, kilometers, etc.
   - training reality may also contain items for the athlete’s subjective rating, etc.
-- The structure of the text part (left side) and the set of indicators (right side) are configured specifically for the given Yarmill instance.
+- The structure of the text part (left side) and the set of indicators (right side) are configured specifically for the given workspace.
 - Copying can have different meanings:
   - Coach and admin can copy the plan from a group to individual athletes (distribution/publication of the plan), but also to other groups, to another week, etc.
-  - When an athlete speaks about copying the plan, they typically mean importing the plan into reality - this option must be enabled by the administrator and depends on the specific instance. The number of days for which this functionality can be used retroactively is also configured for the given instance (for example, 3 days means the athlete can use the option to copy the plan into reality only for today and three days back. Older days can no longer be imported from the plan.
+  - When an athlete speaks about copying the plan, they typically mean importing the plan into reality - this option must be enabled by the administrator and depends on the specific workspace. The number of days for which this functionality can be used retroactively is also configured for the given workspace (for example, 3 days means the athlete can use the option to copy the plan into reality only for today and three days back. Older days can no longer be imported from the plan.
   
 {% if copy_plan_to_reality %}
 - To make diary entry easier/faster, the athlete can use the {{translations.importPlan}} option, which copies the data for the given day from the plan into the diary (reality). Typical use is when the athlete completed the training according to the plan or with only a slight change compared to the plan. Once the plan is imported, the athlete can edit the imported entry so that it matches how the training actually took place.{% if copy_plan_days_valid %} This can be done from today for {{ copy_plan_days_valid }} days back.{% endif %}
 {% endif %}
 
 ### Athlete's notes for the coach in the plan (Daily goal)
-- The athlete cannot write into the plan. One way to pass information to the coach is the Daily goal field (on instances whose left side has this field).
+- The athlete cannot write into the plan. One way to pass information to the coach is the Daily goal field (in workspaces whose left side has this field).
 - What the athlete writes into Daily goal in {{translations.reality}} is shown to the coach in that athlete's {{translations.plan}} on the same day, in the Daily goal field - as grey placeholder text.
 - It behaves exactly like placeholder text: as soon as the coach starts writing into the Daily goal field in the plan, the athlete's text disappears there. It is not copied into the plan; it stays only in the athlete's reality.
 - This way the athlete can let the coach know about their needs or fixed commitments (school, work, family events, ...), and the coach sees them right when planning.
@@ -291,7 +289,7 @@ From the moment of disconnection, new data will no longer be synchronized to Yar
 - The structure of the plan and training reality is almost identical and, in the weekly view, is divided into:
   - the so-called left side = verbal description of the training content,
   - the so-called right side = numerical recording of training in the table of training indicators (most often, time in a given activity/intensity, meters, kilometers, tons, numbers of repetitions, etc. are entered for individual items).
-- The specific structure of the left side (text fields) and the right side (set of indicators) is determined by the settings of the Yarmill instance and is specifically configured for the given association/team according to its requirements and the specifics of the sport.
+- The specific structure of the left side (text fields) and the right side (set of indicators) is determined by the settings of the workspace and is specifically configured for the given association or club according to its requirements and the specifics of the sport.
 - The left side typically contains fields such as "theme of the day," "morning," "afternoon," "notes," etc. for text descriptions of training sessions, verbal evaluations, subjective ratings, notes from the coach / athlete / physiotherapist, etc. The left side also displays activity and sleep records from watches / sports testers and other connected devices. Attachments for the given day (attached files) are also shown here.
 - The right side is typically composed of general training indicators (OTU) and specific training indicators (STU). Rows are indicators, columns are individual days of the week.
 - The correct way to record specific training in the text and numerical parts (left and right sides) is determined by the given team (association, club). Therefore, questions about how to record things are best directed to coaches and administrators.
@@ -310,7 +308,7 @@ From the moment of disconnection, new data will no longer be synchronized to Yar
 {% if workout_import_enabled %}
 ### Pre-filling the right side with data from a sports watch
 - Every activity that was automatically synchronized from a connected device has a small watch icon in its top right corner (on the left side of the diary in {{translations.reality}}).
-- After clicking the icon, Yarmill reads the data of the given activity and prepares the filling of the right side (the table of training indicators) with the relevant values - according to the indicators configured on the given instance (typically the number of sessions, total training time, time in the given activity, and time in individual intensity zones).
+- After clicking the icon, Yarmill reads the data of the given activity and prepares the filling of the right side (the table of training indicators) with the relevant values - according to the indicators configured in the given workspace (typically the number of sessions, total training time, time in the given activity, and time in individual intensity zones).
 - Before anything is written, Yarmill shows what will be filled in. If any of the target items already contain a value, it also shows these conflicts, so it is clear what would change.
 - The data is written into the right side only after the user confirms it. The pre-filled values can then be edited in the usual way.
 - Both athletes and coaches (admins) can use pre-filling, according to the write permissions they normally have for the diary.
@@ -339,14 +337,14 @@ From the moment of disconnection, new data will no longer be synchronized to Yar
 - The table on the right side is in the application under {{translations.today}} / tab {{translations.activities}}. Compared to the web application, there is only a column for the current day and, in addition, a column for the current day with values from the plan.
 
 #### Rest / illness / health limitation
-- If the team has indicators for illness, health limitation, rest, etc. in the list of indicators on the right side, then use them. This is important for the correct functioning of other parts of Yarmill and for correct data in overviews and statistics.
+- If your workspace has indicators for illness, health limitation, rest, etc. in the list of indicators on the right side, then use them. This is important for the correct functioning of other parts of Yarmill and for correct data in overviews and statistics.
 
 ### Coach
 - Training reality should ideally be entered by the athlete themselves.
 - The coach (with write access) can also enter data into reality (the diary). They can therefore keep the diary entirely for some athletes or use this option only to add certain training details or write feedback on an entry made by the athlete.
 
 ### Admin
-- Admin can decide which parameters are tracked (according to the instance configuration) and who has permission to write and who can only read.
+- Admin can decide which parameters are tracked (according to the workspace configuration) and who has permission to write and who can only read.
 
 ### Troubleshooting
 #### Where should I record ...? Which field does ... belong to?
@@ -368,7 +366,7 @@ From the moment of disconnection, new data will no longer be synchronized to Yar
 ## 5) Abbreviations, metrics, and meanings (HRV, RPE, TRIM, zones…)
 
 ### Common principles
-- The meaning of abbreviations is typically specific to the given sport and often also to the given team (instance).
+- The meaning of abbreviations is typically specific to the given sport and often also to the given workspace.
 - Some abbreviations and metrics may be general - they have the same meaning across different sports - for example HRV, RPE, ACWR, etc. These are often terms from the general theory of sports training management, non-specific metrics, etc.
 
 ### Troubleshooting
@@ -382,7 +380,7 @@ From the moment of disconnection, new data will no longer be synchronized to Yar
 ## 6) Export, printing, and sharing
 
 ### Common principles
-- Full export of diary or plan data is possible only upon request, which must be approved by the instance administrator. Write to us at support@yarmill.com.
+- Full export of diary or plan data is possible only upon request, which must be approved by the workspace administrator. Write to us at support@yarmill.com.
 - All analytical outputs (reports) can be downloaded as PDF files. There is a button for this in the top right corner of the report.
 - The training plan can be exported to PDF for a selected week. The left and right sides are exported separately. There is a button for this in the top right corner. When exporting the left side, it is possible to set the final appearance through several options - which parameters will be included in the export, how they will be arranged (horizontally side by side or vertically below each other), whether parameter labels will be shown or not, font size.
 - In both the diary and the plan, files can be attached to each day. Their overview for the given athlete is in the web application in the {{translations.files}} section. The athlete themself and all of their coaches have access to the athlete’s files.
@@ -414,7 +412,7 @@ From the moment of disconnection, new data will no longer be synchronized to Yar
 - **Write** permission generally means that the coach/admin can enter and change data across Yarmill modules for the given group and all its athletes (enter the plan, test results, competition results, record injuries, etc.).
 - **Read** permission generally means that the coach/admin can see the data of the group and its athletes, but cannot change or edit it anywhere across Yarmill. This permission is often used so that the given coach has an overview of selected groups and athletes, but cannot enter anything for them.
 - Basic write and read permissions can be changed by the admin.
-- In addition to this basic setting, Yarmill has a complex permission settings system that allows permissions to be specified at the level of roles, groups, and individual users for individual system modules and even individual functionalities within modules. This setting cannot be changed directly from the Yarmill interface; it is part of the instance implementation, and changes are handled by a request from the admin to the Yarmill team.
+- In addition to this basic setting, Yarmill has a complex permission settings system that allows permissions to be specified at the level of roles, groups, and individual users for individual system modules and even individual functionalities within modules. This setting cannot be changed directly from the Yarmill interface; it is part of the workspace setup, and changes are handled by a request from the admin to the Yarmill team.
 
 ### Principle of groups
 - Groups are used in Yarmill for the logical grouping of athletes and coaches/admins.
@@ -426,7 +424,7 @@ From the moment of disconnection, new data will no longer be synchronized to Yar
 ### Athlete
 - The athlete’s data can be accessed by their coaches (that is, those who are assigned with them in some group).
 - The athlete cannot see in Yarmill which groups they are assigned to, nor who else is in those groups with them.
-- If the athlete wants to know who has access to their data, they must request this information from the administrator. The administrator knows the coach assignments and also the specifics of the permission settings of the given Yarmill instance.
+- If the athlete wants to know who has access to their data, they must request this information from the administrator. The administrator knows the coach assignments and also the specifics of the permission settings of the given workspace.
 - If the athlete has any doubts, they can also contact support@yarmill.com.
 
 ### Coach
@@ -449,9 +447,9 @@ From the moment of disconnection, new data will no longer be synchronized to Yar
 
 ### Common principles for the web application
 - Top bar = top menu, main navigation hub, main modules (Reality, Plan, Analytics, ...).
-- The modules in the top menu depend on the specific settings of the instance.
+- The modules in the top menu depend on the specific settings of the workspace.
 - When there is not enough space, the top menu options are hidden under the More item.
-- The user menu (avatar in the top right) is used to change the language, sign out, change the password, switch to another team (another Yarmill instance), and may also contain links to help and tips and tricks.
+- The user menu (avatar in the top right) is used to change the language, sign out, change the password, switch to another workspace, and may also contain links to help.
 - Coach and admin have a selection of groups and athletes on the left side of the screen.
 - We are working on a new look for the whole platform => currently, the application UI may change depending on the selected module (some new Yarmill modules are already in the new design - for example Goals, Medical module), while others will be redesigned gradually over the following weeks.
 
@@ -488,13 +486,13 @@ It is usually found in the navigation under the More tab.
 ### Troubleshooting
 #### I can't see something in the top bar
 - Check whether the module/functionality is hidden under the More option, where modules are placed when there is not enough space in the top bar.
-- If the required module is not there either, it is likely that you do not have permission for it or it is not enabled (configured) for your instance at all - ask the admin.
+- If the required module is not there either, it is likely that you do not have permission for it or it is not set up for your workspace at all - ask the admin.
 
 #### Yarmill opens on a week in the past (on an old week)
-- The most common cause is a bookmark that has the full address saved, including the week - for example https://team-name.yarmill.com/plan/week?group=1&week=2026-08-11. Such a bookmark always opens exactly that week, not the current one.
+- The most common cause is a bookmark that has the full address saved, including the week - for example https://afc-richmond.yarmill.com/plan/week?group=1&week=2026-08-11. Such a bookmark always opens exactly that week, not the current one.
 - Yarmill writes the currently viewed week (and group) into the address, so a bookmark created this way keeps opening an ever older week in the past as time passes.
 - Check: click into the browser address bar and look at whether there is anything after .yarmill.com. If yes, this is the case.
-- Solution: edit the bookmark so that it contains only the team URL ({{instance_url}}), that is, delete everything after .yarmill.com. Alternatively delete the bookmark and create it again from a freshly typed team URL. Yarmill opened through the team URL alone always shows the current week.
+- Solution: edit the bookmark so that it contains only the workspace URL ({{instance_url}}), that is, delete everything after .yarmill.com. Alternatively delete the bookmark and create it again from a freshly typed workspace URL. Yarmill opened through the workspace URL alone always shows the current week.
 - Immediate workaround: switch to the current week in the week/date selector in the application.
 
 ---
@@ -502,9 +500,9 @@ It is usually found in the navigation under the More tab.
 ## 9) Analytics, charts
 
 ### Common principles
-- Analytics is highly individual and specifically implemented for each instance (association/team) based on the requirements and needs of coaches, the medical team, methodologists, analysts, management, etc.
+- Analytics is highly individual and specifically implemented for each workspace based on the requirements and needs of coaches, the medical team, methodologists, analysts, management, etc.
 - Access to individual analyses and their specific content may differ for individual users due to permission settings.
-- Despite the specific setup, most Yarmill instances have a basic set of analyses:
+- Despite the specific setup, most Yarmill workspaces have a basic set of analyses:
   - Weekly group overview - an operational overview for the coach, where they can see an overview of diary completion for the selected group and week.
   - Training data analysis - trend analysis of basic indicators over time (for a selected athlete and selected season).
   - Load and readiness - analysis of training load (ACWR) and recovery indicators (sleep time, HRV, resting heart rate).
@@ -538,7 +536,7 @@ It is usually found in the navigation under the More tab.
 - Explain (interpret) charts.
 - Help with using Yarmill (navigation, procedures, where to find what).
 {% if user_role != "athlete" %}
-- Tell you which athletes and user groups you have access to, and who is in them — based on your Settings (as a coach, the groups you are assigned to; as an admin, all groups and all users in the instance).
+- Tell you which athletes and user groups you have access to, and who is in them — based on your Settings (as a coach, the groups you are assigned to; as an admin, all groups and all users in the workspace).
 - Bring additional athletes or whole groups you have access to into the conversation whenever you ask (for example to compare two groups, or an athlete against another group). You don't need to reopen Yollanda from a particular athlete's or group's screen — just ask.
 {% endif %}
 - Yollanda currently has access to data from:
@@ -564,7 +562,7 @@ It is usually found in the navigation under the More tab.
 ---
 
 ## 11) Help and contact for the admin
-- The contact for your team/instance admin is {{admin_name}} ({{admin_email}}).
+- The contact for your workspace admin is {{admin_name}} ({{admin_email}}).
 - If you are unsure about something, something is missing in Yarmill, you have an idea for improvement, or any feedback, write to us at <support@yarmill.com>. We try to respond as quickly as possible.
 
 
@@ -586,7 +584,7 @@ The diary may also include any other information adding context to the given day
 {% if modules.get("evidence") %}
 ## {{ modules["evidence"] }}
 Athlete record - a module for keeping information about athletes, a kind of digital athlete card.
-It is used for systematic recording of key information about athletes. Each team/instance has the athlete record configured specifically according to its requirements. It often contains personal data, contact information, equipment details (sizes, brands, ...), body measurements, information about the club and personal coach, numbers and validity of identity documents. Files can also be stored in the athlete record (for example scans of documents, anti-doping certificate, etc.).
+It is used for systematic recording of key information about athletes. Each workspace has the athlete record configured specifically according to its requirements. It often contains personal data, contact information, equipment details (sizes, brands, ...), body measurements, information about the club and personal coach, numbers and validity of identity documents. Files can also be stored in the athlete record (for example scans of documents, anti-doping certificate, etc.).
 {% endif %}
 
 {% if modules.get("planner") %}
@@ -599,7 +597,7 @@ Events from the schedule are reflected in the planning module into the themes of
 {% if modules.get("attendance") %}
 ## {{ modules["attendance"] }}
 Module for attendance recording, that is, athletes’ participation in training sessions.
-In the module, coaches record the participation of individual athletes in training sessions. Depending on the instance settings, attendance may be recorded for the whole day or for specific training sessions.
+In the module, coaches record the participation of individual athletes in training sessions. Depending on the workspace settings, attendance may be recorded for the whole day or for specific training sessions.
 The coach records whether the athlete had rest, was present at training, was excused from training, or has an unexcused absence.
 The module is commonly used more for younger age categories. 
 
@@ -609,13 +607,13 @@ The coach can also use completed attendance to fill in the training diary in bul
 {% if modules.get("analytics") %}
 ## {{ modules["analytics"] }}
 Analytics module - charts, visualizations, analyses, overviews, and statistics based on data.
-The {{ modules["analytics"] }} section contains all graphical outputs based on data stored in Yarmill. Most reports and analyses are specific to the given Yarmill instance; they are created in cooperation with the team’s coaches/methodologists/analysts and correspond to their specific needs, requirements, and concrete tasks they address.
+The {{ modules["analytics"] }} section contains all graphical outputs based on data stored in Yarmill. Most reports and analyses are specific to the given workspace; they are created in cooperation with the team’s coaches/methodologists/analysts and correspond to their specific needs, requirements, and concrete tasks they address.
 Common analytical outputs include, for example, trend analyses of training indicators, training load reports (ACWR), recovery indicator reports, an operational dashboard of diary completion, daily team readiness, or analyses of motor, conditioning, and specific tests. Analyses of race/game data and views of the athlete’s development over time, including comparison with others, are also common.
 {% endif %}
 
 {% if modules.get("season-evaluation") %}
 ## {{ modules["season-evaluation"] }}
-A summary overview of training indicators by months/mesocycles (according to the instance settings), often used for numerical season evaluation.
+A summary overview of training indicators by months/mesocycles (according to the workspace settings), often used for numerical season evaluation.
 It has two views. The first view - {{translations.season}} - is a table of summed training indicators by months/mesocycles for the selected season, where I can compare all three versions of the given athlete’s data side by side - annual plan, plan, and completed reality. The user can download this table as Excel (xlsx) or PDF - typically as supporting material for annual evaluation, review meetings, etc.
 The second view - {{translations.trend}} - contains seasonal totals of reality data (again across all training indicators) for all available seasons. This view cannot be exported.
 {% endif %}
@@ -652,9 +650,9 @@ After entering one of the end states of the given goal (completed / not complete
 The module centralizes information about the athlete’s health status.
 It allows recording the details and progression of every injury and illness - date of onset and expected return to training, treatment status, training limitation (none, partial, full), circumstances of the injury such as location, activity, mechanism, or severity, standardized diagnosis (the Orchard Sports Injury and Illness Classification System - OSIICS - is used), responsible treating person, notes, or any attachments - clinical reports (including referral/request letters), diagnostic images (X-ray, CT, MRI), laboratory results, treatment and rehabilitation plans. 
 When displaying the whole group, the coach is shown an overview (dashboard) of all athletes in the group with their current status (green = full training, orange = limited training, red = no training), a list of currently ongoing health problems, and the expected date of return to full training.
-The athlete’s health status from the medical module is also reflected in the daily readiness report (if this is configured in the instance).
+The athlete’s health status from the medical module is also reflected in the daily readiness report (if this is configured in the workspace).
 Thanks to the centralized recording of health records, the complete health history is in one place and the whole support team has a clear overview for safe management of return to full load as well as materials for long-term prevention.
-Access to health data is governed by permission settings. As a rule, the athlete’s coaches and medical staff have access to the records, but the specific configuration is always specific to the given instance/team.
+Access to health data is governed by permission settings. As a rule, the athlete’s coaches and medical staff have access to the records, but the specific configuration is always specific to the given workspace.
 {% endif %}
 
 ---
@@ -663,7 +661,7 @@ Access to health data is governed by permission settings. As a rule, the athlete
 {% if specific_guidelines or instance_methodics %}
 # Specific guidelines and methodics
 Additional specific instructions, methodologies, guidelines. 
-They usually contain very specific and concrete requirements / instructions / methodologies for filling in Yarmill in the given instance. This may include specification of the style of training entries, definitions of abbreviations used, examples of correct and incorrect entries, grammar of recording specific activities (for example how to correctly record biathlon shooting).
+They usually contain very specific and concrete requirements / instructions / methodologies for filling in Yarmill in the given workspace. This may include specification of the style of training entries, definitions of abbreviations used, examples of correct and incorrect entries, grammar of recording specific activities (for example how to correctly record biathlon shooting).
 {% if specific_guidelines %}
 ## Specific guidelines
 {{ specific_guidelines }}
