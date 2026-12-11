@@ -245,12 +245,14 @@
 - Reference: old Notion video pwaAndroidEn.mov (re-record in the current UI; real device recording, not a mockup).
 - Lands in: images/phone/install-android.mp4  →  used by en/get-started/yarmill-on-your-phone.mdx
 
-### keyboard-shortcuts — Quick menu (⌘K)   [still]   ☑
-- Shot 2026-12-11: ⌘K over Plan, nothing typed — the default module list. The page frames the
-  menu as the keyboard way to switch modules (a first shot with an athlete name typed was
-  rejected). Re-shoot with ONLY=quick-menu (no writes).
-- Specs: tooling/capture/keyboard-shortcuts.mjs + tooling/figures/keyboard-shortcuts.mjs
-- Lands in: images/keyboard-shortcuts/quick-menu.png  →  used by en/get-started/keyboard-shortcuts.mdx
+### keyboard-shortcuts — Quick menu (⌘K)   [dropped]
+- Shot 2026-12-11, then removed when the page became a cheat sheet (no hero).
+
+### keyboard-shortcuts — Where shortcuts are shown   [still]   ☑ (shot 2026-12-11)
+- State: Season calendar new-event form, Location dropdown open — the L hint in its search
+  field, Cancel Esc / Create event ⌘↵ on the buttons. Canceled, never saved.
+- Spec ready: ONLY=hints node capture.mjs keyboard-shortcuts (needs a Ted Lasso session).
+- Lands in: images/keyboard-shortcuts/hints.png  →  used by en/get-started/keyboard-shortcuts.mdx
 
 ### keyboard-shortcuts — Emoji picker   [dropped]
 - The picker is macOS UI, not Yarmill — the headless capture can't show it, and the text

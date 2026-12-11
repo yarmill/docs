@@ -19,7 +19,7 @@ import { HERE } from '../yarmill.mjs';
 
 const shot = shooter('keyboard-shortcuts');
 const WEEK = '2026-12-10';                   // Mon 07/12 – Sun 13/12; Saturday has a League match
-// ONLY=quick-menu node capture.mjs keyboard-shortcuts  → just that shot (no writes).
+// ONLY=hints node capture.mjs keyboard-shortcuts  → just that shot (no writes).
 const ONLY = process.env.ONLY;
 const want = (name) => !ONLY || ONLY === name;
 const MOD = process.platform === 'darwin' ? 'Meta' : 'Control';
@@ -100,23 +100,25 @@ if (!fs.existsSync(path.join(HERE, 'session.json'))) {
   const { browser, page } = await open();
   page.on('dialog', (d) => d.dismiss());
 
-  // 1. The quick menu as it opens: nothing typed, the default module list
-  //    (Reality, Plan, the Analytics dashboards) — the page sells it as the
-  //    keyboard way to switch modules.
-  if (want('quick-menu')) await step('quick-menu', async () => {
-    await openPlanWeek(page);
-    await page.mouse.click(5, 500);                 // focus the page without hitting a control
-    await page.keyboard.press(`${MOD}+k`);
-    await page.waitForTimeout(1000);
-    await shot(page, 'quick-menu');
-    // The page's example: "rea" should bring up Go to Reality. Logged, not shot.
-    await page.keyboard.type('rea', { delay: 60 });
-    await page.waitForTimeout(1000);
-    const items = await page.evaluate(() => [...document.querySelectorAll('[role="option"], li')]
-      .map((el) => el.innerText.trim()).filter((t) => /^Go to|^Translate|^Übersetzen/.test(t)).slice(0, 8));
-    console.log('  "rea" →', JSON.stringify(items));
-    await page.keyboard.press('Escape');
+  // 1. Where shortcuts are shown: a new Season calendar event (N), the Location
+  //    dropdown opened with L — its search field shows the L hint, and the form's
+  //    buttons show Cancel Esc / Create event ⌘↵. The form is canceled, never saved.
+  if (want('hints')) await step('hints', async () => {
+    await page.goto(`${BASE}/planner/calendar?group=${GROUP}&week=${WEEK}`, { waitUntil: 'domcontentloaded', timeout: 60000 });
+    await page.waitForTimeout(5000);
+    await dismissAnnouncements(page);
+    if (/\/login/i.test(page.url())) throw new Error('session expired — see check-session.mjs');
+    await page.locator('[data-cy="planner-new-event"]').click();
+    await page.waitForTimeout(1800);
+    await page.locator('[data-cy="planner-add-location"]').click();
+    await page.waitForTimeout(1200);
+    await page.mouse.move(5, 500);
+    await shot(page, 'hints');
+    await page.keyboard.press('Escape');                 // close the dropdown
     await page.waitForTimeout(600);
+    const cancel = page.getByRole('button', { name: /^Cancel/ }).first();
+    if (await cancel.count()) await cancel.click();      // cancel the form
+    await page.waitForTimeout(1000);
   });
 
   // 2. Wednesday selected with ⌘-click on its header. Scratch data, cleared after.
