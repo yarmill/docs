@@ -167,7 +167,7 @@ Od momentu odpojení se nebudou nová data do Yarmilla synchronizovat.
 ### URL workspace
 - URL workspace je webová adresa, na které běží Yarmill workspace dané organizace.
 - Každý uživatel dostane informaci o URL svého workspace v emailu s potvrzením registrace.
-- URL workspace se skládá typicky z názvu nebo zkratky daného klubu/svazu následované doménou Yarmilla (yarmill.com), tedy obecně https://workspace-name.yarmill.com.
+- URL workspace se skládá typicky z názvu nebo zkratky daného klubu/svazu následované doménou Yarmilla (yarmill.com), tedy obecně https://afc-richmond.yarmill.com.
 - URL tvého workspace je: {{instance_url}}
 
 ### Registrace
@@ -224,7 +224,7 @@ Od momentu odpojení se nebudou nová data do Yarmilla synchronizovat.
 
 #### Nevím URL workspace
 - URL workspace najdeš v emailu s potvrzením registrace do Yarmilla.
-- Typicky se skládá z názvu nebo zkratky daného klubu/svazu následované doménou Yarmilla (yarmill.com), tedy obecně https://workspace-name.yarmill.com.
+- Typicky se skládá z názvu nebo zkratky daného klubu/svazu následované doménou Yarmilla (yarmill.com), tedy obecně https://afc-richmond.yarmill.com.
 - Pokud URL workspace nenajdeš, napiš nám na <support@yarmill.com> a popiš, do jakého svazu nebo klubu patříš (jaký sport děláš).
 
 #### Jiný problém / Nevím si rady
@@ -490,7 +490,7 @@ V navigaci se běžně nachází pod záložkou Ostatní.
 - Pokud není požadovaný modul ani tam, je pravděpodobné, že na něj nemáš práva nebo není vůbec pro tvůj workspace nastavený - optej se admina.
 
 #### Yarmill se otevírá na týdnu v minulosti (na starém týdnu)
-- Nejčastější příčinou je záložka, která má uloženou celou adresu včetně týdne - například https://workspace-name.yarmill.com/plan/week?group=1&week=2026-08-11. Taková záložka vždy otevře právě tento týden, ne ten aktuální.
+- Nejčastější příčinou je záložka, která má uloženou celou adresu včetně týdne - například https://afc-richmond.yarmill.com/plan/week?group=1&week=2026-08-11. Taková záložka vždy otevře právě tento týden, ne ten aktuální.
 - Yarmill si do adresy zapisuje aktuálně zobrazený týden (a skupinu), takže takto vytvořená záložka s postupem času otevírá stále starší týden v minulosti.
 - Kontrola: klikni do adresního řádku prohlížeče a podívej se, jestli je za .yarmill.com ještě něco dalšího. Pokud ano, jde o tento případ.
 - Řešení: uprav záložku tak, aby obsahovala jen URL workspace ({{instance_url}}), tedy smaž vše za .yarmill.com. Nebo záložku smaž a vytvoř ji znovu z čistě napsané URL workspace. Yarmill otevřený jen přes URL workspace vždy zobrazí aktuální týden.
