@@ -231,6 +231,15 @@
 > Web-app shots: AFC Richmond, coach Ted Lasso, via `yarmill-figures`. Phone recordings need a
 > real device (iOS Safari / Android Chrome); motion follows the `yarmill-visuals` brief.
 
+### yarmill-on-your-phone — iPhone steps   [composition]   ☑ (shot 2026-12-11)
+- State: five iOS Simulator frames from the install recording in one row — ☰ menu button, Share,
+  View More, Add to Home Screen (sheet at rest, 37.2 s — later frames show the row pressed), Add —
+  each control ringed in brand indigo (stroke only, no halo) and numbered 1–5; badges sit clear of
+  every tap target. Rings measured from the pixels with `tooling/measure-sim-targets.py`, spec in
+  `figures/yarmill-on-your-phone/steps-iphone.json` →
+  `node compose-sim-phones.mjs steps yarmill-on-your-phone steps-iphone figures/yarmill-on-your-phone/steps-iphone.json --publish`.
+- Lands in: images/yarmill-on-your-phone/steps-iphone.png  →  before the iPhone steps in en/get-started/yarmill-on-your-phone.mdx
+
 ### yarmill-on-your-phone — Hero   [composition]   ☑ (shot 2026-12-11)
 - State: two iPhones side by side (no overlap) from the home-screen web app on the iOS Simulator
   (Jamie Tartt): Goals (top half) + Yollanda answering "How's my progress on my strength goal?"
@@ -246,7 +255,7 @@
   screen → Safari (blank start page) → type "yarmill" → Season calendar from history → ☰ →
   Share → View More → Add to Home Screen → Add → icon on the home screen (held ~2 s).
   `simctl status_bar override --time 9:41`, `recordVideo`, waits cut (and a 1-frame menu flash
-  during load), Apple's "iPhone 18 Pro - Black - Portrait" bezel from the iOS and iPadOS 27 Figma kit (`tooling/assets/`), composited by `tooling/sim-frame.sh` into a transparent video with its shadow baked in (HEVC+alpha .mov for Safari, VP9+alpha .webm for the rest) — no CSS mask or filter. Safari's launch zoom (5.5–6.4 s) is cut: segments `3.5:5.45 6.5:6.9 9.6:11.0 13.6:15.8 17.9:20.6 20.9:23.0 24.8:27.0 29.8:32.0 36.2:38.4 40.1:43.0 46.3:47.8` of sim3.mp4.
+  during load), Apple's "iPhone 18 Pro - Black - Portrait" bezel from the iOS and iPadOS 27 Figma kit (`tooling/assets/`), composited by `tooling/sim-frame.sh` into a transparent video with its shadow baked in (HEVC+alpha .mov for Safari, VP9+alpha .webm for the rest) — no CSS mask or filter. Tap markers (`sim-frame.sh` 5th arg) at `1.85:281:1443 2.75:340:1465 6.47:390:575 11.2:205:1465 13.33:302:743 15.57:596:1398 17.73:278:1143 20.63:634:180`. Safari's launch zoom (5.5–6.4 s) is cut: segments `3.5:5.45 6.5:6.9 9.6:11.0 13.6:15.8 17.9:20.6 20.9:23.0 24.8:27.0 29.8:32.0 36.2:38.4 40.1:43.0 46.3:47.8` of sim3.mp4.
 - Lands in: images/yarmill-on-your-phone/add-to-home-screen-iphone.{mov,webm} + -poster.png  →  used by en/get-started/yarmill-on-your-phone.mdx
 
 ### yarmill-on-your-phone — Install on Android   [motion: GIF/MP4]   ☑ interim (Notion video, trimmed)

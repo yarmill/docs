@@ -1,5 +1,6 @@
 import { Children, isValidElement, type ReactElement, type ReactNode } from 'react';
 import { ZoomImage } from './ZoomImage';
+import { UiIcon } from './UiIcon';
 
 /**
  * Product-screenshot frame with Linear-style click-to-zoom.
@@ -26,6 +27,17 @@ function findImageProps(node: ReactNode): { src: string; alt: string } | null {
     }
   });
   return found;
+}
+
+/**
+ * Captions are plain strings in MDX (JS expressions in props are stripped), so an inline
+ * <UiIcon> is written as a token: caption="Safari → [[safari-menu]] → Share".
+ */
+function renderCaption(caption: ReactNode): ReactNode {
+  if (typeof caption !== 'string' || !caption.includes('[[')) return caption;
+  return caption.split(/\[\[([a-z0-9-]+)\]\]/).map((part, i) =>
+    i % 2 ? <UiIcon key={i} name={part} /> : part,
+  );
 }
 
 export function Frame({
@@ -56,7 +68,7 @@ export function Frame({
       <div className="ym-frame-media" data-bleed={bleed} data-variant={variant}>
         {image ? <ZoomImage src={image.src} alt={image.alt} /> : children}
       </div>
-      {caption ? <figcaption className="ym-frame-caption">{caption}</figcaption> : null}
+      {caption ? <figcaption className="ym-frame-caption">{renderCaption(caption)}</figcaption> : null}
     </figure>
   );
 }

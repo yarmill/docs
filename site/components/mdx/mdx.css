@@ -1377,3 +1377,9 @@
 .ym-shell #ym-page .prose .ym-frame-media video.ym-phone-framed {
   border-radius: 0;
 }
+
+/* <UiIcon> — inline icon for an unlabeled control, sits on the text like a glyph. */
+#ym-page .ym-ui-icon {
+  display: inline-block;
+  vertical-align: -0.22em;
+}

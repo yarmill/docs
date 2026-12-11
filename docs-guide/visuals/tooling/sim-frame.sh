@@ -11,7 +11,11 @@
 # simulator's own rounded screen shape (the device type's framebuffer mask), or its square
 # corners would poke out past the bezel's rounder outer corners.
 #
-#   bash sim-frame.sh <in.mp4> <out-basename> "a:b c:d …" [hold-seconds]
+#   bash sim-frame.sh <in.mp4> <out-basename> "a:b c:d …" [hold-seconds] ["t:x:y …"]
+#
+# Optional taps: at output second t (on the cut timeline), a tap marker at x,y in the
+# simulator's tap space (721×1568) — an indigo dot with a white edge and a ripple, 0.7 s,
+# peaking at t (so give t ≈ the moment the screen reacts, minus ~0.1 s).
 #
 # Segments are kept (in seconds of <in.mp4>, cutting waits and iOS's app-launch zoom, whose
 # rounded window reads as a weird oval); the last frame is held for hold-seconds (default 2.2).
@@ -21,7 +25,7 @@
 # and falls through to the WebM. Needs macOS (hevc_videotoolbox), Xcode's CoreSimulator
 # profiles, ffmpeg with libvpx-vp9 and prores_ks.
 set -euo pipefail
-IN=$1; OUT=$2; SEGS=$3; HOLD=${4:-2.2}
+IN=$1; OUT=$2; SEGS=$3; HOLD=${4:-2.2}; TAPS=${5:-}
 HERE=$(cd "$(dirname "$0")" && pwd); FRAME="$HERE/assets/iphone-18-pro-black-portrait.png"
 DT="/Library/Developer/CoreSimulator/Profiles/DeviceTypes/iPhone 18 Pro.simdevicetype/Contents/Resources"
 SCREEN=$(ls "$DT"/*.pdf | grep -v sensor_bar | head -1); TMP=$(mktemp -d)
@@ -33,8 +37,20 @@ ffmpeg -v error -y -i "$TMP/screen.png" -i "$FRAME" -filter_complex \
   -frames:v 1 "$TMP/shadow.png"
 n=0; F=""; C=""; for s in $SEGS; do F="$F[in$n]trim=start=${s%:*}:end=${s#*:},setpts=PTS-STARTPTS[s$n];"; C="$C[s$n]"; n=$((n+1)); done
 SPLIT="[0:v]fps=30,split=$n"; for k in $(seq 0 $((n-1))); do SPLIT="$SPLIT[in$k]"; done
+# Tap markers, drawn on the 1206×2622 recording (3×): dot r 54 px, white edge to 61 px,
+# ripple 61→150 px over 0.45 s; whole marker fades in 0.1 s, out over the last 0.2 s.
+TAPF=""; m=0
+D='hypot(X-160,Y-160)'
+ENV='min(1,T/0.1)*min(1,max(0,(0.7-T)/0.2))'
+for tp in $TAPS; do
+  IFS=: read t x y <<< "$tp"
+  px=$(echo "$x*1206/721-160" | bc -l | cut -d. -f1); py=$(echo "$y*1206/721-160" | bc -l | cut -d. -f1)
+  st=$(echo "$t-0.35" | bc -l)
+  TAPF="$TAPF;color=c=black@0:s=320x320:d=0.7:r=30,format=rgba,geq=r='if(between($D,54,61),255,81)':g='if(between($D,54,61),255,63)':b='if(between($D,54,61),255,248)':a='$ENV*255*max(max(lt($D,54)*0.62,between($D,54,61)*0.95),lt(abs($D-(61+89*min(T/0.45,1))),5)*lt(T,0.45)*(1-T/0.45)*0.8)',setpts=PTS+$st/TB[tap$m];[vt$m][tap$m]overlay=$px:$py:eof_action=pass[vt$((m+1))]"
+  m=$((m+1))
+done
 ffmpeg -v error -y -i "$IN" -loop 1 -i "$FRAME" -loop 1 -i "$TMP/screen.png" -loop 1 -i "$TMP/shadow.png" -filter_complex \
-  "$SPLIT;$F${C}concat=n=$n:v=1:a=0,tpad=stop_mode=clone:stop_duration=$HOLD,scale=1206:2622,setsar=1,format=rgba[v];[2]format=rgba,alphaextract[sm];[v][sm]alphamerge=shortest=1,pad=1350:2760:72:69:color=black@0[vp];[vp][1]overlay=0:0:shortest=1[dev];[3]format=rgba[sh];[sh][dev]overlay=$P:$P:shortest=1,scale=680:1306:flags=lanczos,format=yuva444p10le[o]" \
+  "$SPLIT;$F${C}concat=n=$n:v=1:a=0,tpad=stop_mode=clone:stop_duration=$HOLD,scale=1206:2622,setsar=1,format=rgba[vt0]$TAPF;[vt$m]null[v];[2]format=rgba,alphaextract[sm];[v][sm]alphamerge=shortest=1,pad=1350:2760:72:69:color=black@0[vp];[vp][1]overlay=0:0:shortest=1[dev];[3]format=rgba[sh];[sh][dev]overlay=$P:$P:shortest=1,scale=680:1306:flags=lanczos,format=yuva444p10le[o]" \
   -map "[o]" -an -c:v prores_ks -profile:v 4444 -alpha_bits 16 "$TMP/master.mov"
 ffmpeg -v error -y -i "$TMP/master.mov" -c:v hevc_videotoolbox -allow_sw 1 -alpha_quality 0.9 -q:v 55 -tag:v hvc1 -pix_fmt bgra -an -movflags +faststart "$OUT.mov"
 ffmpeg -v error -y -i "$TMP/master.mov" -c:v libvpx-vp9 -pix_fmt yuva420p -b:v 0 -crf 32 -row-mt 1 -deadline good -cpu-used 2 -auto-alt-ref 0 -an "$OUT.webm"

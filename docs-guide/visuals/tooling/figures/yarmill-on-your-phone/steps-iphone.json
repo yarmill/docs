@@ -1,0 +1,76 @@
+{
+  "_measured": "measure-sim-targets.py on raw/yarmill-on-your-phone/sim-step-*.png (capture px, 1206×2622). Inner ring edge = control + gap.",
+  "phones": [
+    {
+      "raw": "sim-step-menu",
+      "n": 1,
+      "badge": "tr",
+      "_m": "≡ glyph 300–353 × 2429–2468",
+      "circle": [
+        326.5,
+        2448.5,
+        50
+      ]
+    },
+    {
+      "raw": "sim-step-share",
+      "n": 2,
+      "badge": "r",
+      "_m": "Share glyph+text y 1213–1269; menu 319–925",
+      "rect": [
+        319,
+        1189,
+        606,
+        104
+      ],
+      "radius": 26
+    },
+    {
+      "raw": "sim-step-viewmore",
+      "n": 3,
+      "badge": "tl",
+      "_m": "View More circle 899–1097 × 2240–2438",
+      "circle": [
+        998,
+        2339,
+        109
+      ]
+    },
+    {
+      "raw": "sim-step-addhome",
+      "n": 4,
+      "badge": "tr",
+      "_m": "row 48–1158 × 1836–1986, group corner r ≈ 71",
+      "rect": [
+        40,
+        1828,
+        1126,
+        166
+      ],
+      "radius": [
+        14,
+        14,
+        79,
+        79
+      ],
+      "badgeAt": [
+        1054,
+        1700
+      ],
+      "_badge": "empty right end of the Find on Page row above"
+    },
+    {
+      "raw": "sim-step-add",
+      "n": 5,
+      "badge": "bl",
+      "_m": "Add pill 964–1160 × 234–368",
+      "rect": [
+        954,
+        224,
+        216,
+        154
+      ],
+      "radius": 77
+    }
+  ]
+}
