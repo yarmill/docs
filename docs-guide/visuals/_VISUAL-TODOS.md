@@ -259,4 +259,5 @@
 ### keyboard-shortcuts — ⌘-click to clear a day   [still]   ☑
 - Shot 2026-12-10: Entire Group week grid, Wednesday selected by ⌘-click (Total Time / Run
   skipped), two callouts. Scratch values typed and cleared in the same capture run.
-- Lands in: images/keyboard-shortcuts/select-day.png  →  used by en/get-started/keyboard-shortcuts.mdx
+- Lands in: images/keyboard-shortcuts/select-day.png  →  used by en/plan/plan.mdx (next to the ⌘-click Tip;
+  moved there when the shortcuts page became a cheat sheet, 12/2026)

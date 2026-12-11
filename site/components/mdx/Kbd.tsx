@@ -13,7 +13,6 @@ const GLYPHS: Record<string, { file: string; label: string }> = {
   '⌘': { file: 'cmd', label: 'Command' },
   '⌫': { file: 'backspace', label: 'Delete' },
   '↵': { file: 'enter', label: 'Enter' },
-  '␣': { file: 'space', label: 'Space' },
   '⇧': { file: 'shift', label: 'Shift' },
 };
 

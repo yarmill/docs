@@ -1351,3 +1351,11 @@
   -webkit-mask: var(--ym-kbd-src) center / 12px 12px no-repeat;
   mask: var(--ym-kbd-src) center / 12px 12px no-repeat;
 }
+
+/* ---- Shortcut cheat sheet: every table the same width and column grid ----
+   Wrap the tables in <div className="ym-shortcuts"> (Keyboard shortcuts page).
+   Gfm tables are display:block (scroll on overflow), which sizes each one to its
+   content; a cheat sheet reads better with one grid down the page. */
+.ym-shell #ym-page .prose .ym-shortcuts table { display: table; table-layout: fixed; width: 100%; }
+.ym-shell #ym-page .prose .ym-shortcuts :is(th, td):first-child { width: 46%; }
+.ym-shell #ym-page .prose .ym-shortcuts :is(th, td):not(:first-child) { width: 27%; }

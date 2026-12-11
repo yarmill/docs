@@ -1,87 +1,84 @@
 ---
 title: "Keyboard shortcuts"
-description: "Switch modules from the keyboard, add emoji as you type, and clear a whole day or row in one go."
+description: "A cheat sheet of Yarmill's keyboard shortcuts, grouped by where you use them."
 ---
 
-A few keys that make Yarmill faster on a computer.
+A cheat sheet of Yarmill's keyboard shortcuts, grouped by where you use them. More are added as
+Yarmill grows.
 
 <PageMeta audience="Everyone" where="Web app" />
 
-| Shortcut | Mac | Windows |
+<Frame bleed="left right bottom" caption="⌘K opens the command menu from any screen.">
+  <img src="/images/keyboard-shortcuts/quick-menu.png" alt="The command menu open over Plan with nothing typed yet. It lists Go to Reality, Go to Plan, and the Analytics dashboards: Group readiness, Training load, Recovery, Wellness, and Weekly group dashboard." />
+</Frame>
+
+Single-letter shortcuts like <Kbd>N</Kbd> work when you aren't typing in a field.
+
+{/* Verified live 12/2026 on AFC Richmond (Mac, Chrome), cross-checked against the app's own
+shortcut definitions. TODO(yarmill): confirm the Ctrl variants on Windows. */}
+
+<div className="ym-shortcuts">
+
+## General
+
+| Action | Mac | Windows |
 | --- | --- | --- |
-| [Switch modules (quick menu)](#switch-modules-with-the-quick-menu) | <Kbd>⌘</Kbd> <Kbd>K</Kbd> | <Kbd>Ctrl</Kbd> <Kbd>K</Kbd> |
-| [Add an emoji or symbol](#add-an-emoji-or-symbol) | <Kbd>Control</Kbd> <Kbd>⌘</Kbd> <Kbd>␣</Kbd> | <Kbd>Win</Kbd> <Kbd>.</Kbd> |
-| [Select a whole day or row](#clear-a-whole-day-or-row) | <Kbd>⌘</Kbd> + click | <Kbd>Ctrl</Kbd> + click |
-| Delete the selected cells | <Kbd>⌫</Kbd> | <Kbd>Delete</Kbd> |
+| Command menu (quick menu) | <Kbd>⌘</Kbd> <Kbd>K</Kbd> | <Kbd>Ctrl</Kbd> <Kbd>K</Kbd> |
+| Emoji and symbols | <Kbd>Control</Kbd> <Kbd>⌘</Kbd> <Kbd>Space</Kbd> | <Kbd>Win</Kbd> <Kbd>.</Kbd> |
 
-## Switch modules with the quick menu
+## Plan and Reality
 
-The quick menu lets you move around Yarmill without the mouse. Press <Kbd>⌘</Kbd> <Kbd>K</Kbd>
-on a Mac or <Kbd>Ctrl</Kbd> <Kbd>K</Kbd> on Windows, from any screen. The menu opens with the main
-modules already listed: Reality, Plan, and your Analytics dashboards.
+In the numbers grid of the [Week view](/en/plan/plan) and the
+[Training Log](/en/reality/training-log):
 
-<Steps>
-  <Step title="Open it">
-    Press <Kbd>⌘</Kbd> <Kbd>K</Kbd> or <Kbd>Ctrl</Kbd> <Kbd>K</Kbd>.
-  </Step>
-  <Step title="Type where you want to go">
-    A few letters are enough. For example, type *rea* to get **Go to Reality**.
-  </Step>
-  <Step title="Go">
-    Use the arrow keys to pick a result and press <Kbd>↵</Kbd> Enter.
-  </Step>
-</Steps>
+| Action | Mac | Windows |
+| --- | --- | --- |
+| Select a day | <Kbd>⌘</Kbd> + click a day header | <Kbd>Ctrl</Kbd> + click a day header |
+| Select a row | <Kbd>⌘</Kbd> + click a row name | <Kbd>Ctrl</Kbd> + click a row name |
+| Select a block of cells | <Kbd>⇧</Kbd> + click | <Kbd>Shift</Kbd> + click |
+| Select the whole week, after a block | <Kbd>A</Kbd> | <Kbd>A</Kbd> |
+| Clear the selection | <Kbd>Esc</Kbd> | <Kbd>Esc</Kbd> |
 
-The same menu also takes you to:
+## Season calendar
 
-- **One athlete** — type their name to open any of their modules, for example
-  *Go to Plan / AFC Richmond / Tartt Jamie*.
-- **Another group** — type the group's name.
-- **Settings** — *Go to Settings / Personal*, *Go to Settings / Groups*.
+On the [Season calendar](/en/plan/season-calendar):
 
-<Frame bleed="left right bottom" caption="Press ⌘K and the main modules are one keystroke away.">
-  <img src="/images/keyboard-shortcuts/quick-menu.png" alt="The quick menu open over Plan with nothing typed yet. It lists Go to Reality, Go to Plan, and the Analytics dashboards: Group readiness, Training load, Recovery, Wellness, and Weekly group dashboard." />
-</Frame>
+| Action | Mac | Windows |
+| --- | --- | --- |
+| New event | <Kbd>N</Kbd> | <Kbd>N</Kbd> |
+| Scroll the calendar | <Kbd>←</Kbd> <Kbd>→</Kbd> <Kbd>↑</Kbd> <Kbd>↓</Kbd> | <Kbd>←</Kbd> <Kbd>→</Kbd> <Kbd>↑</Kbd> <Kbd>↓</Kbd> |
+| Delete the open event | <Kbd>⌘</Kbd> <Kbd>⌫</Kbd> | <Kbd>Delete</Kbd> |
 
-## Add an emoji or symbol
+In an event's form:
 
-Emoji, arrows, ticks, and other symbols work in the text side of [Plan](/en/plan/plan) and
-the [Training Log](/en/reality/training-log), and in notes and other text fields. Open your
-computer's emoji picker while you type:
+| Action | Mac | Windows |
+| --- | --- | --- |
+| Event type | <Kbd>T</Kbd> | <Kbd>T</Kbd> |
+| Location | <Kbd>L</Kbd> | <Kbd>L</Kbd> |
+| Attendees | <Kbd>A</Kbd> | <Kbd>A</Kbd> |
+| Attributes | <Kbd>S</Kbd> | <Kbd>S</Kbd> |
+| Create or save the event | <Kbd>⌘</Kbd> <Kbd>↵</Kbd> | <Kbd>Ctrl</Kbd> <Kbd>↵</Kbd> |
+| Cancel | <Kbd>Esc</Kbd> | <Kbd>Esc</Kbd> |
 
-- **Mac** — <Kbd>Control</Kbd> + <Kbd>⌘</Kbd> Command + <Kbd>␣</Kbd> Space
-- **Windows** — <Kbd>Win</Kbd> + <Kbd>.</Kbd> (period)
+## Goals
 
-Search for the one you want and press <Kbd>↵</Kbd> Enter to insert it.
+On [Goals](/en/plan/goals):
 
-<Tip>Phones have emoji on the keyboard already — this shortcut is for when you're on a computer.</Tip>
+| Action | Mac | Windows |
+| --- | --- | --- |
+| New goal | <Kbd>N</Kbd> | <Kbd>N</Kbd> |
 
-## Clear a whole day or row
+## Injuries & Illnesses
 
-On the numbers side of [Plan](/en/plan/plan) and the [Training Log](/en/reality/training-log),
-you can clear many cells at once instead of one by one:
+In [Injuries & Illnesses](/en/medical/medical-module):
 
-<Steps>
-  <Step title="Select the cells">
-    Hold <Kbd>⌘</Kbd> (Mac) or <Kbd>Ctrl</Kbd> (Windows) and click a **day's header** to
-    select all its editable cells — or click a **row's name** to select that row across the
-    whole week.
-  </Step>
-  <Step title="Delete them">
-    Press <Kbd>⌫</Kbd> (Mac) or <Kbd>Delete</Kbd> (Windows). Calculated cells — group rows like
-    **Total Time** and the **Total** column — are never selected; they update on their own.
-  </Step>
-</Steps>
+| Action | Mac | Windows |
+| --- | --- | --- |
+| New record | <Kbd>N</Kbd> | <Kbd>N</Kbd> |
+| Add the diagnosis | <Kbd>⌘</Kbd> <Kbd>↵</Kbd> | <Kbd>Ctrl</Kbd> <Kbd>↵</Kbd> |
 
-It works the same on a group's plan, an athlete's plan, and an athlete's Reality.
-
-{/* Verified live 12/2026 on AFC Richmond (Mac, Chrome): ⌘-click day header and row name, in Plan (Entire Group) and Reality; ⌫ and Delete both clear; copy/paste of a selection did not work. TODO(yarmill): confirm Ctrl-click on Windows. */}
-
-<Frame bleed="left bottom" caption="⌘-click a day's header, then press ⌫ to clear the day.">
-  <img src="/images/keyboard-shortcuts/select-day.png" alt="The Plan week grid for Entire Group with Wednesday selected: its editable cells are highlighted after ⌘-clicking the day header, while calculated rows like Total Time and Run are skipped and update on their own." />
-</Frame>
+</div>
 
 ## Related
 
 - [Yarmill on your phone](/en/get-started/yarmill-on-your-phone) — add Yarmill to your home screen
-- [Plan](/en/plan/plan) · [Training Log](/en/reality/training-log)
