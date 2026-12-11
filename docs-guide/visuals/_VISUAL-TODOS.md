@@ -245,10 +245,10 @@
 - Reference: old Notion video pwaAndroidEn.mov (re-record in the current UI; real device recording, not a mockup).
 - Lands in: images/phone/install-android.mp4  →  used by en/get-started/yarmill-on-your-phone.mdx
 
-### keyboard-shortcuts — Quick menu (⌘K)   [still]   ☐ re-shoot
-- State: ⌘K over Plan, nothing typed — the default module list. The page frames the menu as
-  the keyboard way to switch modules (a first shot with an athlete name typed was rejected).
-  Capture + figure spec are ready; needs a fresh Ted Lasso session.
+### keyboard-shortcuts — Quick menu (⌘K)   [still]   ☑
+- Shot 2026-12-11: ⌘K over Plan, nothing typed — the default module list. The page frames the
+  menu as the keyboard way to switch modules (a first shot with an athlete name typed was
+  rejected). Re-shoot with ONLY=quick-menu (no writes).
 - Specs: tooling/capture/keyboard-shortcuts.mjs + tooling/figures/keyboard-shortcuts.mjs
 - Lands in: images/keyboard-shortcuts/quick-menu.png  →  used by en/get-started/keyboard-shortcuts.mdx
 

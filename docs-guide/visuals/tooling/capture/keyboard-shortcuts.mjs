@@ -19,6 +19,9 @@ import { HERE } from '../yarmill.mjs';
 
 const shot = shooter('keyboard-shortcuts');
 const WEEK = '2026-12-10';                   // Mon 07/12 – Sun 13/12; Saturday has a League match
+// ONLY=quick-menu node capture.mjs keyboard-shortcuts  → just that shot (no writes).
+const ONLY = process.env.ONLY;
+const want = (name) => !ONLY || ONLY === name;
 const MOD = process.platform === 'darwin' ? 'Meta' : 'Control';
 
 // A plausible group plan for three days — enough that the selected day stands
@@ -100,18 +103,24 @@ if (!fs.existsSync(path.join(HERE, 'session.json'))) {
   // 1. The quick menu as it opens: nothing typed, the default module list
   //    (Reality, Plan, the Analytics dashboards) — the page sells it as the
   //    keyboard way to switch modules.
-  await step('quick-menu', async () => {
+  if (want('quick-menu')) await step('quick-menu', async () => {
     await openPlanWeek(page);
     await page.mouse.click(5, 500);                 // focus the page without hitting a control
     await page.keyboard.press(`${MOD}+k`);
     await page.waitForTimeout(1000);
     await shot(page, 'quick-menu');
+    // The page's example: "rea" should bring up Go to Reality. Logged, not shot.
+    await page.keyboard.type('rea', { delay: 60 });
+    await page.waitForTimeout(1000);
+    const items = await page.evaluate(() => [...document.querySelectorAll('[role="option"], li')]
+      .map((el) => el.innerText.trim()).filter((t) => /^Go to|^Translate|^Übersetzen/.test(t)).slice(0, 8));
+    console.log('  "rea" →', JSON.stringify(items));
     await page.keyboard.press('Escape');
     await page.waitForTimeout(600);
   });
 
   // 2. Wednesday selected with ⌘-click on its header. Scratch data, cleared after.
-  await step('select-day', async () => {
+  if (want('select-day')) await step('select-day', async () => {
     await openPlanWeek(page);
     for (const [day, rows] of Object.entries(PLAN)) {
       for (const [row, v] of Object.entries(rows)) await typeCell(page, day, row, v);
@@ -127,7 +136,7 @@ if (!fs.existsSync(path.join(HERE, 'session.json'))) {
   });
 
   // Always leave the sandbox week empty, whatever happened above.
-  await step('cleanup', async () => {
+  if (want('select-day')) await step('cleanup', async () => {
     await openPlanWeek(page);
     await clearDays(page, Object.keys(PLAN));
     const left = await page.evaluate(() => document.body.innerText.match(/\b(30|40|45)\b/g));
