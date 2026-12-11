@@ -1370,9 +1370,9 @@
   border-radius: 24px;
 }
 
-/* A recording with Xcode's iPhone 18 Pro frame burned in (tooling/sim-frame.sh): the MP4
-   can't carry alpha, so clip it to the device silhouette (body + side buttons, same
-   1362×2724 canvas) and lift it with a drop shadow on the wrapper, which follows the mask. */
+/* A recording with Apple's iPhone 18 Pro frame burned in (tooling/sim-frame.sh, frame from
+   Apple's iOS 27 Figma kit): the MP4 can't carry alpha, so clip it to the device silhouette
+   (body + side buttons, same canvas) and lift it with a drop shadow that follows the mask. */
 .ym-shell #ym-page .prose .ym-frame-media video.ym-phone-framed {
   border-radius: 0;
   -webkit-mask: url(/images/yarmill-on-your-phone/iphone-18-pro-mask.png) center / 100% 100% no-repeat;

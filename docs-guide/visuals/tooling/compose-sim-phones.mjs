@@ -9,7 +9,7 @@
 //     iPhone 18 Pro, 402×874 pt at 3×).
 //
 //   node compose-sim-phones.mjs frame <out.png> [screenW]   (superseded for videos by
-//     sim-frame.sh, which uses Xcode's real iPhone 18 Pro chrome; kept for other sizes)
+//     sim-frame.sh, which uses Apple's iPhone 18 Pro bezel from the iOS 27 Figma kit)
 //     A device-body overlay for a screen recording: opaque bezel, transparent rounded
 //     screen hole for a screenW-wide recording (default 540, so 540×1174). ffmpeg
 //     overlays it on the padded recording; the page rounds the video's outer corners
