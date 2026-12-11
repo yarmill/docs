@@ -20,14 +20,34 @@ if (!mod || !name) { console.error('usage: node compose-phone.mjs <module> <shot
 
 const raw = fs.readFileSync(path.join(HERE, 'raw', mod, `${name}.png`)).toString('base64');
 
+// Options (env):
+//   SHOW=bottom:520 | top:520  → show only that many CSS px of the phone from its bottom
+//                                (or top) edge; the other end is cut (Frame bleed that side).
+//   STATUS=dark                → white status-bar text on STATUS_BG, for screens whose top
+//                                is a dark overlay (a sheet/modal is open).
+//   STATUS_BG=#rrggbb          → status-bar background (default #f7f8fa, the app header).
+//   W=<px>                     → canvas width (default 1520 whole phone, 1000 cropped).
 // Canvas in CSS px, rendered at 2×. Landscape so the figure isn't a tall strip in
-// the docs column; the phone sits centered.
-const W = 1520, H = 960;
+// the docs column.
+const PHONE_H = 868, MARGIN = 56;
+const [showSide, showPx] = (process.env.SHOW || '').split(':');
+const VIS = showPx ? Number(showPx) : 0;
+const W = Number(process.env.W) || (VIS ? 1000 : 1520);
+const H = VIS ? VIS + MARGIN : 960;
+const DARK = process.env.STATUS === 'dark';
+const SB_BG = process.env.STATUS_BG || '#f7f8fa';
+const INK = DARK ? '#fff' : '#111';
+const placePhone = !VIS ? 'display: grid; place-items: center;'
+  : 'position: relative; overflow: hidden;';
+const phonePos = !VIS ? ''
+  : showSide === 'bottom'
+    ? `position: absolute; left: ${(W - 414) / 2}px; top: ${H - MARGIN - PHONE_H}px;`
+    : `position: absolute; left: ${(W - 414) / 2}px; top: ${MARGIN}px;`;
 const html = `<!doctype html><html><head><style>
   html, body { margin: 0; background: transparent; }
-  body { width: ${W}px; height: ${H}px; display: grid; place-items: center;
+  body { width: ${W}px; height: ${H}px; ${placePhone}
          font-family: -apple-system, 'SF Pro Text', Inter, system-ui, sans-serif; }
-  .phone { }
+  .phone { ${phonePos} }
   .body { width: 414px; height: 868px; border-radius: 64px; background: #16151f;
           padding: 12px; box-sizing: border-box; position: relative;
           box-shadow: 0 0 0 2px #3a3950, 0 40px 80px rgba(10, 6, 40, .45), 0 12px 24px rgba(10, 6, 40, .3); }
@@ -35,17 +55,17 @@ const html = `<!doctype html><html><head><style>
             position: relative; background: #f7f8fa; }
   .status { height: 47px; display: flex; align-items: center; justify-content: space-between;
             padding: 6px 30px 0 44px; box-sizing: border-box; font-weight: 600; font-size: 16px;
-            color: #111; background: #f7f8fa; }
+            color: ${INK}; background: ${SB_BG}; }
   .island { position: absolute; top: 11px; left: 50%; transform: translateX(-50%);
             width: 120px; height: 34px; border-radius: 20px; background: #000; z-index: 2; }
   .icons { display: flex; gap: 6px; align-items: center; }
   .bars { display: flex; gap: 2px; align-items: flex-end; height: 11px; }
-  .bars i { width: 3px; background: #111; border-radius: 1px; display: block; }
-  .batt { width: 24px; height: 11px; border: 1.5px solid rgba(17,17,17,.45); border-radius: 3.5px;
+  .bars i { width: 3px; background: ${INK}; border-radius: 1px; display: block; }
+  .batt { width: 24px; height: 11px; border: 1.5px solid ${DARK ? 'rgba(255,255,255,.5)' : 'rgba(17,17,17,.45)'}; border-radius: 3.5px;
           padding: 1.5px; box-sizing: border-box; position: relative; }
-  .batt::before { content: ''; display: block; height: 100%; width: 80%; background: #111; border-radius: 1.5px; }
+  .batt::before { content: ''; display: block; height: 100%; width: 80%; background: ${INK}; border-radius: 1.5px; }
   .batt::after { content: ''; position: absolute; right: -4px; top: 3px; width: 2px; height: 4px;
-                 background: rgba(17,17,17,.45); border-radius: 0 1px 1px 0; }
+                 background: ${DARK ? 'rgba(255,255,255,.5)' : 'rgba(17,17,17,.45)'}; border-radius: 0 1px 1px 0; }
   .app { height: ${844 - 47}px; overflow: hidden; }
   .app img { width: 390px; display: block; }
   .home { position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%);

@@ -49,6 +49,43 @@ try {
     await dismissAnnouncements(page);
     await shot(page, 'phone-calendar');
   }
+  if (!PROBE && want('phone-event')) {
+    // An event opened from the Season calendar (read-only: opened, shot, closed).
+    await page.goto(BASE + '/planner/calendar?group=14&athlete=1074', { waitUntil: 'networkidle', timeout: 60000 });
+    await page.waitForTimeout(2500);
+    await dismissAnnouncements(page);
+    await page.getByText(process.env.EVENT || 'League Cup · QF (H)').first().click();
+    await page.waitForTimeout(2000);
+    await shot(page, 'phone-event');
+    await page.keyboard.press('Escape');
+  }
+  if (!PROBE && want('phone-yollanda')) {
+    // Yollanda opened from the toolbar, before anything is asked (read-only).
+    await page.goto(BASE + '/planner/calendar?group=14&athlete=1074', { waitUntil: 'networkidle', timeout: 60000 });
+    await page.waitForTimeout(2500);
+    await dismissAnnouncements(page);
+    const btns = page.locator('button:visible');
+    const n = await btns.count();
+    // The Yollanda button is the last one in the floating toolbar.
+    await btns.nth(n - 1).click();
+    await page.waitForTimeout(2500);
+    await shot(page, 'phone-yollanda');
+    if (process.env.ASK) {
+      // ASK="…" → ask Yollanda as Jamie (writes only a chat to Jamie's demo account),
+      // wait for the answer to finish streaming, shoot.
+      await page.getByPlaceholder('Just ask Yollanda').fill(process.env.ASK);
+      await page.waitForTimeout(500);
+      await page.locator('button:visible').last().click();   // the send arrow
+      let last = '', stable = 0;
+      for (let i = 0; i < 60 && stable < 4; i++) {
+        await page.waitForTimeout(1000);
+        const t = await page.locator('body').innerText();
+        stable = t === last ? stable + 1 : 0;
+        last = t;
+      }
+      await shot(page, 'phone-yollanda-answer');
+    }
+  }
 } finally {
   await browser.close();
 }

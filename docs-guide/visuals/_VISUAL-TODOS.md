@@ -232,9 +232,10 @@
 > real device (iOS Safari / Android Chrome); motion follows the `yarmill-visuals` brief.
 
 ### yarmill-on-your-phone — Hero   [composition]   ☑ (shot 2026-12-11)
-- State: Jamie Tartt's Season calendar at iPhone size, full-screen, in a drawn iPhone frame
+- State: Jamie Tartt asks Yollanda "When is our next match?" (lower half of a drawn iPhone; the
+  full-phone Season calendar was rejected as too empty), in a drawn iPhone frame
   (capture/yarmill-on-your-phone.mjs + compose-phone.mjs). No home-screen mockup: the videos show it.
-- Lands in: images/yarmill-on-your-phone/phone-calendar.png  →  used by en/get-started/yarmill-on-your-phone.mdx
+- Lands in: images/yarmill-on-your-phone/phone-yollanda-answer.png  →  used by en/get-started/yarmill-on-your-phone.mdx
 
 ### yarmill-on-your-phone — Install on iPhone   [motion: GIF/MP4]   ☑ interim (Notion video, trimmed + name blurred)
 - Next: re-record on a clean iOS Simulator (no personal home screen / name / Face ID).
