@@ -12,8 +12,12 @@ export const FIGURES = {
   // dropdown open — where shortcuts are shown (button labels, a dropdown's search
   // field). Full width on purpose: the form opens near the middle of the window,
   // and a narrower crop made it look docked to the right (rejected 12/2026).
-  // Callout anchors are set against the raw once it's shot.
-  'hints': { src: 'hints.png', align: 'bottom', size: [3200, 1150] },
+  // Shot 2026-12-11: the type search field (T) ends at x ≈ 2063, y ≈ 1375; the
+  // Create event button (⌘↵) at x ≈ 2367, y ≈ 1882.
+  // No callouts: cards scale with the figure's width, so on a full-width figure they
+  // come out huge and shrink the app (same as Season calendar). The page's bullets
+  // right above name both hints.
+  'hints': { src: 'hints.png', align: 'bottom', size: [3200, 1300] },
 
   // Top right: the Week grid with Wednesday selected by ⌘-click on its header.
   // 1560 wide starts the crop just right of the day cards. Tue/Thu are filled so the selection reads against neighbors; the gray

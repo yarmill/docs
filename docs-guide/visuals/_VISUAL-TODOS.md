@@ -249,8 +249,8 @@
 - Shot 2026-12-11, then removed when the page became a cheat sheet (no hero).
 
 ### keyboard-shortcuts — Where shortcuts are shown   [still]   ☑ (shot 2026-12-11)
-- State: Season calendar new-event form, Location dropdown open — the L hint in its search
-  field, Cancel Esc / Create event ⌘↵ on the buttons. Canceled, never saved.
+- State: Season calendar new-event form, Event type dropdown open — the T hint in its search
+  field, Create event ⌘↵ on the button. Full window width, no callouts. Canceled, never saved.
 - Spec ready: ONLY=hints node capture.mjs keyboard-shortcuts (needs a Ted Lasso session).
 - Lands in: images/keyboard-shortcuts/hints.png  →  used by en/get-started/keyboard-shortcuts.mdx
 
