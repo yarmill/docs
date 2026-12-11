@@ -232,16 +232,17 @@
 > real device (iOS Safari / Android Chrome); motion follows the `yarmill-visuals` brief.
 
 ### yarmill-on-your-phone — Hero   [composition]   ☑ (shot 2026-12-11)
-- State: Jamie Tartt asks Yollanda "When is our next match?" (lower half of a drawn iPhone; the
-  full-phone Season calendar was rejected as too empty), in a drawn iPhone frame
-  (capture/yarmill-on-your-phone.mjs + compose-phone.mjs). No home-screen mockup: the videos show it.
-- Lands in: images/yarmill-on-your-phone/phone-yollanda-answer.png  →  used by en/get-started/yarmill-on-your-phone.mdx
+- State: two overlapping iPhones from the home-screen web app on the iOS Simulator (Jamie Tartt):
+  Goals (top half) + Yollanda answering "When is our next match?" (bottom half). Earlier drawn
+  status bar / single phone rejected. raw/…/sim-goals.png + sim-yollanda-answer.png →
+  `node compose-sim-phones.mjs hero yarmill-on-your-phone phones-goals-yollanda sim-goals sim-yollanda-answer --publish`.
+- Lands in: images/yarmill-on-your-phone/phones-goals-yollanda.png  →  used by en/get-started/yarmill-on-your-phone.mdx
 
 ### yarmill-on-your-phone — Install on iPhone   [motion: GIF/MP4]   ☑ (recorded 2026-12-11)
-- iOS Simulator (iPhone 18 Pro, iOS 27.2), Jamie Tartt: ☰ → Share → View More → Add to Home
-  Screen → Add → icon → opens full-screen. `xcrun simctl io <udid> recordVideo`, waits cut.
-- Flow: Safari → Share → Add to Home Screen → Add → icon appears on the home screen.
-- Reference: old Notion video pwaEn.mp4 (re-record in the current UI; real device recording, not a mockup).
+- iOS Simulator (iPhone 18 Pro, iOS 27.2), Jamie Tartt, starting on the Season calendar:
+  ☰ → Share → View More → Add to Home Screen → Add → icon on the home screen (held ~2 s; the
+  web app isn't opened). `simctl status_bar override --time 9:41`, `recordVideo`, waits cut,
+  device body from `compose-sim-phones.mjs frame` overlaid in ffmpeg.
 - Lands in: images/yarmill-on-your-phone/add-to-home-screen-iphone.mp4  →  used by en/get-started/yarmill-on-your-phone.mdx
 
 ### yarmill-on-your-phone — Install on Android   [motion: GIF/MP4]   ☑ interim (Notion video, trimmed)

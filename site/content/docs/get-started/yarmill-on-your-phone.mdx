@@ -6,12 +6,12 @@ description: "Set up Yarmill on your iPhone or Android phone for the best mobile
 
 <PageMeta audience="Everyone" where="iPhone & Android" />
 
-<Frame variant="marketing" bleed="top" caption="Yarmill from the home screen: the full app, Yollanda included.">
-  <img src="/images/yarmill-on-your-phone/phone-yollanda-answer.png" alt="The lower half of an iPhone running Yarmill full-screen. Jamie asks Yollanda &quot;When is our next match?&quot; and she answers that the next match in the Season calendar is tomorrow, 12 December 2026: League · MD15 (H), a home fixture." />
+<Frame variant="marketing" bleed="top bottom" caption="Yarmill from the home screen: the full app, Yollanda included.">
+  <img src="/images/yarmill-on-your-phone/phones-goals-yollanda.png" alt="Two iPhones running Yarmill full-screen from the home screen. The first shows Jamie's Goals: two goals for the current season, one from the past season and one older. The second shows Jamie asking Yollanda &quot;When is our next match?&quot; and her answer: tomorrow, 12 December 2026, League · MD15 (H), a home fixture." />
 </Frame>
-{/* NOTE(yarmill): the screen is a real capture (Jamie Tartt asking Yollanda, AFC Richmond,
-phone-size viewport, 12/2026); the iPhone frame and status bar are drawn (compose-phone.mjs,
-SHOW=bottom:480 STATUS=dark STATUS_BG=#2f2e45). */}
+{/* NOTE(yarmill): both screens are real iOS Simulator captures of the home-screen web app
+(iPhone 18 Pro, iOS 27.2, Jamie Tartt, AFC Richmond, 12/2026; status bar set to 09:41);
+only the device body is drawn (compose-sim-phones.mjs hero). */}
 
 Saved to your home screen, Yarmill opens full-screen, without the browser's address bar, and
 with every module you use on a computer. It's how we recommend using Yarmill on a phone, for
@@ -37,13 +37,15 @@ Sign in to Yarmill in your phone's browser first, then:
       </Step>
     </Steps>
 
-    <Frame caption="☰ → Share → View More → Add to Home Screen → Add, then Yarmill opens from its icon.">
-      <video className="ym-phone" controls muted playsInline preload="metadata" poster="/images/yarmill-on-your-phone/add-to-home-screen-iphone-poster.jpg">
+    <Frame caption="☰ → Share → View More → Add to Home Screen → Add, and Yarmill is on your home screen.">
+      <video className="ym-phone ym-phone-framed" controls muted playsInline preload="metadata" poster="/images/yarmill-on-your-phone/add-to-home-screen-iphone-poster.jpg">
         <source src="/images/yarmill-on-your-phone/add-to-home-screen-iphone.mp4" type="video/mp4" />
       </video>
     </Frame>
     {/* Recorded 2026-12-11 on the iOS Simulator (iPhone 18 Pro, iOS 27.2) signed in as
-    Jamie Tartt (AFC Richmond demo). Waits between steps and the web app's launch are cut. */}
+    Jamie Tartt (AFC Richmond demo), from the Season calendar. Waits are cut; the last frame
+    (the icon on the home screen) is held. Device body burned in with
+    compose-sim-phones.mjs frame; the outer corners are rounded by .ym-phone-framed. */}
   </Tab>
   <Tab title="Android">
     <Steps>

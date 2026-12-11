@@ -1369,3 +1369,10 @@
   margin: 0 auto;
   border-radius: 24px;
 }
+
+/* A recording with the iPhone body burned in (compose-sim-phones.mjs frame): round the
+   video to the body's corners (96.7px on a 572×1206 frame) and lift it like a device. */
+.ym-shell #ym-page .prose .ym-frame-media video.ym-phone-framed {
+  border-radius: 16.9% / 8.02%;
+  box-shadow: 0 24px 48px rgba(10, 6, 40, .28), 0 6px 14px rgba(10, 6, 40, .18);
+}
