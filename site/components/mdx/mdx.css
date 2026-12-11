@@ -1370,9 +1370,14 @@
   border-radius: 24px;
 }
 
-/* A recording with Xcode's iPhone 18 Pro frame burned in (tooling/sim-frame.sh): round
-   the video to the body's outer corners (80 pt on a 436×908 pt body) and lift it. */
+/* A recording with Xcode's iPhone 18 Pro frame burned in (tooling/sim-frame.sh): the MP4
+   can't carry alpha, so clip it to the device silhouette (body + side buttons, same
+   1362×2724 canvas) and lift it with a drop shadow on the wrapper, which follows the mask. */
 .ym-shell #ym-page .prose .ym-frame-media video.ym-phone-framed {
-  border-radius: 18.35% / 8.81%;
-  box-shadow: 0 24px 48px rgba(10, 6, 40, .28), 0 6px 14px rgba(10, 6, 40, .18);
+  border-radius: 0;
+  -webkit-mask: url(/images/yarmill-on-your-phone/iphone-18-pro-mask.png) center / 100% 100% no-repeat;
+  mask: url(/images/yarmill-on-your-phone/iphone-18-pro-mask.png) center / 100% 100% no-repeat;
+}
+.ym-shell #ym-page .prose .ym-frame-media:has(> video.ym-phone-framed) {
+  filter: drop-shadow(0 18px 24px rgba(10, 6, 40, .22)) drop-shadow(0 4px 8px rgba(10, 6, 40, .16));
 }

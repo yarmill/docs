@@ -245,7 +245,7 @@
   screen → Safari (blank start page) → type "yarmill" → Season calendar from history → ☰ →
   Share → View More → Add to Home Screen → Add → icon on the home screen (held ~2 s).
   `simctl status_bar override --time 9:41`, `recordVideo`, waits cut (and a 1-frame menu flash
-  during load), Xcode's own device frame from `tooling/sim-frame.sh` overlaid in ffmpeg.
+  during load), Xcode's own device frame incl. side buttons from `tooling/sim-frame.sh` overlaid in ffmpeg, clipped on the page by `iphone-18-pro-mask.png`.
 - Lands in: images/yarmill-on-your-phone/add-to-home-screen-iphone.mp4  →  used by en/get-started/yarmill-on-your-phone.mdx
 
 ### yarmill-on-your-phone — Install on Android   [motion: GIF/MP4]   ☑ interim (Notion video, trimmed)
