@@ -1371,11 +1371,9 @@
 }
 
 /* A recording in Apple's iPhone 18 Pro frame (tooling/sim-frame.sh, frame from Apple's iOS 27
-   Figma kit). The video is transparent outside the device (HEVC / VP9 with alpha), so no
-   rounding or masking here; the drop shadow on the wrapper follows the video's alpha. */
+   Figma kit). The video is transparent outside the device (HEVC / VP9 with alpha) and has its
+   drop shadow baked in, so no rounding, masking or filter here — Safari draws a CSS
+   drop-shadow around the whole box, not the video's alpha. */
 .ym-shell #ym-page .prose .ym-frame-media video.ym-phone-framed {
   border-radius: 0;
-}
-.ym-shell #ym-page .prose .ym-frame-media:has(> video.ym-phone-framed) {
-  filter: drop-shadow(0 18px 24px rgba(10, 6, 40, .22)) drop-shadow(0 4px 8px rgba(10, 6, 40, .16));
 }

@@ -246,7 +246,7 @@
   screen → Safari (blank start page) → type "yarmill" → Season calendar from history → ☰ →
   Share → View More → Add to Home Screen → Add → icon on the home screen (held ~2 s).
   `simctl status_bar override --time 9:41`, `recordVideo`, waits cut (and a 1-frame menu flash
-  during load), Apple's "iPhone 18 Pro - Black - Portrait" bezel from the iOS and iPadOS 27 Figma kit (`tooling/assets/`), composited by `tooling/sim-frame.sh` into a transparent video (HEVC+alpha .mov for Safari, VP9+alpha .webm for the rest) — no CSS mask.
+  during load), Apple's "iPhone 18 Pro - Black - Portrait" bezel from the iOS and iPadOS 27 Figma kit (`tooling/assets/`), composited by `tooling/sim-frame.sh` into a transparent video with its shadow baked in (HEVC+alpha .mov for Safari, VP9+alpha .webm for the rest) — no CSS mask or filter. Safari's launch zoom (5.5–6.4 s) is cut: segments `3.5:5.45 6.5:6.9 9.6:11.0 13.6:15.8 17.9:20.6 20.9:23.0 24.8:27.0 29.8:32.0 36.2:38.4 40.1:43.0 46.3:47.8` of sim3.mp4.
 - Lands in: images/yarmill-on-your-phone/add-to-home-screen-iphone.{mov,webm} + -poster.png  →  used by en/get-started/yarmill-on-your-phone.mdx
 
 ### yarmill-on-your-phone — Install on Android   [motion: GIF/MP4]   ☑ interim (Notion video, trimmed)
