@@ -232,10 +232,12 @@
 > real device (iOS Safari / Android Chrome); motion follows the `yarmill-visuals` brief.
 
 ### yarmill-on-your-phone — Hero   [composition]   ☑ (shot 2026-12-11)
-- State: two overlapping iPhones from the home-screen web app on the iOS Simulator (Jamie Tartt):
-  Goals (top half) + Yollanda answering "When is our next match?" (bottom half). Earlier drawn
-  status bar / single phone rejected. raw/…/sim-goals.png + sim-yollanda-answer.png →
-  `node compose-sim-phones.mjs hero yarmill-on-your-phone phones-goals-yollanda sim-goals sim-yollanda-answer --publish`.
+- State: two iPhones side by side (no overlap) from the home-screen web app on the iOS Simulator
+  (Jamie Tartt): Goals (top half) + Yollanda answering "How's my progress on my strength goal?"
+  (bottom half: Off track, key-result table). Earlier: drawn status bar, single phone, overlap,
+  and the weak "When is our next match?" answer were rejected. raw/…/sim-goals.png +
+  sim-yollanda-strength.png →
+  `node compose-sim-phones.mjs hero yarmill-on-your-phone phones-goals-yollanda sim-goals sim-yollanda-strength --publish`.
 - Lands in: images/yarmill-on-your-phone/phones-goals-yollanda.png  →  used by en/get-started/yarmill-on-your-phone.mdx
 
 ### yarmill-on-your-phone — Install on iPhone   [motion: GIF/MP4]   ☑ (recorded 2026-12-11)

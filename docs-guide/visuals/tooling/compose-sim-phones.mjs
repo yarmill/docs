@@ -2,9 +2,9 @@
 // home-screen web app, so only the device body is drawn).
 //
 //   node compose-sim-phones.mjs hero <module> <out> <rawTop> <rawBottom> [--publish]
-//     Two overlapping phones on a transparent landscape canvas: the first shows its top
-//     (cut at the canvas bottom), the second, in front and to the right, shows its bottom
-//     (cut at the canvas top). Place with <Frame variant="marketing" bleed="top bottom">.
+//     Two phones side by side (no overlap) on a transparent landscape canvas: the first
+//     shows its top (cut at the canvas bottom), the second its bottom (cut at the canvas
+//     top). Place with <Frame variant="marketing" bleed="top bottom">.
 //     raw/<module>/<rawX>.png are `xcrun simctl io <udid> screenshot` PNGs (1206×2622,
 //     iPhone 18 Pro, 402×874 pt at 3×).
 //
@@ -34,15 +34,15 @@ const bodyCss = (k) => `
 if (mode === 'hero') {
   const [mod, name, rawTop, rawBot] = args;
   const img = (n) => 'data:image/png;base64,' + fs.readFileSync(path.join(HERE, 'raw', mod, `${n}.png`)).toString('base64');
-  const W = 1100, H = 560, M = 48, OVERLAP = 36;
-  const left = (W - (2 * BW - OVERLAP)) / 2;
+  const W = 1100, H = 588, M = 48, GAP = 64;
+  const left = (W - (2 * BW + GAP)) / 2;
   const html = `<!doctype html><html><head><style>
     html, body { margin: 0; background: transparent; }
     body { width: ${W}px; height: ${H}px; position: relative; overflow: hidden; }
     ${bodyCss(1)}
     .p { position: absolute; }
     .a { left: ${left}px; top: ${M}px; }
-    .b { left: ${left + BW - OVERLAP}px; top: ${H - M - BH}px; }
+    .b { left: ${left + BW + GAP}px; top: ${H - M - BH}px; }
     .p .body { box-shadow: inset 0 0 0 2px #3a3950, 0 40px 80px rgba(10,6,40,.45), 0 12px 24px rgba(10,6,40,.3); }
   </style></head><body>
     <div class="p a"><div class="body"><img class="screen" src="${img(rawTop)}"></div></div>
