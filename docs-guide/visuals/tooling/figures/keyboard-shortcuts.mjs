@@ -14,10 +14,12 @@ export const FIGURES = {
   // and a narrower crop made it look docked to the right (rejected 12/2026).
   // Shot 2026-12-11: the type search field (T) ends at x ≈ 2063, y ≈ 1375; the
   // Create event button (⌘↵) at x ≈ 2367, y ≈ 1882.
-  // No callouts: cards scale with the figure's width, so on a full-width figure they
-  // come out huge and shrink the app (same as Season calendar). The page's bullets
-  // right above name both hints.
-  'hints': { src: 'hints.png', align: 'bottom', size: [3200, 1300] },
+  // A centered zoom on the form: cut on the left, right and top, so it reads as the
+  // middle of the window. (Rejected 12/2026: a crop with a callout strip on the
+  // right, which made the window look like it ended there, and a full-width crop,
+  // which stayed too small even when zoomed.) No callouts: they need that strip.
+  // The bullets above the figure name both hints.
+  'hints': { src: 'hints.png', align: 'bottom', size: [1800, 1100] },
 
   // Top right: the Week grid with Wednesday selected by ⌘-click on its header.
   // 1560 wide starts the crop just right of the day cards. Tue/Thu are filled so the selection reads against neighbors; the gray

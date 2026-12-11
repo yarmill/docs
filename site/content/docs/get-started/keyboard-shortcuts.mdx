@@ -19,7 +19,23 @@ shortcut definitions. TODO(yarmill): confirm the Ctrl variants on Windows. */}
 | Action | Mac | Windows |
 | --- | --- | --- |
 | Command menu (quick menu) | <Kbd>⌘</Kbd> <Kbd>K</Kbd> | <Kbd>Ctrl</Kbd> <Kbd>K</Kbd> |
-| Emoji and symbols | <Kbd>Control</Kbd> <Kbd>⌘</Kbd> <Kbd>Space</Kbd> | <Kbd>Win</Kbd> <Kbd>.</Kbd> |
+| Save or confirm (the main button) | <Kbd>⌘</Kbd> <Kbd>↵</Kbd> | <Kbd>Ctrl</Kbd> <Kbd>↵</Kbd> |
+| Close or cancel | <Kbd>Esc</Kbd> | <Kbd>Esc</Kbd> |
+| Emoji and symbols | <Kbd>Control</Kbd> <Kbd>⌘</Kbd> <Kbd>␣</Kbd> | <Kbd>Win</Kbd> <Kbd>.</Kbd> |
+
+## Dropdowns
+
+In a dropdown, start typing to search the list, then:
+
+| Action | Mac | Windows |
+| --- | --- | --- |
+| Move through the list | <Kbd>↑</Kbd> <Kbd>↓</Kbd> | <Kbd>↑</Kbd> <Kbd>↓</Kbd> |
+| Select the highlighted item | <Kbd>↵</Kbd> or <Kbd>␣</Kbd> | <Kbd>↵</Kbd> or <Kbd>␣</Kbd> |
+| Select it and close the dropdown | <Kbd>⌘</Kbd> <Kbd>↵</Kbd> | <Kbd>Ctrl</Kbd> <Kbd>↵</Kbd> |
+
+{/* Verified 12/2026 in the Season calendar's Attendees dropdown (multi-select): ↵ and Space
+toggle the highlighted item and keep the list open; ⌘↵ selects it and closes the list. The
+app's dropdown footer labels these "Select" and "Select and close". Event canceled, not saved. */}
 
 ## Plan
 
@@ -53,8 +69,6 @@ In an event's form:
 | Add location | <Kbd>L</Kbd> | <Kbd>L</Kbd> |
 | Change attendees | <Kbd>A</Kbd> | <Kbd>A</Kbd> |
 | Add attributes | <Kbd>S</Kbd> | <Kbd>S</Kbd> |
-| Create or save the event | <Kbd>⌘</Kbd> <Kbd>↵</Kbd> | <Kbd>Ctrl</Kbd> <Kbd>↵</Kbd> |
-| Cancel | <Kbd>Esc</Kbd> | <Kbd>Esc</Kbd> |
 
 ## Wellness questionnaire
 
@@ -63,12 +77,11 @@ When you fill in the questionnaire:
 | Action | Mac | Windows |
 | --- | --- | --- |
 | Choose an answer | <Kbd>↑</Kbd> <Kbd>↓</Kbd> | <Kbd>↑</Kbd> <Kbd>↓</Kbd> |
-| Continue to the next question | <Kbd>⌘</Kbd> <Kbd>↵</Kbd> | <Kbd>Ctrl</Kbd> <Kbd>↵</Kbd> |
 | Back to the previous question | <Kbd>⌘</Kbd> <Kbd>←</Kbd> | <Kbd>Ctrl</Kbd> <Kbd>←</Kbd> |
-| Close without saving | <Kbd>Esc</Kbd> | <Kbd>Esc</Kbd> |
 
 {/* Verified 12/2026 on Jamie Tartt's Wellness questionnaire (closed without saving). The
-answers are numbered 1–5, but pressing a number did not choose one. The questionnaire's
+answers are numbered 1–5, but pressing a number did not choose one. Continue (⌘↵) and
+Close (Esc) are the General rows. The questionnaire's
 questions are configured per team [CONFIG]. */}
 
 ## Medical module / Injuries & Illnesses
@@ -76,7 +89,6 @@ questions are configured per team [CONFIG]. */}
 | Action | Mac | Windows |
 | --- | --- | --- |
 | New record | <Kbd>N</Kbd> | <Kbd>N</Kbd> |
-| Add the diagnosis | <Kbd>⌘</Kbd> <Kbd>↵</Kbd> | <Kbd>Ctrl</Kbd> <Kbd>↵</Kbd> |
 
 </div>
 
@@ -88,8 +100,8 @@ Yarmill shows a shortcut right where you'd use it:
 - **In a tooltip**, when you hover a control — **Add attribute** <Kbd>S</Kbd>.
 - **In a dropdown's search field** — **Change event type…** <Kbd>T</Kbd>.
 
-<Frame bleed="top" caption="T in the event type's search field, ⌘↵ on the Create event button.">
-  <img src="/images/keyboard-shortcuts/hints.png" alt="The Season calendar with a new event open and its event type dropdown showing the team's types. The dropdown's search field, Change event type…, shows the T shortcut, and the Create event button shows ⌘↵." />
+<Frame bleed="left right top" caption="T in the event type's search field, ⌘↵ on the Create event button.">
+  <img src="/images/keyboard-shortcuts/hints.png" alt="A new event on the Season calendar and its event type dropdown showing the team's types. The dropdown's search field, Change event type…, shows the T shortcut, and the Create event button shows ⌘↵." />
 </Frame>
 
 ## Related

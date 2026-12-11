@@ -14,6 +14,7 @@ const GLYPHS: Record<string, { file: string; label: string }> = {
   '⌫': { file: 'backspace', label: 'Delete' },
   '↵': { file: 'enter', label: 'Enter' },
   '⇧': { file: 'shift', label: 'Shift' },
+  '␣': { file: 'space', label: 'Space' },
 };
 
 export function Kbd({ children, ...props }: HTMLAttributes<HTMLElement>) {
