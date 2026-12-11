@@ -1359,3 +1359,13 @@
 .ym-shell #ym-page .prose .ym-shortcuts table { display: table; table-layout: fixed; width: 100%; }
 .ym-shell #ym-page .prose .ym-shortcuts :is(th, td):first-child { width: 46%; }
 .ym-shell #ym-page .prose .ym-shortcuts :is(th, td):not(:first-child) { width: 27%; }
+
+/* Phone screen recordings: portrait, so they sit centered at phone size instead of
+   stretching to the column (a 700px-wide portrait video would be ~1500px tall). */
+.ym-shell #ym-page .prose .ym-frame-media video.ym-phone {
+  width: auto;
+  max-width: 100%;
+  max-height: min(70vh, 600px);
+  margin: 0 auto;
+  border-radius: 24px;
+}

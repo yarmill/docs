@@ -6,9 +6,11 @@ description: "Set up Yarmill on your iPhone or Android phone for the best mobile
 
 <PageMeta audience="Everyone" where="iPhone & Android" />
 
-<Frame caption="Yarmill on the home screen — one tap and you're in.">
-  {/* TODO(yarmill): hero visual — phone home screen with the Yarmill icon, next to Yarmill open full-screen (no browser bar). Shoot with yarmill-figures. */}
+<Frame variant="marketing" caption="Yarmill from the home screen: full-screen, no address bar.">
+  <img src="/images/yarmill-on-your-phone/phone-calendar.png" alt="An iPhone showing Yarmill's Season calendar full-screen, with no browser address bar: December 2026 with AFC Richmond's League and League Cup matches, and the toolbar with New event at the bottom." />
 </Frame>
+{/* NOTE(yarmill): the screen is a real capture (Jamie Tartt, AFC Richmond, phone-size
+viewport); the iPhone frame and status bar are drawn (compose-phone.mjs). */}
 
 Saved to your home screen, Yarmill opens full-screen, without the browser's address bar, and
 with every module you use on a computer. It's how we recommend using Yarmill on a phone, for
@@ -32,9 +34,13 @@ Sign in to Yarmill in your phone's browser first, then:
       </Step>
     </Steps>
 
-    <Frame caption="Adding Yarmill to the home screen on iPhone.">
-      {/* TODO(yarmill): short screen recording (GIF/MP4) — Safari → Share → Add to Home Screen → Add → icon on home screen. The old Notion page had this video (pwaEn.mp4); re-record in the current UI. */}
+    <Frame caption="Safari → Share → Add to Home Screen → Add, then Yarmill opens from its icon.">
+      <video className="ym-phone" controls muted playsInline preload="metadata" poster="/images/yarmill-on-your-phone/add-to-home-screen-iphone-poster.jpg">
+        <source src="/images/yarmill-on-your-phone/add-to-home-screen-iphone.mp4" type="video/mp4" />
+      </video>
     </Frame>
+    {/* Recorded on a real iPhone (from the old Notion "Tips & Tricks", pwaEn.mp4). Trimmed
+    to start after sign-in; the share sheet's page title and AirDrop contacts are blurred. */}
   </Tab>
   <Tab title="Android">
     <Steps>
@@ -49,9 +55,13 @@ Sign in to Yarmill in your phone's browser first, then:
       </Step>
     </Steps>
 
-    <Frame caption="Adding Yarmill to the home screen on Android.">
-      {/* TODO(yarmill): short screen recording (GIF/MP4) — Chrome → ⋮ → Add to Home screen → confirm → icon on home screen. The old Notion page had this video (pwaAndroidEn.mov); re-record in the current UI. */}
+    <Frame caption="Chrome → ⋮ → Add to Home screen, then Yarmill opens from its icon.">
+      <video className="ym-phone" controls muted playsInline preload="metadata" poster="/images/yarmill-on-your-phone/add-to-home-screen-android-poster.jpg">
+        <source src="/images/yarmill-on-your-phone/add-to-home-screen-android.mp4" type="video/mp4" />
+      </video>
     </Frame>
+    {/* Recorded on a real Android phone (from the old Notion "Tips & Tricks",
+    pwaAndroidEn.mov). Trimmed to start after sign-in (the saved-password prompt). */}
   </Tab>
 </Tabs>
 
