@@ -100,9 +100,10 @@ if (!fs.existsSync(path.join(HERE, 'session.json'))) {
   const { browser, page } = await open();
   page.on('dialog', (d) => d.dismiss());
 
-  // 1. Where shortcuts are shown: a new Season calendar event (N), the Location
-  //    dropdown opened with L — its search field shows the L hint, and the form's
-  //    buttons show Cancel Esc / Create event ⌘↵. The form is canceled, never saved.
+  // 1. Where shortcuts are shown: a new Season calendar event (N), the Event type
+  //    dropdown opened — its search field shows the T hint and lists the team's
+  //    types, and the form's buttons show Cancel Esc / Create event ⌘↵. The form
+  //    is canceled, never saved.
   if (want('hints')) await step('hints', async () => {
     await page.goto(`${BASE}/planner/calendar?group=${GROUP}&week=${WEEK}`, { waitUntil: 'domcontentloaded', timeout: 60000 });
     await page.waitForTimeout(5000);
@@ -110,7 +111,7 @@ if (!fs.existsSync(path.join(HERE, 'session.json'))) {
     if (/\/login/i.test(page.url())) throw new Error('session expired — see check-session.mjs');
     await page.locator('[data-cy="planner-new-event"]').click();
     await page.waitForTimeout(1800);
-    await page.locator('[data-cy="planner-add-location"]').click();
+    await page.locator('[data-cy="planner-event-type"]').click();
     await page.waitForTimeout(1200);
     await page.mouse.move(5, 500);
     await shot(page, 'hints');

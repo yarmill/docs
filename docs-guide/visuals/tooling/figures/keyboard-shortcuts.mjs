@@ -8,17 +8,12 @@
 export const module = 'keyboard-shortcuts';
 
 export const FIGURES = {
-  // Bottom: the Season calendar's new-event form with the Location dropdown open —
-  // where shortcuts are shown (button labels, a dropdown's search field). Shot
-  // 2026-12-11; the form spans x ≈ 1350–2400, y ≈ 1050–1950, so a bottom-anchored
-  // 1800×1100 crop holds it with a margin of calendar around it.
-  'hints': {
-    src: 'hints.png', align: 'bottom', size: [1800, 1100],
-    callouts: [
-      { at: [2112, 1560], label: 'In a search field', sub: 'L opens this dropdown' },
-      { at: [2375, 1882], label: 'On a button', sub: 'Esc cancels, ⌘↵ creates' },
-    ],
-  },
+  // Bottom, FULL WIDTH: the Season calendar's new-event form with the Event type
+  // dropdown open — where shortcuts are shown (button labels, a dropdown's search
+  // field). Full width on purpose: the form opens near the middle of the window,
+  // and a narrower crop made it look docked to the right (rejected 12/2026).
+  // Callout anchors are set against the raw once it's shot.
+  'hints': { src: 'hints.png', align: 'bottom', size: [3200, 1150] },
 
   // Top right: the Week grid with Wednesday selected by ⌘-click on its header.
   // 1560 wide starts the crop just right of the day cards. Tue/Thu are filled so the selection reads against neighbors; the gray
