@@ -1315,3 +1315,71 @@
 @media (prefers-reduced-motion: reduce) {
   .ym-row-link:hover .ym-row-arrow { transform: none; }
 }
+
+/* Key caps in prose (<kbd> in MDX) — the "Shortcut Icons" component from the
+   Yarmill GUI Library 1.5 (Figma node 4069:5811), bordered variant: mono glyph,
+   Neutral glyph (#6F6E8C light / #A3A2B5 dark = --ym-muted), 1px Neutral-Darker
+   border in dark (= --ym-line), 4px radius, 16px tall, 12px glyph, 2–3px padding. */
+#ym-page kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 3px;
+  font-family: var(--ym-font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  vertical-align: middle;
+  color: var(--ym-muted);
+  background: transparent;
+  border: 1px solid var(--ym-line);
+  border-radius: 4px;
+}
+#ym-page kbd[data-glyph] { padding: 0 1px; }
+#ym-page kbd + kbd { margin-left: 2px; }
+#ym-page .ym-kbd-glyph {
+  display: block;
+  width: 12px;
+  height: 12px;
+  background-color: currentColor;
+  -webkit-mask: var(--ym-kbd-src) center / 12px 12px no-repeat;
+  mask: var(--ym-kbd-src) center / 12px 12px no-repeat;
+}
+
+/* ---- Shortcut cheat sheet: every table the same width and column grid ----
+   Wrap the tables in <div className="ym-shortcuts"> (Keyboard shortcuts page).
+   Gfm tables are display:block (scroll on overflow), which sizes each one to its
+   content; a cheat sheet reads better with one grid down the page. */
+.ym-shell #ym-page .prose .ym-shortcuts table { display: table; table-layout: fixed; width: 100%; }
+.ym-shell #ym-page .prose .ym-shortcuts :is(th, td):first-child { width: 46%; }
+.ym-shell #ym-page .prose .ym-shortcuts :is(th, td):not(:first-child) { width: 27%; }
+
+/* Phone screen recordings: portrait, so they sit centered at phone size instead of
+   stretching to the column (a 700px-wide portrait video would be ~1500px tall). */
+.ym-shell #ym-page .prose .ym-frame-media video.ym-phone {
+  width: auto;
+  max-width: 100%;
+  max-height: min(70vh, 600px);
+  margin: 0 auto;
+  border-radius: 24px;
+}
+
+/* A recording in Apple's iPhone 18 Pro frame (tooling/sim-frame.sh, frame from Apple's iOS 27
+   Figma kit). The video is transparent outside the device (HEVC / VP9 with alpha) and has its
+   drop shadow baked in, so no rounding, masking or filter here — Safari draws a CSS
+   drop-shadow around the whole box, not the video's alpha. */
+.ym-shell #ym-page .prose .ym-frame-media video.ym-phone-framed {
+  border-radius: 0;
+}
+
+/* <UiIcon> — inline icon for an unlabeled control, sits on the text like a glyph. */
+#ym-page .ym-ui-icon {
+  display: inline-block;
+  vertical-align: -0.22em;
+}

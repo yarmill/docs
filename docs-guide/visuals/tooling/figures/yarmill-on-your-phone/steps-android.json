@@ -1,0 +1,72 @@
+{
+  "device": "pixel-10-pro",
+  "_measured": "measure-sim-targets.py on raw/yarmill-on-your-phone/and-step-*.png (Pixel 10 Pro emulator, Android 16, Chrome 158; capture px 1280×2856). Inner ring edge = control + gap.",
+  "phones": [
+    {
+      "raw": "and-step-menu",
+      "n": 1,
+      "badge": "bl",
+      "_m": "⋮ dots 1202–1214 × 216–264",
+      "circle": [
+        1208,
+        240,
+        46
+      ]
+    },
+    {
+      "raw": "and-step-install-item",
+      "n": 2,
+      "badge": "l",
+      "_m": "menu panel x ≈ 460–1270; item row 2337–2481",
+      "rect": [
+        476,
+        2341,
+        780,
+        136
+      ],
+      "radius": 28
+    },
+    {
+      "raw": "and-step-sheet",
+      "n": 3,
+      "badge": "tr",
+      "_m": "Install row card 72–1208 × 2298–2502, top r ≈ 70",
+      "rect": [
+        64,
+        2290,
+        1152,
+        220
+      ],
+      "radius": [
+        78,
+        78,
+        14,
+        14
+      ]
+    },
+    {
+      "raw": "and-step-dialog",
+      "n": 4,
+      "badge": "b",
+      "_m": "Install text 1016–1123 × 1770–1800",
+      "rect": [
+        976,
+        1741,
+        187,
+        88
+      ],
+      "radius": 44
+    },
+    {
+      "raw": "and-step-home",
+      "n": 5,
+      "badge": "r",
+      "_m": "new icon circle c (196, 322) r 91",
+      "circle": [
+        196,
+        322,
+        105
+      ]
+    }
+  ]
+}

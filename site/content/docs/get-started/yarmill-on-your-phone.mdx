@@ -1,0 +1,123 @@
+---
+title: "Yarmill on your phone"
+sidebarTitle: "On your phone"
+description: "Set up Yarmill on your iPhone or Android phone for the best mobile experience."
+---
+
+<PageMeta audience="Everyone" where="iPhone & Android" />
+
+<Frame variant="marketing" bleed="top bottom" caption="Yarmill from the home screen: the full app, Yollanda included.">
+  <img src="/images/yarmill-on-your-phone/phones-goals-yollanda.png" alt="Two iPhones side by side running Yarmill full-screen from the home screen. The first shows Jamie's Goals, starting with the current-season goal &quot;Add strength without losing sharpness&quot;. The second shows Jamie asking Yollanda &quot;How's my progress on my strength goal?&quot; and her answer: the goal is marked Off track, but the squat is progressing well, followed by a table of key results (back squat from 110 kg, 10 m sprint from 1.72 s)." />
+</Frame>
+{/* NOTE(yarmill): both screens are real iOS Simulator captures of the home-screen web app
+(iPhone 18 Pro, iOS 27.2, Jamie Tartt, AFC Richmond, 12/2026; status bar set to 09:41);
+framed in Apple's iPhone 18 Pro bezel from the iOS and iPadOS 27 Figma kit
+(compose-sim-phones.mjs hero). */}
+
+Saved to your home screen, Yarmill opens full-screen, without the browser's address bar, and
+with every module you use on a computer. It's how we recommend using Yarmill on a phone, for
+coaches and athletes alike.
+
+## Add Yarmill to your home screen
+
+Sign in to Yarmill in your phone's browser first, then:
+
+<Tabs items={["iPhone", "Android"]}>
+  <Tab title="iPhone">
+    <Frame caption="In Safari: 1 [[safari-menu]] → 2 Share → 3 View More → 4 Add to Home Screen → 5 Add">
+      <img src="/images/yarmill-on-your-phone/steps-iphone.png" alt="Five iPhone screens in a row, each with the control to tap ringed and numbered. 1: Yarmill's Season calendar in Safari, the menu button (three lines) next to the address. 2: the menu that opens, Share. 3: the share sheet, View More. 4: the expanded sheet, Add to Home Screen. 5: the Add to Home Screen dialog with Open as Web App on, the Add button." />
+    </Frame>
+    {/* Real iOS Simulator frames (iPhone 18 Pro, iOS 27.2, Jamie Tartt, AFC Richmond) from the
+    install recording; rings measured from the pixels (docs-guide/visuals/tooling/
+    measure-sim-targets.py) and drawn by compose-sim-phones.mjs steps from
+    figures/yarmill-on-your-phone/steps-iphone.json. */}
+
+    <Steps>
+      <Step title="Open Yarmill in Safari">
+        Go to your workspace URL (for example `your-club.yarmill.com`) and sign in.
+      </Step>
+      <Step title="Tap Share">
+        Tap **<UiIcon name="safari-menu" />** next to the address, then **Share**. On older iPhones, tap the **Share**
+        button (the square with an arrow pointing up) at the bottom of Safari.
+      </Step>
+      <Step title="Choose Add to Home Screen">
+        Tap **View More** if you don't see it, then **Add to Home Screen**. Leave **Open as Web
+        App** on, and tap **Add**.
+      </Step>
+    </Steps>
+
+    <Frame caption="Yarmill in Safari → [[safari-menu]] → Share → View More → Add to Home Screen → Add, and it's on your home screen.">
+      <video className="ym-phone ym-phone-framed" controls muted playsInline preload="metadata" poster="/images/yarmill-on-your-phone/add-to-home-screen-iphone-poster.png">
+        <source src="/images/yarmill-on-your-phone/add-to-home-screen-iphone.mov" type='video/quicktime; codecs="hvc1"' />
+        <source src="/images/yarmill-on-your-phone/add-to-home-screen-iphone.webm" type="video/webm" />
+      </video>
+    </Frame>
+    {/* Recorded 2026-12-11 on the iOS Simulator (iPhone 18 Pro, iOS 27.2), Jamie Tartt (AFC
+    Richmond demo), already signed in, with a tap marker before each tap, between two branded
+    title cards (docs-guide/visuals/tooling/sim-card.mjs: "Yarmill on your home screen" cover, which
+    is also the poster, and an "Open it like any app" end card; not captures) and a pulse on the
+    new icon: home screen → Safari → "yarmill" → the Season calendar
+    from history → menu (three lines) → Share → View More → Add to Home Screen → Add → the icon (held). Waits
+    and Safari's app-launch zoom are cut. Frame: "iPhone 18 Pro - Black - Portrait" from Apple's iOS and iPadOS 27 Figma kit
+    (docs-guide/visuals/tooling/sim-frame.sh). The video itself is transparent outside the
+    device, shadow baked in: HEVC with alpha (.mov, Safari) first, VP9 with alpha (.webm, Chrome/Firefox) second;
+    Chrome declines the hvc1 source, so it never plays the HEVC without its alpha. */}
+  </Tab>
+  <Tab title="Android">
+    <Frame caption="In Chrome: 1 ⋮ → 2 Install and create shortcut → 3 Install → 4 Install">
+      <img src="/images/yarmill-on-your-phone/steps-android.png" alt="Five Android phone screens in a row, each with the control to tap ringed and numbered. 1: Yarmill's Season calendar in Chrome, the ⋮ menu button in the top-right corner. 2: the menu that opens, Install and create shortcut. 3: the Install and create shortcut sheet, Install. 4: the Install app dialog for Yarmill, the Install button. 5: the home screen with the new Yarmill icon." />
+    </Frame>
+    {/* Real Android Emulator frames (Pixel 10 Pro, Android 16, Chrome 158, Jamie Tartt, AFC
+    Richmond, 12/2026) from the install recording; rings measured from the pixels
+    (docs-guide/visuals/tooling/measure-sim-targets.py) and drawn by compose-sim-phones.mjs steps
+    from figures/yarmill-on-your-phone/steps-android.json. Frame: "Pixel 10 Pro/Moonstone" from
+    the BRIX Templates Google Pixel 10 Pro mockups (Figma Community). */}
+
+    <Steps>
+      <Step title="Open Yarmill in Chrome">
+        Go to your workspace URL (for example `your-club.yarmill.com`) and sign in.
+      </Step>
+      <Step title="Open the menu">
+        Tap **⋮** in the top-right corner of Chrome, then **Install and create shortcut**.
+      </Step>
+      <Step title="Install Yarmill">
+        Tap **Install**, then **Install** again to confirm. On older versions of Chrome, the menu
+        item is called **Add to Home screen** or **Install app**.
+      </Step>
+    </Steps>
+
+    <Frame caption="Yarmill in Chrome → ⋮ → Install and create shortcut → Install → Install, and it's on your home screen.">
+      <video className="ym-phone ym-phone-framed" controls muted playsInline preload="metadata" poster="/images/yarmill-on-your-phone/add-to-home-screen-android-poster.png">
+        <source src="/images/yarmill-on-your-phone/add-to-home-screen-android.mov" type='video/quicktime; codecs="hvc1"' />
+        <source src="/images/yarmill-on-your-phone/add-to-home-screen-android.webm" type="video/webm" />
+      </video>
+    </Frame>
+    {/* Recorded 2026-12-11 on the Android Emulator (Pixel 10 Pro, Android 16, Chrome 158 signed
+    in to a Google account, so Chrome installs a real app: no Chrome badge on the icon), Jamie
+    Tartt (AFC Richmond demo), already signed in, with a tap marker before each tap, between the
+    same branded title cards as the iPhone video (sim-card.mjs SCREEN=android; not captures) and
+    a pulse on the new icon: home screen → Chrome on the Season calendar → ⋮ → Install and
+    create shortcut → Install → Install → home screen, where the launcher scrolls to the new
+    icon. Chrome's launch zoom and the install wait are cut. Frame: "Pixel 10 Pro/Moonstone"
+    from the BRIX Templates Figma mockups (DEVICE=pixel docs-guide/visuals/tooling/sim-frame.sh);
+    transparent, shadow baked in, like the iPhone video. */}
+  </Tab>
+</Tabs>
+
+<Tip>Not sure of your workspace URL? It's in your confirmation email.</Tip>
+
+## Home screen or the mobile app?
+
+Yarmill also has native **iOS and Android apps**, made for athletes. Both work — pick the
+one that fits:
+
+- **Home screen (recommended)** — the full Yarmill, for coaches and athletes.
+- **Mobile app** — athletes only, focused on today: the plan, logging the day, and watch
+  data. It asks for your workspace URL when you sign in. On iPhone it also offers a home-screen
+  **widget** with your training plan, and it's where you connect **Apple Health / Apple Watch**.
+
+## Related
+
+- [For athletes](/en/get-started/for-athletes) — your first steps in Yarmill
+- [Connect a watch](/en/tutorials/connect-a-watch) — get your training data in automatically
+- [Keyboard shortcuts](/en/get-started/keyboard-shortcuts) — for when you're on a computer

@@ -19,6 +19,8 @@ import { Accordion, AccordionGroup } from '@/components/mdx/Accordion';
 import { PageMeta } from '@/components/mdx/PageMeta';
 import { TutorialMeta } from '@/components/mdx/TutorialMeta';
 import { Heading } from '@/components/mdx/Heading';
+import { Kbd } from '@/components/mdx/Kbd';
+import { UiIcon } from '@/components/mdx/UiIcon';
 
 /**
  * Base `<a>` override: root-relative and hash links route through next/link
@@ -62,6 +64,8 @@ const customComponents = {
   AccordionGroup,
   PageMeta,
   TutorialMeta,
+  Kbd,
+  UiIcon,
 } as const;
 
 /**

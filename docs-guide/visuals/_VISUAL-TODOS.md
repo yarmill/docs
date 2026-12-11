@@ -227,3 +227,60 @@
   first box can't be labeled accurately yet. Draw it once that's confirmed.
 - Lands in: images/api-reference/file-flow.png  →  used by
   en/api-reference/register-a-file.mdx (hero)
+## Phone + keyboard shortcuts pages (migrated from the Notion "Tipy a Triky" page)
+> Web-app shots: AFC Richmond, coach Ted Lasso, via `yarmill-figures`. Phone recordings need a
+> real device (iOS Safari / Android Chrome); motion follows the `yarmill-visuals` brief.
+
+### yarmill-on-your-phone — iPhone steps   [composition]   ☑ (shot 2026-12-11)
+- State: five iOS Simulator frames from the install recording in one row — ☰ menu button, Share,
+  View More, Add to Home Screen (sheet at rest, 37.2 s — later frames show the row pressed), Add —
+  each control ringed in brand indigo (stroke only, no halo) and numbered 1–5; badges sit clear of
+  every tap target. Rings measured from the pixels with `tooling/measure-sim-targets.py`, spec in
+  `figures/yarmill-on-your-phone/steps-iphone.json` →
+  `node compose-sim-phones.mjs steps yarmill-on-your-phone steps-iphone figures/yarmill-on-your-phone/steps-iphone.json --publish`.
+- Lands in: images/yarmill-on-your-phone/steps-iphone.png  →  before the iPhone steps in en/get-started/yarmill-on-your-phone.mdx
+
+### yarmill-on-your-phone — Hero   [composition]   ☑ (shot 2026-12-11)
+- State: two iPhones side by side (no overlap) from the home-screen web app on the iOS Simulator
+  (Jamie Tartt): Goals (top half) + Yollanda answering "How's my progress on my strength goal?"
+  (bottom half: Off track, key-result table), in Apple's iPhone 18 Pro bezel from the iOS 27
+  Figma kit (`tooling/assets/`). Earlier: drawn status bar, drawn body, single phone, overlap,
+  and the weak "When is our next match?" answer were rejected. raw/…/sim-goals.png +
+  sim-yollanda-strength.png →
+  `node compose-sim-phones.mjs hero yarmill-on-your-phone phones-goals-yollanda sim-goals sim-yollanda-strength --publish`.
+- Lands in: images/yarmill-on-your-phone/phones-goals-yollanda.png  →  used by en/get-started/yarmill-on-your-phone.mdx
+
+### yarmill-on-your-phone — Install on iPhone   [motion: GIF/MP4]   ☑ (recorded 2026-12-11)
+- iOS Simulator (iPhone 18 Pro, iOS 27.2), Jamie Tartt, already signed in in Safari: home
+  screen → Safari (blank start page) → type "yarmill" → Season calendar from history → ☰ →
+  Share → View More → Add to Home Screen → Add → icon on the home screen (held ~2 s).
+  `simctl status_bar override --time 9:41`, `recordVideo`, waits cut (and a 1-frame menu flash
+  during load), Apple's "iPhone 18 Pro - Black - Portrait" bezel from the iOS and iPadOS 27 Figma kit (`tooling/assets/`), composited by `tooling/sim-frame.sh` into a transparent video with its shadow baked in (HEVC+alpha .mov for Safari, VP9+alpha .webm for the rest) — no CSS mask or filter. Branded cover + end card: `node sim-card.mjs out/yarmill-on-your-phone/card-cover.png cover "Yarmill on your home screen"` and `… card-end.png end "Open it like any app"`, passed as `COVER=… END=… PULSE="21.85:610:399"` (icon pulse) to `sim-frame.sh`; 28.4 s, poster = cover. Tap markers (`sim-frame.sh` 5th arg) at `1.85:281:1443 2.75:340:1465 6.47:390:575 11.2:205:1465 13.33:302:743 15.57:596:1398 17.73:278:1143 20.63:634:180`. Safari's launch zoom (5.5–6.4 s) is cut: segments `3.5:5.45 6.5:6.9 9.6:11.0 13.6:15.8 17.9:20.6 20.9:23.0 24.8:27.0 29.8:32.0 36.2:38.4 40.1:43.0 46.3:47.8` of sim3.mp4.
+- Lands in: images/yarmill-on-your-phone/add-to-home-screen-iphone.{mov,webm} + -poster.png  →  used by en/get-started/yarmill-on-your-phone.mdx
+
+### yarmill-on-your-phone — Install on Android   [motion + steps]   ☑ (2026-12-11, Android Emulator)
+- Flow (Chrome 158): ⋮ → Install and create shortcut → Install → Install (dialog) → the icon on its own home-screen page. Chrome must be signed in to a Google account (Play) to install a real app (WebAPK, clean icon); without one it falls back to a Chrome-badged shortcut.
+- Device: Android Emulator AVD "yarmill-pixel" (pixel_10_pro, Android 16 Play image, 1280×2856), status bar in demo mode (09:41, full battery and Wi-Fi). Recorded with `adb emu screenrecord start --time-limit 40 take.webm`; Jamie Tartt, AFC Richmond, Season calendar. Raws: `tooling/raw/yarmill-on-your-phone/and-step-*.png`.
+- Frame: "Pixel 10 Pro/Moonstone" from the BRIX Templates "Google Pixel 10 Pro Free Mockups" Figma Community file (node 896:10457), exported at 1.4562× so the screen opening is 1280×2857 at 63,64; background removed, screen cut out (`tooling/assets/pixel-10-pro-moonstone.png` + `pixel-10-pro-screen-mask.png`).
+- Steps picture: `node compose-sim-phones.mjs steps yarmill-on-your-phone steps-android figures/yarmill-on-your-phone/steps-android.json` (`"device": "pixel-10-pro"`).
+- Video: `DEVICE=pixel COVER=out/…/card-cover-android.png END=out/…/card-end-android.png PULSE="16.0:196:322" bash sim-frame.sh take.webm add-to-home-screen-android "0:2.35 2.75:15.3 20.05:24.6" 0.8 "2.15:788:2364 5.2:1208:240 7.2:900:2409 9.5:640:2400 11.7:1068:1787"` (taps and pulse in device px; Chrome's launch zoom and the install wait cut).
+- Lands in: images/yarmill-on-your-phone/steps-android.png + add-to-home-screen-android.{mov,webm} + -poster.png  →  used by en/get-started/yarmill-on-your-phone.mdx
+
+### keyboard-shortcuts — Quick menu (⌘K)   [dropped]
+- Shot 2026-12-11, then removed when the page became a cheat sheet (no hero).
+
+### keyboard-shortcuts — Where shortcuts are shown   [still]   ☑ (shot 2026-12-11)
+- State: Season calendar new-event form, Event type dropdown open — the T hint in its search
+  field, Create event ⌘↵ on the button. Full window width, no callouts. Canceled, never saved.
+- Spec ready: ONLY=hints node capture.mjs keyboard-shortcuts (needs a Ted Lasso session).
+- Lands in: images/keyboard-shortcuts/hints.png  →  used by en/get-started/keyboard-shortcuts.mdx
+
+### keyboard-shortcuts — Emoji picker   [dropped]
+- The picker is macOS UI, not Yarmill — the headless capture can't show it, and the text
+  carries the shortcut on its own. Figure removed from the page.
+
+### keyboard-shortcuts — ⌘-click to clear a day   [still]   ☑
+- Shot 2026-12-10: Entire Group week grid, Wednesday selected by ⌘-click (Total Time / Run
+  skipped), two callouts. Scratch values typed and cleared in the same capture run.
+- Lands in: images/keyboard-shortcuts/select-day.png  →  used by en/plan/plan.mdx (next to the ⌘-click Tip;
+  moved there when the shortcuts page became a cheat sheet, 12/2026)
