@@ -25,7 +25,7 @@ pohledu.
 {% if has_team_services %}- Kdo může propojit jakou službu, určuje seznam dostupných integrací níže. U většiny zařízení a aplikací propojení dělá sportovec; u týmových integrací je propojení v gesci trenéra nebo administrátora.
 {% else %}- Propojení může udělat jen sportovec. Trenér ani administrátor ne.
 {% endif %}
-#### Dostupné integrace na této instanci
+#### Dostupné integrace v tomto workspace
 {% if athlete_services %}- **Sportovec může propojit**: {{ athlete_services | map(attribute="label") | join(", ") }}.
 {% endif %}{% if coach_services %}- **Trenér může propojit**: {{ coach_services | map(attribute="label") | join(", ") }}.
 {% endif %}{% if admin_services %}- **Administrátor může propojit**: {{ admin_services | map(attribute="label") | join(", ") }}.
@@ -75,7 +75,7 @@ Od momentu odpojení se nebudou nová data do Yarmilla synchronizovat.
 #### Polar specifika
 - Z Polaru Yarmill přebírá jak aktivity (tréninky), tak zdravotní data.
 - Zdravotními daty se myslí informace o spánku, klidové tepové frekvenci, HRV a Nightly Recharge (vlastní noční skóre regenerace od Polaru). Synchronizují se z Polar zařízení, která je umí měřit - tedy z Polar hodinek s měřením spánku a z náramku Polar Loop.
-- Zdravotní data z Polaru se chovají stejně jako zdravotní data z ostatních služeb (Garmin, WHOOP, Oura Ring): zobrazují se v {{translations.reality}} u daného dne a využívají se v {{translations.recoveryAnalysis}} (pokud je na této instanci k dispozici - viz přehled analytických výstupů níže).
+- Zdravotní data z Polaru se chovají stejně jako zdravotní data z ostatních služeb (Garmin, WHOOP, Oura Ring): zobrazují se v {{translations.reality}} u daného dne a využívají se v {{translations.recoveryAnalysis}} (pokud je v tomto workspace k dispozici - viz přehled analytických výstupů níže).
 - Zdravotní data se synchronizují automaticky, jakmile má sportovec propojený svůj Polar účet. Sportovci, kteří už Polar propojený mají, nemusí dělat nic ani nic znovu propojovat.
 - Polar umí ke každé aktivitě posílat také informaci o nastavených tepových zónách.
 - Zapnutí/vypnutí přebírání tepových zón přímo z Polaru se zobrazí ve webové aplikaci pod sekcí {{translations.appsAndDevices}} při propojené integraci s Polarem.
@@ -105,7 +105,7 @@ Od momentu odpojení se nebudou nová data do Yarmilla synchronizovat.
 - Dotažení historických dat je možné pro Garmin, Oura Ring a WHOOP. Řešíme ho individuálně. Napiš nám na <support@yarmill.com>.
 
 ### Trenér a Admin
-- Vidí synchronizovaná data svých sportovců v jejich tréninkovém deníku ({{translations.reality}}) (podle nastavení instance). To platí pro data o aktivitách i o spánku.
+- Vidí synchronizovaná data svých sportovců v jejich tréninkovém deníku ({{translations.reality}}) (podle nastavení workspace). To platí pro data o aktivitách i o spánku.
 - Vidí data také v příslušných analýzách, které je využívají, pokud k nim má přístup (např. {{translations.trendAnalysis}} nebo {{translations.recoveryAnalysis}}, pokud jsou dostupné - viz přehled analytických výstupů níže).
 
 ### Troubleshooting / Problémy
@@ -146,18 +146,16 @@ Od momentu odpojení se nebudou nová data do Yarmilla synchronizovat.
 
 ---
 
-## 2) Přístup, přihlášení a URL týmu
+## 2) Přístup, přihlášení a URL workspace
 
 ### Společné principy
-- Yarmill funguje na principu samostatných instancí pro každý tým.
-- Instance znamená samostatná verze, samostatný workspace, který je nakonfigurovaný na míru daného sportu a podle požadavků a metodiky konkrétního týmu.
-- Každá instance Yarmilla má svou vlastní URL (například csb.yarmill.com, sigma.yarmill.com apod.).
-- Tým se tady rozumí sportovní svaz, federace, rezortní sportovní organizace nebo klub (typicky v případě fotbalu a kolektivních sportů).
-- Trenéři, sportovci, fyzioterapeuti a další uživatelé se vždy přihlašují do své instance Yarmilla, nebo instance jejich týmu (svazu, klubu).
-- URL týmu znamená právě specifickou URL adresu, na které je instance Yarmilla daného týmu.
-- Uživatelé potřebují znát URL svého týmu, aby se mohli do svého Yarmilla přihlásit.
-- Každý uživatel dané instance musí být pozvaný administrátorem. Yarmill funguje jako uzavřená aplikace – administrátoři týmu určují, koho do aplikace pozvou. Není možné se sám od sebe registrovat.
-- Yarmill nefunguje v tomto jako veřejně dostupné aplikace, které stačí stáhnout, nainstalovat, zaregistrovat se a používat. Ani jako veřejné webové aplikace, kam si může každý vytvořit účet a používat je. To není možné vzhledem k velice specifickému nastavení pro každý tým.
+- Každá organizace - sportovní svaz, federace, rezortní sportovní organizace, akademie nebo klub - má svůj vlastní Yarmill workspace.
+- Workspace je vlastní Yarmill dané organizace, nakonfigurovaný na míru jejímu sportu a podle jejích požadavků a tréninkové metodiky.
+- Každý workspace má svou vlastní webovou adresu - URL workspace (například csb.yarmill.com, sigma.yarmill.com apod.).
+- Trenéři, sportovci, fyzioterapeuti a další uživatelé se vždy přihlašují do workspace své organizace.
+- Uživatelé potřebují znát URL svého workspace, aby se mohli do svého Yarmilla přihlásit.
+- Každý uživatel daného workspace musí být pozvaný administrátorem. Yarmill funguje jako uzavřená aplikace – administrátoři workspace určují, koho do něj pozvou. Není možné se sám od sebe registrovat.
+- Yarmill nefunguje v tomto jako veřejně dostupné aplikace, které stačí stáhnout, nainstalovat, zaregistrovat se a používat. Ani jako veřejné webové aplikace, kam si může každý vytvořit účet a používat je. To není možné vzhledem k velice specifickému nastavení každého workspace.
 
 {% if available_languages %}
 ### Lokalizace (jazykové mutace)
@@ -166,37 +164,37 @@ Od momentu odpojení se nebudou nová data do Yarmilla synchronizovat.
 - Mobilní aplikace přebírá automaticky jazyk telefonu, pokud je tento v seznamu dostupných jazyků.
 {% endif %}
 
-### URL týmu
-- URL týmu je webová adresa, na které běží instance Yarmilla pro daný tým.
-- Každý uživatel dostane informaci o URL svého týmu v emailu s potvrzením registrace.
-- URL týmu se skládá typicky z názvu nebo zkratky daného klubu/svazu následované doménou Yarmilla (yarmill.com), tedy obecně https://nazev-tymu.yarmill.com.
-- URL tvého týmu je: {{instance_url}}
+### URL workspace
+- URL workspace je webová adresa, na které běží Yarmill workspace dané organizace.
+- Každý uživatel dostane informaci o URL svého workspace v emailu s potvrzením registrace.
+- URL workspace se skládá typicky z názvu nebo zkratky daného klubu/svazu následované doménou Yarmilla (yarmill.com), tedy obecně https://nazev-klubu.yarmill.com.
+- URL tvého workspace je: {{instance_url}}
 
 ### Registrace
 - Yarmill funguje jako uzavřená aplikace. Každý uživatel musí být pozvaný. Není možné se sám od sebe registrovat bez pozvánky.
-- Pozvánku do Yarmilla (dané instance Yarmilla) pro trenéry, sportovce i další uživatele posílá administrátor instance.
+- Pozvánku do Yarmilla (daného workspace) pro trenéry, sportovce i další uživatele posílá administrátor workspace.
 - Registrace probíha skrz pozvánku, kterou uživatel dostane emailem.
-- V pozvánce kliká na tlačítko pro registraci (přidání se k danému týmu) a tím se dostává do webového registračního formuláře.
+- V pozvánce kliká na tlačítko pro registraci (přidání se do workspace) a tím se dostává do webového registračního formuláře.
 - V rámci registrace každý uživatel schvaluje licenční podmínky (tzv. EULA), vyplňuje základní informace, nastavuje si avatara a heslo pro přístup do Yarmilla.
-- Po dokončení registrace přijde uživateli potvrzovací email, kde je uvedená také URL týmu.
+- Po dokončení registrace přijde uživateli potvrzovací email, kde je uvedená také URL workspace.
 - Pozvánka k registraci má omezenou platnost. Pokud ji uživatel prošvihne, nebude mu registrace povolena a musí napsat adminovi, aby mu pozvánku obnovil.
 
 ### Přihlášení
 - Přihlášení funguuje pouze pro registrované uživatele (tedy ty, kteří byli pozvaní a dokončili registrační proces).
-- Pro přihlašování do Yarmilla je nutné znát URL týmu, do kterého se chce uživatel přihlásit.
+- Pro přihlašování do Yarmilla je nutné znát URL workspace, do kterého se chce uživatel přihlásit.
 - Jako přihlašovací údaje se používá email (ten, na který uživatel obdržel pozvánku a potvrzení registrace) a heslo, které si uživatel nastavil během registrace.
 
 #### Postup pro přihlášení do webové aplikace Yarmill
-1. Ve webovém prohlížeči zadej celou URL týmu (do adresního řádku). Druhou možností je otevřít web Yarmilla na https://yarmill.com, kliknout na Přihlásit se a následně doplnit předvyplněnou URL týmu (předvyplněná je závěrečná část ".yarmill.com").
-2. Otevře se přihlašovací obrazovka dané instance (daného týmu).
+1. Ve webovém prohlížeči zadej celou URL workspace (do adresního řádku). Druhou možností je otevřít web Yarmilla na https://yarmill.com, kliknout na Přihlásit se a následně doplnit předvyplněnou URL workspace (předvyplněná je závěrečná část ".yarmill.com").
+2. Otevře se přihlašovací obrazovka daného workspace.
 3. Vyplň email a heslo (přihlašovací údaje, které znáš z registrace) a potvrď.
 - Z aplikace není nutné se odhlašovat. Do odhlášení zůstane Yarmill na daném počítači přihlášený a není tak nutné při zavření a znovuotevření zadávat přihlašovací údaje znovu.
 
 #### Postup pro přihlášení do mobilní aplikace Yarmill
 - Mobilní aplikace funguje pouze pro sportovce. Trenéři, admini a další uživatelé používají pouze webovou verzi Yarmilla.
 1. Otevři mobilní aplikaci na iOS nebo Android zařízení.
-2. V prvním kroku zadej URL týmu. (Počáteční "https://" část, ani koncová ".yarmill.com" část, která už je fixně předvyplněna, se nezadává. Sportovec doplňuje pouze tu část se zkratkou/názvem týmu.)
-3. Ukáže se přihlašovací obrazovka s názvem tvého týmu (podle zadané URL týmu).
+2. V prvním kroku zadej URL workspace. (Počáteční "https://" část, ani koncová ".yarmill.com" část, která už je fixně předvyplněna, se nezadává. Sportovec doplňuje pouze tu část se zkratkou/názvem klubu nebo svazu.)
+3. Ukáže se přihlašovací obrazovka s názvem tvého workspace (podle zadané URL workspace).
 4. Vyplň email a heslo (přihlašovací údaje, které znáš z registrace) a potvrď.
 
 ### Používání Yarmilla z mobilu
@@ -224,10 +222,10 @@ Od momentu odpojení se nebudou nová data do Yarmilla synchronizovat.
 - Přihlašovací email je ten, na který ti přišla pozvánka k registraci do Yarmilla.
 - Pokud email nevíš, musíš požádat admina nebo tvého trenéra, aby se podívali do Yarmilla a sdělili ti ho.
 
-#### Nevím URL týmu
-- URL týmu najdeš v emailu s potvrzením registrace do Yarmilla.
-- Typicky se skládá z názvu nebo zkratky daného klubu/svazu následované doménou Yarmilla (yarmill.com), tedy obecně https://nazev-tymu.yarmill.com.
-- Pokud URL týmu nenajdeš, napiš nám na <support@yarmill.com> a popiš, do jakého svazu nebo klubu patříš (jaký sport děláš).
+#### Nevím URL workspace
+- URL workspace najdeš v emailu s potvrzením registrace do Yarmilla.
+- Typicky se skládá z názvu nebo zkratky daného klubu/svazu následované doménou Yarmilla (yarmill.com), tedy obecně https://nazev-klubu.yarmill.com.
+- Pokud URL workspace nenajdeš, napiš nám na <support@yarmill.com> a popiš, do jakého svazu nebo klubu patříš (jaký sport děláš).
 
 #### Jiný problém / Nevím si rady
 - Napiš nám na <support@yarmill.com>. Snažíme se odpovědět typicky během pár minut.
@@ -250,17 +248,17 @@ Od momentu odpojení se nebudou nová data do Yarmilla synchronizovat.
   - slovní popis obsahu (náplně) tréninku - občas označované jako tzv. levá strana - a
   - číselné zaznamenání - tzv. pravá strana, která obsahuje sadu obecných (OTU) a specifických (STU) tréninkových ukazatelů, které trénink kvantifikují časem, počtem, kilometrama apod.
   - tréninková skutečnost může navíc obsahovat položky pro pocitové hodnocení sportovce apod.
-- Struktura textové části (levá strana) strany i sada ukazatelů (pravá strana) jsou nastavené specificky pro danou instanci Yarmilla.
+- Struktura textové části (levá strana) strany i sada ukazatelů (pravá strana) jsou nastavené specificky pro daný workspace.
 - Kopírování může mít různé významy:
   - Trenér a admin můžou kopírovat plán od skupiny k jednotlivým sportovcům (rozeslání/publikace plánu), ale také k jiným skupinám, do jiného týdne apod.
-  - Sportovec kopírováním plánu typicky myslí import plánu do skutečnosti - tato možnost musí být administrátorem povolená a závisí to na konkrétní instanci. V konfiguraci dané instance je také počet dní, po které lze tuto funkčnost zpětně použít (například 3 dny znamená, že sportovec může možnost zkopírování plánu do skutečnosti použít pouze pro dnešek a tři dny zpětně. Starší dny už nebude moci importovat z plánu.
+  - Sportovec kopírováním plánu typicky myslí import plánu do skutečnosti - tato možnost musí být administrátorem povolená a závisí to na konkrétním workspace. V konfiguraci daného workspace je také počet dní, po které lze tuto funkčnost zpětně použít (například 3 dny znamená, že sportovec může možnost zkopírování plánu do skutečnosti použít pouze pro dnešek a tři dny zpětně. Starší dny už nebude moci importovat z plánu.
   
 {% if copy_plan_to_reality %}
 - Sportovec může pro usnadnění/urychlení zápisu deníku použít volbu {{translations.importPlan}}, která zkopíruje data pro daný den z pláno do deníku (skutečnosti). Typické použití je, když sportovec trénink splnil podle plánu nebo jen s mírnou změnou oproti plánu. Jakmile plán naimportuje, může si importovaný zápis upravit tak, aby odpovídal tomu, jak trénink skutečně proběhl.{% if copy_plan_days_valid %} Lze to provést ode dneška pro {{ copy_plan_days_valid }} dní zpětně.{% endif %}
 {% endif %}
 
 ### Vzkazy sportovce trenérovi v plánu (Motiv dne)
-- Sportovec do plánu psát nemůže. Jednou z cest, jak trenérovi předat informaci, je políčko Motiv dne (na instancích, které mají toto políčko v levé straně).
+- Sportovec do plánu psát nemůže. Jednou z cest, jak trenérovi předat informaci, je políčko Motiv dne (ve workspace, který má toto políčko v levé straně).
 - Co sportovec napíše do Motivu dne v {{translations.reality}}, se trenérovi zobrazí v {{translations.plan}} daného sportovce u stejného dne v políčku Motiv dne - jako šedý zástupný text (placeholder).
 - Chová se přesně jako placeholder: jakmile trenér začne do Motivu dne v plánu psát, text sportovce tam zmizí. Do plánu se nekopíruje, zůstává jen ve skutečnosti sportovce.
 - Sportovec tak může trenérovi dát vědět o svých potřebách nebo pevných závazcích (škola, práce, rodinné akce, ...) a trenér je vidí přímo při plánování.
@@ -292,7 +290,7 @@ Od momentu odpojení se nebudou nová data do Yarmilla synchronizovat.
 - Struktura plánu i tréninkové skutečnosti je téměř identická a v týdenním zobrazení se dělí na:
   - tzv. levou stranu = slovní popis obsahu (náplně) tréninku,
   - tzv. pravou stranu = číselné zaznamenání tréninku do tabulky tréninkových ukazatelů (nejčastěji se pro jednotlivé položky vyplňuje čas v dané aktivitě / intenzitě, metry, kilometry, tuny, počty opakování atd.).
-- Konkrétní struktura levé strany (textová políčka) i pravé strany (sada ukazatelů) je dana nastavením instance Yarmilla a je specificky konfigurovaná pro daný svaz / tým podle jeho požadavků a specifik daného sportu.
+- Konkrétní struktura levé strany (textová políčka) i pravé strany (sada ukazatelů) je dána nastavením workspace a je specificky konfigurovaná pro daný svaz / klub podle jeho požadavků a specifik daného sportu.
 - Levá strana obsahuje typicky políčka jako "motiv dne", "dopoledne", "odpoledne", "poznámky" apod. pro textový popis obsahu tréninkových jednotek, slovní hodnocení, pocitové hodnocení, poznámky trenéra / sportovce / fyzioterapeuta atd. V levé straně se také zobrazují záznamy aktivit a spánku z hodinek / sporttesterů a dalších propojených zařízení. Jsou zde také přílohy k danému dni (přiložené soubory).
 - Pravá strana je typicky složená z obecných tréninkových ukazatelů (OTU) a specifických tréninkových ukazatelů (STU). Řádky jsou ukazatele, sloupce jsou jednotlivé dny v týdnu.
 - Správný způsob zápisu konkrétního tréninku do textové i číselné části (levé a pravé strany) si určuje daný tým (svaz, klub). Otázky na způsob zápisu je tedy nejlepší směřovat na trenéry a administrátory.
@@ -311,7 +309,7 @@ Od momentu odpojení se nebudou nová data do Yarmilla synchronizovat.
 {% if workout_import_enabled %}
 ### Předvyplnění pravé strany daty ze sporttesteru
 - Každá aktivita, která se automaticky synchronizovala z propojeného zařízení, má v pravém horním rohu malou ikonku hodinek (v levé straně deníku v {{translations.reality}}).
-- Po kliknutí na ikonku Yarmill načte data dané aktivity a připraví vyplnění pravé strany (tabulky tréninkových ukazatelů) relevantními hodnotami - podle ukazatelů nakonfigurovaných na dané instanci (typicky počet jednotek, celkový čas tréninku, čas v dané aktivitě a čas v jednotlivých intenzitních zónách).
+- Po kliknutí na ikonku Yarmill načte data dané aktivity a připraví vyplnění pravé strany (tabulky tréninkových ukazatelů) relevantními hodnotami - podle ukazatelů nakonfigurovaných v daném workspace (typicky počet jednotek, celkový čas tréninku, čas v dané aktivitě a čas v jednotlivých intenzitních zónách).
 - Než se cokoliv zapíše, Yarmill ukáže, co se vyplní. Pokud už v cílových položkách nějaká hodnota je, zobrazí také tyto konflikty, aby bylo vidět, co by se změnilo.
 - Data se do pravé strany zapíšou až po potvrzení uživatelem. Předvyplněné hodnoty jde potom běžným způsobem upravit.
 - Předvyplnění mohou používat sportovci i trenéři (admini), podle práv na zápis, která do deníku běžně mají.
@@ -340,14 +338,14 @@ Od momentu odpojení se nebudou nová data do Yarmilla synchronizovat.
 - Tabulka pravé strany je v aplikaci pod volbou {{translations.today}} / záložka {{translations.activities}}. Oproti webové aplikaci je zde pouze sloupec pro dnešní den a k tomu navíc sloupec pro dnešní den s hodnotama z plánu.
 
 #### Volno / nemoc / zdravotní omezení
-- Pokud má tým v seznamu ukazatelů v pravé straně ukazatele pro nemoc, zdravotní omezení, volno apod., pak je použij. Je to důležité pro správnou funkčnost dalších částí Yarmilla a pro správná data v přehledech a statistikách.
+- Pokud má tvůj workspace v seznamu ukazatelů v pravé straně ukazatele pro nemoc, zdravotní omezení, volno apod., pak je použij. Je to důležité pro správnou funkčnost dalších částí Yarmilla a pro správná data v přehledech a statistikách.
 
 ### Trenér
 - Tréninkovou skutečnost si zapisuje ideálně sám sportovec.
 - Trenér (s přístupem zápisu) může do skutečnosti (deníku) zapisovat také. Může tedy vést deník úplně za některé sportovce nebo této možnosti využívat pro doplnění jen některých detailů k tréninku či zapsání zpětné vazby k zápisu, který udělal sportovec.
 
 ### Admin
-- Admin může rozhodovat, jaké parametry se sledují (podle konfigurace instance) a kdo má práva zapisovat, kdo pouze číst.
+- Admin může rozhodovat, jaké parametry se sledují (podle konfigurace workspace) a kdo má práva zapisovat, kdo pouze číst.
 
 ### Troubleshooting
 #### Kam mám zapsat ...? Do jakého políčka patří ...?
@@ -369,7 +367,7 @@ Od momentu odpojení se nebudou nová data do Yarmilla synchronizovat.
 ## 5) Zkratky, metriky a významy (HRV, RPE, TRIM, zóny…)
 
 ### Společné principy
-- Význam zkratek typicky specifický pro daný sport a také často i pro daný tým (instanci).
+- Význam zkratek typicky specifický pro daný sport a také často i pro daný workspace.
 - Některé zkratky a metriky mohou být obecné - mají stejný význam napříč různými sporty - například HRV, RPE, ACWR apod. Jedná se často o termíny z obecné teorie řízení sportovního tréninku, nespecifické metriky atd.
 
 ### Troubleshooting
@@ -383,7 +381,7 @@ Od momentu odpojení se nebudou nová data do Yarmilla synchronizovat.
 ## 6) Export, tisk a sdílení
 
 ### Společné principy
-- Kompletní export dat deníku nebo plánu je možný pouze na žádost, kterou musí potvrdit administrátor instance. Napiš nám na support@yarmill.com.
+- Kompletní export dat deníku nebo plánu je možný pouze na žádost, kterou musí potvrdit administrátor workspace. Napiš nám na support@yarmill.com.
 - Všechny analytické výstupy (reporty) lze stáhnout jak PDF soubor. Slouží k tomu tlačítko v pravém horním rohu reportu.
 - Tréninkový plán lze exportovat do PDF pro vybraný týden. Levá a pravá strana se exportují zvlášť. Slouží k tomu tlačíkto v pravém horním rohu. Při exportu levé strany je možné nastavit výsledný vzhled skrz několik možností - jaké parametry do exportu půjdou, jak budou poskládané (horizontálně vedle sebe nebo vertikálně pod sebou), zda se zobrazí popisky parametetrů nebo ne, velikost písma.
 - V deníku i plánu lze ke každému dni přiložit soubory. Jejich přehled pro daného sportovce je ve webové aplikaci v sekci {{translations.files}}. K souborům daného sportovce má přístup on sám a všichni jeho trenéři.
@@ -415,7 +413,7 @@ Od momentu odpojení se nebudou nová data do Yarmilla synchronizovat.
 - Oprávnění **zápis** obecně znamená, že trenér/admin může u dané skupiny a všech jejích sportovců zapisovat a měnit data napříč moduly Yarmilla (zapisovat plán, výsledky testů, závodů, evidovat zranění atd.).
 - Oprávnění **čtení** obecně znamená, že trenér/admin vidí na data skupiny a jejích sportovců, ale nemůže je nikde napříč Yarmillem měnit a upravovat. Často se toto oprávnění používá, aby daný trenér měl náhled na vybrané skupiny a sportovce, ale nemohl jim nic zapisovat.
 - Základní oprávnění zápisu a čtení může měnit admin.
-- Yarmill má vedle tohoto základního nastavení ještě komplexní systém nastavení oprávnění, který umožňuje specifickovat oprávnění na úrovni rolí, skupin i jednotlivých uživatelů pro jednotlivé moduly systému i jednotlivé funkcionality v rámci modulů. Toto nastavení není možné měnit přímo z rozhraní Yarmilla, je součastí implementace instance a změny se řeší požadavkem admina na Yarmill tým.
+- Yarmill má vedle tohoto základního nastavení ještě komplexní systém nastavení oprávnění, který umožňuje specifickovat oprávnění na úrovni rolí, skupin i jednotlivých uživatelů pro jednotlivé moduly systému i jednotlivé funkcionality v rámci modulů. Toto nastavení není možné měnit přímo z rozhraní Yarmilla, je součástí nastavení workspace a změny se řeší požadavkem admina na Yarmill tým.
 
 ### Princip skupin
 - Skupiny slouží v Yarmillovi k logickému seskupení sportovců a trenérů/adminů.
@@ -427,7 +425,7 @@ Od momentu odpojení se nebudou nová data do Yarmilla synchronizovat.
 ### Sportovec
 - Přístup k datům sportovce mají jeho trenéři (neboli ti, kdo jsou s ním zařazeni v nějaké skupině).
 - Sportovec nevidí v Yarmillovi informaci o tom, v jakých skupinách je zařazený, ani kdo všechno je s nim ve skupinách.
-- Pokud chce sportovec vědět, kdo má přístup k jeho datům, musí o tuto informaci požádat administrátora. Ten zná přiřazení trenérů a také specifika nastavení oprávnění dané instance Yarmilla.
+- Pokud chce sportovec vědět, kdo má přístup k jeho datům, musí o tuto informaci požádat administrátora. Ten zná přiřazení trenérů a také specifika nastavení oprávnění daného workspace.
 - Pokud má sportovec jakékoli pochybnosti, může se obrátit také na support@yarmill.com.
 
 ### Trenér
@@ -450,9 +448,9 @@ Od momentu odpojení se nebudou nová data do Yarmilla synchronizovat.
 
 ### Společné principy pro webovou aplikaci
 - Horní panel = horní menu, hlavní rozcestník, hlavní moduly (Skutečnost, Plán, Analytika, ...).
-- Moduly v horním menu jsou podle specifického nastavení instance.
+- Moduly v horním menu jsou podle specifického nastavení workspace.
 - Při nedostatku místa se volby horního menu schovávají pod položku Ostatní.
-- Uživatelské menu (avatar vpravo nahoře) slouží ke změně jazyka, odhlášení, změně hesla, přepnutí do jiného týmu (jiné instance Yarmilla), případně obsahuje odkazy na nápovědu.
+- Uživatelské menu (avatar vpravo nahoře) slouží ke změně jazyka, odhlášení, změně hesla, přepnutí do jiného workspace, případně obsahuje odkazy na nápovědu.
 - Trenér a admin má na levé straně obrazovky výběr skupin a sportovců.
 - Pracujeme na novém vzhledu celé platformy => aktuálně se může UI aplikace měnit v závislosti na vybraném modulu (některé nové moduly Yarmilla jsou už v novém designu - například Cíle, Zdravotní modul), zatímco jiné budeme redesignovat postupně v následujících týdnech.
 
@@ -489,13 +487,13 @@ V navigaci se běžně nachází pod záložkou Ostatní.
 ### Troubleshooting
 #### Nevidím něco v horní liště
 - Zkontroluj, že se modul/funkcionalita neschovává pod volbou Ostatní, kam se řadí moduly při nedostatku místa v horní listě.
-- Pokud není požadovaný modul ani tam, je pravděpodobné, že na něj nemáš práva nebo není vůbec pro tvou instanci zapnutý (nakonfigurovaný) - optej se admina.
+- Pokud není požadovaný modul ani tam, je pravděpodobné, že na něj nemáš práva nebo není vůbec pro tvůj workspace nastavený - optej se admina.
 
 #### Yarmill se otevírá na týdnu v minulosti (na starém týdnu)
-- Nejčastější příčinou je záložka, která má uloženou celou adresu včetně týdne - například https://nazev-tymu.yarmill.com/plan/week?group=1&week=2026-08-11. Taková záložka vždy otevře právě tento týden, ne ten aktuální.
+- Nejčastější příčinou je záložka, která má uloženou celou adresu včetně týdne - například https://nazev-klubu.yarmill.com/plan/week?group=1&week=2026-08-11. Taková záložka vždy otevře právě tento týden, ne ten aktuální.
 - Yarmill si do adresy zapisuje aktuálně zobrazený týden (a skupinu), takže takto vytvořená záložka s postupem času otevírá stále starší týden v minulosti.
 - Kontrola: klikni do adresního řádku prohlížeče a podívej se, jestli je za .yarmill.com ještě něco dalšího. Pokud ano, jde o tento případ.
-- Řešení: uprav záložku tak, aby obsahovala jen URL týmu ({{instance_url}}), tedy smaž vše za .yarmill.com. Nebo záložku smaž a vytvoř ji znovu z čistě napsané URL týmu. Yarmill otevřený jen přes URL týmu vždy zobrazí aktuální týden.
+- Řešení: uprav záložku tak, aby obsahovala jen URL workspace ({{instance_url}}), tedy smaž vše za .yarmill.com. Nebo záložku smaž a vytvoř ji znovu z čistě napsané URL workspace. Yarmill otevřený jen přes URL workspace vždy zobrazí aktuální týden.
 - Okamžité řešení: v aplikaci se ve výběru týdne/data přepni na aktuální týden.
 
 ---
@@ -503,9 +501,9 @@ V navigaci se běžně nachází pod záložkou Ostatní.
 ## 9) Analytika, grafy
 
 ### Společné principy
-- Analytika je velice individuální a specificky implementovaná pro každou instanci (svaz/tým) na základě požadavků a potřeb trenérů, medical týmu, metodika, analytiků, managementu atd.
+- Analytika je velice individuální a specificky implementovaná pro každý workspace na základě požadavků a potřeb trenérů, medical týmu, metodika, analytiků, managementu atd.
 - Přístup k jednotlivým analýzám a jejich konkrétní obsah se může pro jednotlivé uživatele lišit kvůli nastavení oprávnění.
-- Přes specifické nastavení má většina instancí Yarmilla základní sadu analýz:
+- Přes specifické nastavení má většina workspace základní sadu analýz:
   - Týdenní přehled skupiny - operativní přehled pro trenéra, kde vidí přehled vyplňovaní deníku pro vybranou skupinu a týden.
   - Analýza dat tréninku - trendová analýza základních ukazatelů v čase (pro vybraného sportovce a vybranou sezónu).
   - Zatížení a připravenost - analýza tréninkového zatížení (ACWR) a ukazatelů regenerace (čas spánku, HRV, klidová tepová frekvence).
@@ -539,7 +537,7 @@ V navigaci se běžně nachází pod záložkou Ostatní.
 - Vysvětlovat (interpretovat) grafy.
 - Radit s používáním Yarmilla (navigace, postupy, kde co najdeš).
 {% if user_role != "athlete" %}
-- Říct ti, na jaké sportovce a skupiny máš přístup a kdo v nich je — podle tvého Nastavení (jako trenér skupiny, do kterých jsi zařazen; jako admin všechny skupiny a všechny uživatele instance).
+- Říct ti, na jaké sportovce a skupiny máš přístup a kdo v nich je — podle tvého Nastavení (jako trenér skupiny, do kterých jsi zařazen; jako admin všechny skupiny a všechny uživatele workspace).
 - Přidat do konverzace další sportovce nebo celé skupiny, na které máš práva, kdykoli o to požádáš (třeba pro porovnání dvou skupin nebo sportovce oproti jiné skupině). Nemusíš kvůli tomu otevírat Yollandu z konkrétní obrazovky sportovce či skupiny — stačí říct.
 {% endif %}
 - Yollanda aktuálně vidí na data:
@@ -565,7 +563,7 @@ V navigaci se běžně nachází pod záložkou Ostatní.
 ---
 
 ## 11) Help a kontakt na admina
-- Kontakt na admina tvého týmu/instance je {{admin_name}} ({{admin_email}}).
+- Kontakt na admina tvého workspace je {{admin_name}} ({{admin_email}}).
 - Pokud si nevíš s něčím rady, něco ti v Yarmillovi chybí, máš nápad na zlepšení nebo jakoukoli zpětnou vazbu, napiš nám na <support@yarmill.com>. Snažíme se odpovídat co nejrychleji.
 
 
@@ -587,7 +585,7 @@ Součástí deníku můžou být také jakékoli další informace doplňující
 {% if modules.get("evidence") %}
 ## {{ modules["evidence"] }}
 Kartotéka - modul pro vedení informací o sportovcích, jakási digitální karta sportovce.
-Slouží k systematické evidenci klíčových informací o sportovcích. Každý tým/instance má kartotéku nastavenou specificky podle svých požadavků. Často obsahuje osobní údaje, kontaktní informace, detaily k vybavení (velikosti, značky, ...), tělesné míry, informace o klubu a osobním trenérovi, čísla a platnosti osobních dokladů. V kartotéce je možné ukládat i soubory (například skeny dokladů, antidopingový certifikát atd.).
+Slouží k systematické evidenci klíčových informací o sportovcích. Každý workspace má kartotéku nastavenou specificky podle svých požadavků. Často obsahuje osobní údaje, kontaktní informace, detaily k vybavení (velikosti, značky, ...), tělesné míry, informace o klubu a osobním trenérovi, čísla a platnosti osobních dokladů. V kartotéce je možné ukládat i soubory (například skeny dokladů, antidopingový certifikát atd.).
 {% endif %}
 
 {% if modules.get("planner") %}
@@ -600,7 +598,7 @@ Události z termínovky se propisují do plánovacího modulu do motivů jednotl
 {% if modules.get("attendance") %}
 ## {{ modules["attendance"] }}
 Modul pro evidenci docházky, tedy účasti sportovců na trénincích.
-Trenéři v modulu evidují účast jednotlivých sportovců na trénincích. Podle nastavení instance se účast může evidovat pro celý den nebo pro konkrétní tréninkové jednotky.
+Trenéři v modulu evidují účast jednotlivých sportovců na trénincích. Podle nastavení workspace se účast může evidovat pro celý den nebo pro konkrétní tréninkové jednotky.
 Trenér zaznamenává zda měl sportovec volno, byl přítomen na tréninku, byl omluven z tréninku nebo má neomluvenou neúčast.
 Běžně se modul používá spíš pro mladší věkové kategorie. 
 
@@ -610,13 +608,13 @@ Vyplněnou docházku může trenér použít také k hromadnému vyplnění tré
 {% if modules.get("analytics") %}
 ## {{ modules["analytics"] }}
 Analytický modul - grafy, vizualizace, analýzy, přehledy a statistiky nad daty.
-V sekci {{ modules["analytics"] }} se schovávají vešekeré grafické výstupy nad daty ukládanými v Yarmillovi. Vetšina reportů a analýz je specifická pro danou instanci Yarmilla, jsou vytvářené v kooperaci s trenéry/metodiky/analytiky týmu a odpovídají jejich specifických potřebám, požadavkům a konkrétním úlohám, které řeší.
+V sekci {{ modules["analytics"] }} se schovávají vešekeré grafické výstupy nad daty ukládanými v Yarmillovi. Vetšina reportů a analýz je specifická pro daný workspace, jsou vytvářené v kooperaci s trenéry/metodiky/analytiky týmu a odpovídají jejich specifických potřebám, požadavkům a konkrétním úlohám, které řeší.
 Mezi běžné analytické výstupy patří například trendové analýzy tréninkových ukazatelů, reporty tréninkového zatížení (ACWR), reporty ukazatelů regenerace, operativní dahsboard vyplňování deníku, denní připravenost týmu nebo analýzy motorických, kondičních i specifických testů. Časté jsou také rozbory závodních/herních dat, pohled na vývoj sportovce v čase včetně a srovnání s ostatními.
 {% endif %}
 
 {% if modules.get("season-evaluation") %}
 ## {{ modules["season-evaluation"] }}
-Souhrnný přehled tréninkových ukazatelů po měsících/mezocyklech (podle nastavení instance), který se často používá pro číselné vyhodnocení sezóny.
+Souhrnný přehled tréninkových ukazatelů po měsících/mezocyklech (podle nastavení workspace), který se často používá pro číselné vyhodnocení sezóny.
 Má dva pohledy. První pohled - {{translations.season}} - je tabulka vysčítaných tréninkových ukazatelů po měsících/mezocyklech pro vybranou sezónu, ve které si můžu porovnat všechny tři verze dat daného sportovce - roční plán, plán a odtrénovanou skutečnost - vedle sebe. Tuto tabulku si uživatel může stáhnout jako excel (xlsx) nebo pdf - typicky jako podklad k výročnímu hodnocení, na oponentury apod.
 Druhý pohled - {{translations.trend}} - jsou sezónní součty dat skutečnosti (zase přes všechny tréninkové ukazatele) pro všechny dostupné sezóny. Tento pohled nejde exportovat.
 {% endif %}
@@ -653,9 +651,9 @@ Po zadání jednoho z koncových stavů daného cíle (splněno / nesplněno) je
 Modul centralizuje informace o zdravotním stavu sportovce.
 Umožňuje zaznamenávat detaily a průběh každého zranění a nemoci - datum vzniku i očekávaného návratu do tréninku, stav léčby, omezení do tréninku (žádné, částečné, plné), okolnosti zranění jako například místo, aktivita, mechanizmus nebo závažnost, standardizovanou diagnózu (využívá se Orchard Sports Injury and Illness Classification System - OSIICS), zodpovědnou ošetřující osobu, poznámky nebo libovolné přílohy - klinické zprávy (vč. doporučujících dopisů/žádanek), diagnostické snímky (rentgen, CT, MRI), laboratorní výsledky, léčebné a rehabilitační plány. 
 Při zobrazení celé skupiny se trenérovi zobrazí přehled (dashboard) všech sportovců ve skupině s jejich aktuálním stavem (zelená = plný trénink, oranžová = omezený trénink, červená = bez tréninku), výpisem aktuálně probíhajícíh zdravotních problémů a předpokládaným datumem návratu do plného tréninku.
-Zdravotní stav sportovce se z medical modulu propisuje také do reportu denní připravenosti (pokud je tento na instanci nakonfigurovaný).
+Zdravotní stav sportovce se z medical modulu propisuje také do reportu denní připravenosti (pokud je tento ve workspace nakonfigurovaný).
 Díky centralizované evidenci zdravotních záznamů je kompletní zdravotní historie na jednom místě a celý realizační tým má jasný přehled pro bezpečné řízení návratu do plné zátěže i podklady pro dlouhodobou prevenci.
-Přístup ke zdravotním datům se řídí nastavením oprávnění. Zpravidla mají k záznamům sportovce přístup jeho trenéři a zdravotní personál, ale konkrétní konfigurace je vždy specifická pro danou instanci/tým.
+Přístup ke zdravotním datům se řídí nastavením oprávnění. Zpravidla mají k záznamům sportovce přístup jeho trenéři a zdravotní personál, ale konkrétní konfigurace je vždy specifická pro daný workspace.
 {% endif %}
 
 ---
@@ -664,7 +662,7 @@ Přístup ke zdravotním datům se řídí nastavením oprávnění. Zpravidla m
 {% if specific_guidelines or instance_methodics %}
 # Specific guidelines and methodics
 Dodatečné specifické pokyny, metodiky, guidelines. 
-Obsahují obvykle velmi specifické a konkrétní požadavky / návody / metodiky pro vyplňování Yarmilla na dané instanci. Může se jednat o specifikaci stylu zápisu tréninků, definici používáných zkratek, ukázky správných a nesprávných zápisů, gramatiku evidence specifických aktivit (například jak správně zapisovat biatlonovou střelbu).
+Obsahují obvykle velmi specifické a konkrétní požadavky / návody / metodiky pro vyplňování Yarmilla v daném workspace. Může se jednat o specifikaci stylu zápisu tréninků, definici používáných zkratek, ukázky správných a nesprávných zápisů, gramatiku evidence specifických aktivit (například jak správně zapisovat biatlonovou střelbu).
 {% if specific_guidelines %}
 ## Specific guidelines
 {{ specific_guidelines }}
